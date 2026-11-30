@@ -18,6 +18,16 @@ Lo envía tu propia cuenta de Google con [Recordatorio.gs](Recordatorio.gs), un 
 
 Para cambiar el correo después, edita `CORREOS_DESTINO`, guarda, y listo (no hace falta volver a instalar).
 
+## Que llegue a la bandeja de entrada (y avise)
+
+- **Si te lo envías a ti mismo**, Gmail no manda notificación: los correos que salen de tu propia cuenta no avisan en el teléfono. Para probar la notificación, pon otro correo en `CORREOS_DESTINO`.
+- **La primera vez puede caer en Spam**, porque Gmail todavía no conoce al remitente. Quien lo recibe hace esto una sola vez:
+  1. En **Spam**, abre el correo y pulsa **No es spam** (o «Informar que no es spam»).
+  2. Agrega el correo que lo envía a sus **Contactos**.
+  3. Opcional, en Gmail desde computadora: en la búsqueda escribe `from:correo-que-envia@gmail.com`, pulsa el ícono de filtros → **Crear filtro** → marca **No enviar nunca a Spam** y **Marcar siempre como importante** → **Crear filtro**.
+- En Outlook o el correo institucional: **No es correo no deseado** → **Agregar a remitentes seguros**.
+- Para que avise en el teléfono, la app de Gmail debe tener activadas las notificaciones (Configuración → la cuenta → Notificaciones → «Todo» o «Solo alta prioridad», con el filtro de «importante» del paso 3).
+
 ## Opciones (al inicio del script)
 
 | Dato | Para qué |
