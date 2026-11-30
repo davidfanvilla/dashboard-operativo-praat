@@ -26,13 +26,6 @@ const DATOS_INICIALES = {
       ]
     },
     {
-      "id": "ivan-orozco",
-      "nombre": "Cap. Iván Orozco",
-      "simuladores": [
-        "A-320"
-      ]
-    },
-    {
       "id": "eduardo-carballido",
       "nombre": "Cap. Eduardo Carballido",
       "simuladores": [
@@ -66,18 +59,6 @@ const DATOS_INICIALES = {
       "notas": "Generada automáticamente: 6 meses después de la evaluación de 30 oct 2026 (aprobatoria)."
     },
     {
-      "id": "ev-mx3izcst",
-      "instructor": "ivan-orozco",
-      "simulador": "A-320",
-      "fecha": "2026-12",
-      "estado": "Realizada",
-      "resultado": "No registrado",
-      "siguienteMeses": null,
-      "evaluador": "",
-      "calificacion": null,
-      "notas": ""
-    },
-    {
       "id": "ev-mx3izowl",
       "instructor": "eduardo-carballido",
       "simulador": "A-320",
@@ -88,19 +69,7 @@ const DATOS_INICIALES = {
       "evaluador": "",
       "calificacion": null,
       "notas": ""
-    },
-    {
-      "id": "ev-mx3t2hqw",
-      "instructor": "ivan-orozco",
-      "simulador": "A-320",
-      "fecha": "2026-12",
-      "estado": "Programada",
-      "resultado": "Pendiente",
-      "siguienteMeses": null,
-      "evaluador": "",
-      "calificacion": null,
-      "notas": ""
     }
   ],
-  "guardadoEn": "2026-11-30T21:55:07.142Z"
+  "guardadoEn": "2026-11-30T21:55:26.650Z"
 };
