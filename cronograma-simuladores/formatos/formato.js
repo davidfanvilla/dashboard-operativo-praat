@@ -17,7 +17,7 @@ const $ = (s) => document.querySelector(s);
 
 /* ---------- Datos del cronograma (para sugerir nombres y registrar) ---------- */
 // Con Google Sheets (../servidor.js) se usa la versión vigente del cronograma.
-const CON_SERVIDOR = typeof Servidor !== "undefined" && !!Servidor.url;
+const CON_SERVIDOR = typeof Servidor !== "undefined" && !!Servidor.url && Servidor.cronograma === true;
 let cronoServidor = null; // { data, rev }
 async function traerCronoServidor() {
   if (!CON_SERVIDOR) return;
@@ -316,7 +316,7 @@ function eventos() {
   $("#guardar").onclick = guardarEvaluacion;
   if (F.cronograma) {
     $("#formato").addEventListener("input", actualizarRegistro);
-    $("#reg-btn").onclick = registrar;
+    if ($("#reg-btn")) $("#reg-btn").onclick = registrar;
   }
 }
 
@@ -346,7 +346,7 @@ function datosRegistro() {
   return { d, ins, fecha: fechaOk ? `${aa}-${pad(mm)}-${pad(dd)}` : null, meses };
 }
 function actualizarRegistro() {
-  if (!F.cronograma || BLANCO) return;
+  if (!F.cronograma || BLANCO || !document.querySelector(".registro")) return;
   const { d, ins, fecha, meses } = datosRegistro();
   const sel = $("#reg-sim"),
     previo = sel.value;
@@ -427,8 +427,9 @@ async function registrar() {
       return toast("No se pudo registrar en Google Sheets: " + e.message);
     }
   }
-  localStorage.setItem(KEY_CRONO, JSON.stringify({ data: d, savedAt: t.toISOString() }));
-  toast(`Registrada en el cronograma ${PROGRAMA} de este navegador.${extra} <a href="${URL_CRONO}">Ver cronograma</a>`, true);
+  d.guardadoEn = t.toISOString();
+  localStorage.setItem(KEY_CRONO, JSON.stringify({ data: d, savedAt: t.toISOString(), pendiente: true }));
+  toast(`Registrada en el cronograma ${PROGRAMA}.${extra} Se publica al abrir el cronograma: <a href="${URL_CRONO}">Ver cronograma</a>`, true);
 }
 
 function toast(t, html) {
@@ -443,7 +444,7 @@ async function iniciar() {
   if (PROGRAMA === "Volaris") {
     // Datos publicados del programa Volaris y enlaces de regreso a su cronograma.
     try {
-      const txt = await (await fetch("../../cronograma-volaris/datos.js")).text();
+      const txt = await (await fetch("../../cronograma-volaris/datos.js?t=" + Date.now())).text();
       window.DATOS_VOLARIS = new Function(txt + "\nreturn DATOS_INICIALES;")();
     } catch {}
     document.querySelectorAll(".barra a").forEach((a) => {
@@ -456,6 +457,8 @@ async function iniciar() {
   }
   await traerCronoServidor().catch(() => {});
   construir();
+  // Registrar en el cronograma es solo para quien captura (equipo con la llave de GitHub).
+  if (!CON_SERVIDOR && !localStorage.getItem("praat-github-token")) document.querySelector(".registro")?.remove();
   cargar();
   if (ABRIR) {
     const rec = await Almacen.buscar(ABRIR).catch(() => null);

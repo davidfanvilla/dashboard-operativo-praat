@@ -66,10 +66,12 @@
         cronograma: { instructor: "instructor", supervisor: "supervisor", fecha: "fecha", sesion: "sesion", matricula: "matricula", proxima: "proxima", meses: { "3 m": 3, "6 m": 6 } },
       };
     </script>
-    <script src="../datos.js?v=20261124"></script>
-    <script src="../servidor.js?v=1"></script>
+    <script>
+      document.write('<script src="../datos.js?t=' + Date.now() + '"><\/script>');
+    </script>
+    <script src="../servidor.js?v=2"></script>
     <script src="config.js?v=2"></script>
     <script src="almacen.js?v=2"></script>
-    <script src="formato.js?v=5"></script>
+    <script src="formato.js?v=7"></script>
   </body>
 </html>

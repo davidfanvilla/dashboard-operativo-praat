@@ -1,63 +1,18 @@
-# Google: datos compartidos y recordatorio por correo
+# Recordatorio por correo (Gmail)
 
-Un solo proyecto de Google Apps Script hace dos cosas:
+Los días **1, 10 y 15 de cada mes**, entre 8 y 9 a. m., la Cap. Liz recibe un correo con las evaluaciones a instructores de simulador que **tocan en ese mes**, de los programas **PRAAT** y **Volaris**, con el enlace a cada cronograma. Lee lo publicado en GitHub (`datos.js` de cada cronograma), que la página actualiza sola cada vez que el editor guarda un cambio.
 
-1. **Guarda los datos** de los cronogramas (PRAAT y Volaris) y de los formatos de evaluación en una hoja de Google Sheets. Todos los equipos (computadora, teléfono, tablet), el enlace del correo y el recordatorio ven siempre lo mismo, sin descargar ni subir archivos. Lo hace [Datos.gs](Datos.gs).
-2. **Envía el recordatorio** a la Cap. Liz los días **1, 10 y 15 de cada mes**, entre 8 y 9 a. m., con las evaluaciones que tocan en ese mes de los dos programas. Lo hace [Recordatorio.gs](Recordatorio.gs).
+Lo envía tu cuenta de Google con [Recordatorio.gs](Recordatorio.gs) (Google Apps Script).
 
-## Configuración (una sola vez, unos 10 minutos)
+## Configuración (una sola vez)
 
-### 1. El código
+1. Entra a <https://script.google.com> → **Nuevo proyecto** (o abre «Recordatorios PRAAT»).
+2. Borra lo que aparece y pega todo [Recordatorio.gs](Recordatorio.gs). Guarda.
+3. En `CORREOS_DESTINO` escribe el correo de la Cap. Liz (vacío = te llega a ti).
+4. Elige **probar** → **Ejecutar**. Acepta los permisos: tu cuenta → **Configuración avanzada** → **Ir a Recordatorios PRAAT** → **Seleccionar todo** → **Continuar**.
+5. Elige **instalar** → **Ejecutar** para activar los envíos de los días 1, 10 y 15.
 
-1. Entra a <https://script.google.com> y abre tu proyecto **Recordatorios PRAAT** (o crea uno nuevo).
-2. **Recordatorio.gs:** en el archivo `Código.gs` borra todo y pega el contenido de [Recordatorio.gs](Recordatorio.gs).
-   - Escribe el correo de la Cap. Liz en `CORREOS_DESTINO`. Mientras esté vacío, te llega a ti.
-3. **Datos.gs:** pulsa **＋** (junto a «Archivos») → **Secuencia de comandos**, ponle de nombre `Datos` y pega el contenido de [Datos.gs](Datos.gs).
-   - En `CLAVE_EDICION` escribe una clave entre las comillas, por ejemplo `"praat-sim-2026"`. La página la pide una sola vez en cada equipo para poder guardar. Compártela solo con quien debe capturar.
-4. Guarda (ícono de disco).
-
-### 2. Publicarlo como aplicación web
-
-1. **Implementar → Nueva implementación** → en el engrane elige **Aplicación web**.
-   - Ejecutar como: **Yo**.
-   - Quién tiene acceso: **Cualquier persona**.
-2. **Implementar**. Google pide permisos: elige tu cuenta → **Configuración avanzada** → **Ir a Recordatorios PRAAT** → **Seleccionar todo** → **Continuar**.
-3. Copia la **URL de la aplicación web** (termina en `/exec`).
-
-### 3. Conectar las páginas
-
-En GitHub abre [cronograma-simuladores/servidor.js](../servidor.js), pulsa el lápiz y pega la URL entre las comillas:
-
-```js
-const PRAAT_SERVIDOR_URL = "https://script.google.com/macros/s/…/exec";
-```
-
-Pulsa **Commit changes**. En uno o dos minutos las páginas ya guardan en Google Sheets.
-
-### 4. Primera vez en cada equipo
-
-- Abre el cronograma **primero en la computadora donde ya capturaste cosas**. Esa computadora sube sus datos a Google Sheets. Si ya había datos en Google Sheets, te pregunta si quieres reemplazarlos con los de esa computadora.
-- Al guardar el primer cambio en cada equipo, la página pide la **clave de edición**.
-- Abajo de la página aparece el estado: «Sincronizado con Google Sheets» o «Guardado en Google Sheets · hora».
-
-### 5. Recordatorio
-
-- En Apps Script elige la función **probar** y pulsa **Ejecutar** para recibir un ejemplo.
-- Elige **instalar** y pulsa **Ejecutar** para activar los envíos de los días 1, 10 y 15.
-- Para ver la hoja donde se guarda todo: ejecuta **verHojaDeDatos**; el enlace aparece en el registro. La hoja se llama «PRAAT · Cronogramas y evaluaciones (datos)» y está en tu Google Drive.
-
-## Si cambias el código de Apps Script después
-
-**Implementar → Administrar implementaciones → ✏️ Editar → Versión: Nueva versión → Implementar.** Así se conserva la misma URL y no hay que tocar `servidor.js`.
-
-## Cómo funciona
-
-- Cada cambio (evaluación, instructor, registro desde un formato) se guarda al momento en Google Sheets.
-- Si dos personas guardan casi al mismo tiempo, a la segunda le aparece un aviso: la página carga la versión más reciente y hay que repetir el último cambio. Así no se borra el trabajo de nadie.
-- Sin internet, el cambio queda en el equipo y se envía la siguiente vez que se abra la página.
-- En la hoja de Google hay pestañas legibles: «Cronograma PRAAT», «Cronograma Volaris» y «Evaluaciones guardadas». Sirven para consultar o respaldar. Las pestañas que empiezan con `_` son internas: no las edites.
-- Google Sheets guarda su propio historial de versiones (**Archivo → Historial de versiones**).
-- La clave de edición está en el código de Apps Script, que es privado; no aparece en GitHub.
+Para cambiar el correo después: edita `CORREOS_DESTINO` y guarda.
 
 ## Que el correo llegue a la bandeja de entrada (y avise)
 
@@ -80,3 +35,12 @@ Pulsa **Commit changes**. En uno o dos minutos las páginas ya guardan en Google
 | `PROGRAMAS` | Cronogramas que se incluyen en el correo |
 
 Para detener los envíos: ejecuta **desinstalar**.
+
+## Opcional: evaluaciones digitales a una hoja de Google
+
+Sin esto, cada evaluación digital que se guarda en los formatos queda en el equipo donde se llenó (se entrega imprimiendo o guardando en PDF). Si quieres que lleguen solas a una hoja de Google:
+
+1. En el mismo proyecto de Apps Script: **＋** → **Secuencia de comandos** → nombre `Datos` → pega [Datos.gs](Datos.gs). En `CLAVE_EDICION` escribe una clave (la página la pide una vez en cada equipo que guarde).
+2. **Implementar → Nueva implementación → Aplicación web**. Ejecutar como **Yo**; acceso **Cualquier persona**. Copia la URL (`/exec`).
+3. Pega la URL en `cronograma-simuladores/servidor.js` (`PRAAT_SERVIDOR_URL`).
+4. Para ver la hoja: ejecuta **verHojaDeDatos**; el enlace sale en el registro.

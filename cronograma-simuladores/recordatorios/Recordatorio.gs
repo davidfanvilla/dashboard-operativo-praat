@@ -66,9 +66,8 @@ function enviarRecordatorio(esPrueba) {
   // Evaluaciones del mes en curso de cada programa.
   const secciones = PROGRAMAS.map((prog) => {
     try {
-      // Datos guardados en la hoja (Datos.gs); si aún no hay, los publicados en GitHub.
-      const guardados = typeof datosCronograma_ === "function" ? datosCronograma_(prog.id) : null;
-      const data = guardados || leerDatos(prog.url + "datos.js");
+      // Lee el cronograma publicado en GitHub (lo actualiza la página al guardar).
+      const data = leerDatos(prog.url + "datos.js");
       return { prog, lista: pendientes(data).filter((x) => x.fecha && mesIdx(x.fecha) === mesIdx(hoy)) };
     } catch (e) {
       return { prog, lista: [], error: String(e) };

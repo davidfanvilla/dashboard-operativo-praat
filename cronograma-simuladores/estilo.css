@@ -654,3 +654,13 @@ a.button.mini {
     flex-wrap: wrap;
   }
 }
+
+/* Modo consulta (sin llave de GitHub): se ocultan los controles de captura. */
+.solo-lectura :is(#nueva, #nueva-realizada, #nuevo-instructor, #export, #descargar-datos, #reset, #nueva-2),
+.solo-lectura nav label.button,
+.solo-lectura :is(#proximas, #instructores, #historial) .acc {
+  display: none !important;
+}
+button.gh-conectar {
+  opacity: 0.75;
+}

@@ -16,19 +16,30 @@ Usa el mismo estilo y encabezado que el [Dashboard Operativo](../) (`../style.cs
 
 ## Uso diario
 
-- **＋ Evaluación realizada**: registra una prueba que ya se hizo (también fechas pasadas) con su resultado y, si quieres, la calificación. Si solo conoces el mes, deja el día vacío.
+- (Solo editor) **＋ Evaluación realizada**: registra una prueba que ya se hizo (también fechas pasadas) con su resultado y, si quieres, la calificación. Si solo conoces el mes, deja el día vacío.
 - **＋ Programar evaluación**: agrega una fecha futura.
 - **Instructores y simuladores**: «Editar» cambia el nombre y los simuladores; «Eliminar» borra al instructor junto con su historial (pide confirmación).
 - **Registrar resultado**: convierte una evaluación programada en realizada. Con resultado aprobatorio se programa la siguiente a 6 meses; con no aprobatorio, a 3 meses. Puedes cambiar el intervalo en «Meses hasta la siguiente».
 - **＋ Instructor**: agrega instructores.
 - **Calendario**: ‹ › recorre los meses; **Hoy** regresa al mes actual.
 
-## Dónde se guarda la información
+## Quién captura y quién consulta
 
-- **Con Google Sheets conectado** (URL en [servidor.js](servidor.js)): cada cambio se guarda al momento y todos los equipos ven lo mismo. Configuración en [recordatorios/LEEME.md](recordatorios/LEEME.md).
-- **Sin conectar:** lo que registras se guarda solo en ese navegador. Para publicarlo hay que usar **Descargar datos.js** y subirlo a GitHub.
-- **Exportar JSON / Importar JSON** sirven como respaldo.
-- `datos.js` son los datos iniciales; con Google Sheets conectado solo se usan la primera vez.
+- **Solo el editor (David) captura.** En sus equipos conecta una vez la llave de GitHub (ver abajo); cada cambio que guarda se **publica solo** en `datos.js` del repositorio.
+- **Todos los demás solo consultan:** abren el mismo enlace y ven el cronograma actualizado, sin botones de captura (modo consulta). Los cambios aparecen 1 o 2 minutos después de guardarlos.
+- El **correo** de los días 1, 10 y 15 lee el mismo `datos.js` publicado.
+- **Exportar JSON / Descargar datos.js** quedan como respaldo.
+
+## Conectar GitHub (una vez en cada equipo del editor)
+
+1. En GitHub: foto de perfil → **Settings** → **Developer settings** → **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.
+2. **Token name:** `Cronograma PRAAT`. **Expiration:** la más larga que permita. Cuando venza, la página avisa y se repite este paso.
+3. **Repository access:** *Only select repositories* → `dashboard-operativo-praat`.
+4. **Permissions → Repository permissions → Contents:** *Read and write*.
+5. **Generate token** y copia la llave (empieza con `github_pat_`). GitHub solo la muestra una vez.
+6. En el cronograma pulsa **Conectar GitHub (editor)** (abajo, en la barra de botones) y pégala. La página publica de inmediato lo que tengas capturado en ese equipo.
+
+La llave se guarda solo en ese navegador y únicamente puede modificar este repositorio. No la compartas. Para quitarla de un equipo, pulsa **GitHub conectado ✓** → aceptar. Si la pierdes o crees que alguien la vio, bórrala en la misma pantalla de GitHub y genera otra.
 
 ## Formato de datos.js
 
@@ -50,7 +61,8 @@ Los archivos Word originales están sin cambios en `formatos/originales/`. Las v
 
 - **Guardar evaluación** guarda el formato terminado (con marcas, observaciones y firmas). Se pide al menos el nombre del evaluado y la fecha. Si después la abres y corriges, vuelve a pulsar **Guardar evaluación** y se actualiza la misma evaluación.
 - **Evaluaciones guardadas** (en la página de formatos) lista todo lo guardado: **Abrir** para revisar o corregir, **Imprimir**, **Eliminar**, y **Exportar / Importar respaldo**.
-- Con Google Sheets conectado ([recordatorios/LEEME.md](recordatorios/LEEME.md)) se guardan en la hoja y se ven desde cualquier equipo; sin conectar, solo en el navegador donde se llenaron.
+- Las evaluaciones digitales guardadas quedan en el equipo donde se llenaron. Para entregarlas: **Imprimir / PDF** y enviar el PDF. Opcional: con la conexión a Google Sheets ([recordatorios/LEEME.md](recordatorios/LEEME.md)) llegan solas a una hoja de Google.
+- **Registrar en el cronograma** solo aparece en los equipos del editor (con la llave de GitHub).
 - Mientras llenas, el formato se conserva como borrador en el navegador y la barra indica si hay cambios sin guardar. **Nuevo formato** empieza uno vacío (avisa si hay cambios sin guardar).
 - **Imprimir / PDF** imprime en tamaño carta, en 2 páginas, como el original. **Imprimir en blanco** abre el formato vacío.
 - Las firmas se pueden dibujar con el mouse, el dedo o un lápiz.

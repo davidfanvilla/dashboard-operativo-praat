@@ -6,7 +6,7 @@
     <title>Cronograma de evaluación a los instructores de simulador · Programa Volaris · PRAAT</title>
     <!-- Mismo estilo base que el Dashboard Operativo PRAAT. -->
     <link rel="stylesheet" href="../style.css?v=cronograma-1" />
-    <link rel="stylesheet" href="../cronograma-simuladores/estilo.css?v=11" />
+    <link rel="stylesheet" href="../cronograma-simuladores/estilo.css?v=12" />
     <link rel="stylesheet" href="volaris.css?v=3" />
   </head>
   <body class="volaris">
@@ -130,6 +130,7 @@
         ><button id="descargar-datos">Descargar datos.js</button
         ><button id="reset">Cargar datos publicados</button
         ><button onclick="window.print()">Imprimir / PDF</button
+        ><button id="gh-conectar" class="gh-conectar">Conectar GitHub (editor)</button
         ><button id="full">Pantalla completa</button>
       </div>
     </nav>
@@ -198,8 +199,11 @@
       window.CRONOGRAMA_KEY = "praat-cronograma-volaris-v1";
       window.CRONOGRAMA_CARPETA = "cronograma-volaris";
     </script>
-    <script src="datos.js?v=20261130"></script>
-    <script src="../cronograma-simuladores/servidor.js?v=1"></script>
-    <script src="../cronograma-simuladores/app.js?v=6"></script>
+    <!-- Siempre la versión más reciente de los datos (sin caché). -->
+    <script>
+      document.write('<script src="datos.js?t=' + Date.now() + '"><\/script>');
+    </script>
+    <script src="../cronograma-simuladores/servidor.js?v=2"></script>
+    <script src="../cronograma-simuladores/app.js?v=8"></script>
   </body>
 </html>

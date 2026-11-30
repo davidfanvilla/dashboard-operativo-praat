@@ -19,7 +19,9 @@ let data = clone(PUBLICADOS),
 let local = null; // copia guardada en este navegador: { data, savedAt, rev, pendiente }
 try {
   const s = JSON.parse(localStorage.getItem(KEY));
-  if (s) {
+  // Si lo publicado es más reciente que la copia de este navegador y no hay cambios sin publicar, se usa lo publicado.
+  const publicadoMasNuevo = s && !s.pendiente && (PUBLICADOS.guardadoEn || "") > ((s.data && s.data.guardadoEn) || "");
+  if (s && !publicadoMasNuevo) {
     validar(s.data);
     data = s.data;
     savedAt = s.savedAt;
@@ -29,7 +31,7 @@ try {
 
 // Conexión con Google Sheets (../servidor.js). Sin URL, todo queda en este navegador.
 const PROGRAMA_ID = CARPETA === "cronograma-volaris" ? "volaris" : "praat";
-const EN_LINEA = typeof Servidor !== "undefined" && !!Servidor.url;
+const EN_LINEA = typeof Servidor !== "undefined" && !!Servidor.url && Servidor.cronograma === true;
 let rev = local && local.rev != null ? local.rev : null; // versión vigente en Google Sheets
 let textoSync = "";
 function guardarLocal(pendiente) {
@@ -125,6 +127,7 @@ function guardar(d, mensaje = "Cambios guardados en este navegador") {
   validar(d);
   d.actualizado = isoHoy();
   const time = new Date().toISOString();
+  d.guardadoEn = time;
   data = d;
   savedAt = time;
   if (EN_LINEA) {
@@ -133,9 +136,126 @@ function guardar(d, mensaje = "Cambios guardados en este navegador") {
     subir(mensaje);
     return;
   }
-  localStorage.setItem(KEY, JSON.stringify({ data: d, savedAt: time }));
+  localStorage.setItem(KEY, JSON.stringify({ data: d, savedAt: time, pendiente: true }));
+  local = { data: d, savedAt: time, pendiente: true };
   render();
-  toast(mensaje);
+  if (ghToken()) {
+    toast(mensaje.replace(/ en este navegador/, "") + " · publicando en GitHub…");
+    programarPublicacion();
+  } else toast(mensaje);
+}
+
+/* ---------- Publicación automática en GitHub (solo quien captura) ---------- */
+// Con la llave de GitHub guardada en este equipo, cada cambio se publica solo en
+// <carpeta>/datos.js: todos los que abran el cronograma y el correo lo ven.
+const GH = { repo: "davidfanvilla/dashboard-operativo-praat", rama: "main", ruta: `${CARPETA}/datos.js`, KEY: "praat-github-token" };
+function ghToken() {
+  try {
+    return localStorage.getItem(GH.KEY) || "";
+  } catch {
+    return "";
+  }
+}
+function textoDatosJs(d) {
+  return (
+    `// DATOS PUBLICADOS DEL CRONOGRAMA. Los actualiza la página automáticamente
+// al guardar (o reemplaza este archivo con el de «Descargar datos.js»).
+//
+// Fechas: "AAAA-MM" cuando solo se conoce el mes; "AAAA-MM-DD" con día.
+// estado: "Programada" | "Realizada" | "Cancelada"
+// resultado: "Pendiente" | "Aprobatoria" | "No aprobatoria" | "No registrado"
+// siguienteMeses: meses hasta la siguiente evaluación (vacío = según regla).
+const DATOS_INICIALES = ` +
+    JSON.stringify(d, null, 2) +
+    ";\n"
+  );
+}
+async function gh(metodo, cuerpo) {
+  const r = await fetch(`https://api.github.com/repos/${GH.repo}/contents/${GH.ruta}` + (metodo === "GET" ? `?ref=${GH.rama}&t=${Date.now()}` : ""), {
+    method: metodo,
+    cache: "no-store",
+    headers: { Authorization: `Bearer ${ghToken()}`, Accept: "application/vnd.github+json" },
+    body: cuerpo ? JSON.stringify(cuerpo) : undefined,
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok)
+    throw Error(
+      r.status === 401 ? "la llave de GitHub no es válida o ya venció" : r.status === 403 || r.status === 404 ? "la llave no tiene permiso para escribir en el repositorio" : j.message || "HTTP " + r.status,
+    );
+  return j;
+}
+let timerPublicar = null,
+  publicando = false,
+  publicarOtraVez = false;
+function programarPublicacion() {
+  clearTimeout(timerPublicar);
+  timerPublicar = setTimeout(publicar, 1200);
+}
+async function publicar() {
+  if (!ghToken()) return;
+  if (publicando) return void (publicarOtraVez = true);
+  publicando = true;
+  estadoSync("Publicando en GitHub…");
+  try {
+    const actual = await gh("GET");
+    const enviado = data;
+    await gh("PUT", {
+      message: `Cronograma ${PROGRAMA_ID === "volaris" ? "Volaris" : "PRAAT"}: actualización desde la página`,
+      content: b64(textoDatosJs(enviado)),
+      sha: actual.sha,
+      branch: GH.rama,
+    });
+    if (data === enviado) {
+      localStorage.setItem(KEY, JSON.stringify({ data, savedAt, pendiente: false }));
+      local = null;
+    }
+    estadoSync(`Publicado en GitHub (${new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })}). Todos lo verán en 1 o 2 minutos.`);
+    toast("Cambios publicados: ya se verán en el cronograma y en el correo.");
+  } catch (e) {
+    estadoSync("No se pudo publicar en GitHub (" + e.message + "). Los cambios quedan en este equipo y se publicarán al guardar de nuevo o al volver a abrir la página.");
+    toast("No se pudo publicar en GitHub: " + e.message);
+  } finally {
+    publicando = false;
+    if (publicarOtraVez) {
+      publicarOtraVez = false;
+      publicar();
+    }
+  }
+}
+function b64(texto) {
+  let bin = "";
+  new TextEncoder().encode(texto).forEach((b) => (bin += String.fromCharCode(b)));
+  return btoa(bin);
+}
+// Modo consulta: sin llave de GitHub la página solo muestra el cronograma.
+function aplicarModo() {
+  const editor = !!ghToken() || EN_LINEA;
+  document.body.classList.toggle("solo-lectura", !editor);
+  const b = $("gh-conectar");
+  if (b) b.textContent = ghToken() ? "GitHub conectado ✓" : "Conectar GitHub (editor)";
+}
+async function conectarGitHub() {
+  if (ghToken()) {
+    if (confirm("Este equipo publica tus cambios en GitHub. ¿Desconectarlo? (Quedará en modo consulta.)")) {
+      localStorage.removeItem(GH.KEY);
+      aplicarModo();
+      render();
+    }
+    return;
+  }
+  const t = prompt("Pega tu llave de GitHub (empieza con github_pat_). Las instrucciones están en el README del cronograma.");
+  if (!t) return;
+  localStorage.setItem(GH.KEY, t.trim());
+  try {
+    await gh("GET");
+  } catch (e) {
+    localStorage.removeItem(GH.KEY);
+    return toast("No se conectó: " + e.message);
+  }
+  aplicarModo();
+  render();
+  toast("GitHub conectado. Publicando el cronograma…");
+  publicar();
 }
 
 /* ---------- Fechas ---------- */
@@ -254,14 +374,14 @@ function render() {
   renderInstructores();
   etiquetarTablas();
 
-  $("saved").textContent = EN_LINEA
+  $("saved").textContent = EN_LINEA || (ghToken() && textoSync)
     ? textoSync
     : savedAt
       ? "Último guardado en este navegador: " + new Date(savedAt).toLocaleString("es-MX") + "."
       : "Datos publicados en GitHub (datos.js).";
   $("warning").textContent =
-    !EN_LINEA && savedAt && PUBLICADOS.actualizado > (data.actualizado || "")
-      ? `Hay datos publicados más recientes (${fmtFecha(PUBLICADOS.actualizado)}). Para verlos, usa «Cargar datos publicados»; exporta antes un JSON si quieres conservar tus cambios locales.`
+    !EN_LINEA && !ghToken() && local && local.pendiente
+      ? "Hay cambios guardados solo en este equipo. Para que todos los vean, pulsa «Conectar GitHub (editor)» o usa «Descargar datos.js» y súbelo a GitHub."
       : "";
 }
 
@@ -647,15 +767,7 @@ $("import").onchange = async (ev) => {
 $("descargar-datos").onclick = () => {
   const d = clone(data);
   d.actualizado = isoHoy();
-  const cabecera = `// DATOS PUBLICADOS DEL CRONOGRAMA. Edita aquí o reemplaza este archivo con
-// el que descarga el botón «Descargar datos.js» del cronograma.
-//
-// Fechas: "AAAA-MM" cuando solo se conoce el mes; "AAAA-MM-DD" con día.
-// estado: "Programada" | "Realizada" | "Cancelada"
-// resultado: "Pendiente" | "Aprobatoria" | "No aprobatoria" | "No registrado"
-// siguienteMeses: meses hasta la siguiente evaluación (vacío = según regla).
-`;
-  descargar("datos.js", cabecera + "const DATOS_INICIALES = " + JSON.stringify(d, null, 2) + ";\n", "text/javascript");
+  descargar("datos.js", textoDatosJs(d), "text/javascript");
   toast(`Sube este datos.js a la carpeta ${CARPETA} en GitHub para publicarlo.`);
 };
 $("reset").onclick = () => {
@@ -681,7 +793,11 @@ window.addEventListener("resize", () => {
   if (ahora !== anchoPrevio) ((anchoPrevio = ahora), (calInicio = inicioCalendario()), render());
 });
 
+$("gh-conectar").onclick = conectarGitHub;
+aplicarModo();
 render();
+// Cambios guardados en este equipo que no se alcanzaron a publicar (por ejemplo, desde un formato).
+if (ghToken() && local && local.pendiente) publicar();
 if (EN_LINEA) {
   $("reset").textContent = "Recargar desde Google Sheets";
   cargarDelServidor();

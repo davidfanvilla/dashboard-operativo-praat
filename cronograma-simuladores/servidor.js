@@ -1,11 +1,15 @@
-// CONEXIÓN CON GOOGLE SHEETS (aplicación web de Google Apps Script).
+// CONEXIÓN OPCIONAL CON GOOGLE SHEETS (aplicación web de Google Apps Script, Datos.gs).
+// Sirve para que las evaluaciones digitales que se guardan en los formatos lleguen a
+// una hoja de Google. El cronograma se publica en GitHub (no necesita esto).
 // ▶ Pega entre las comillas la URL de la aplicación web (termina en /exec).
-//   Instrucciones: recordatorios/LEEME.md. Vacío = cada equipo guarda solo en su navegador.
+//   Instrucciones: recordatorios/LEEME.md. Vacío = los formatos se guardan solo en cada equipo.
 const PRAAT_SERVIDOR_URL = "";
 
 // La usan los cronogramas (PRAAT y Volaris) y los formatos de evaluación.
 const Servidor = {
   url: PRAAT_SERVIDOR_URL.trim(),
+  // true = el cronograma también se guarda en Google Sheets en lugar de publicarse en GitHub.
+  cronograma: false,
   KEY_CLAVE: "praat-clave-edicion",
   clave() {
     try {
