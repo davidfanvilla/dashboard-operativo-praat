@@ -16,8 +16,9 @@ const COPIA = "";
 const DESTINATARIO = "Cap. Liz";      // Nombre en el saludo
 const DIAS_DE_ENVIO = [1, 10, 15];    // Días del mes
 const HORA_DE_ENVIO = 8;              // 8 = entre 8:00 y 9:00 a. m. (hora de CDMX)
-// true = correo de texto simple (llega mejor a la bandeja de entrada); false = con diseño y tablas.
-const SOLO_TEXTO = true;
+// false = correo con diseño, tablas y logo de PRAAT; true = solo texto.
+const SOLO_TEXTO = false;
+const URL_LOGO = "https://davidfanvilla.github.io/dashboard-operativo-praat/cronograma-simuladores/formatos/logo-praat.png";
 
 // Cronogramas que se incluyen en el correo (cada uno con su sección).
 const URL_BASE = "https://davidfanvilla.github.io/dashboard-operativo-praat/";
@@ -99,17 +100,31 @@ function enviarRecordatorio(esPrueba) {
           <tr><th style="${TH}">Instructor</th><th style="${TH}">Simulador</th><th style="${TH}">Fecha</th></tr>
           ${filas}
         </table>
-        <p style="margin:8px 0 0;font-size:13px">Cronograma ${esc(prog.nombre.replace("Programa ", ""))}: <a href="${prog.url}" style="color:${prog.color};font-weight:bold">${prog.url}</a></p>
+        <p style="margin:10px 0 0"><a href="${prog.url}" style="display:inline-block;background:${prog.boton};color:#ffffff;padding:8px 14px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:13px">Abrir cronograma ${esc(prog.nombre.replace("Programa ", ""))}</a></p>
       </div>`;
   };
+
+  // Logo de PRAAT incrustado en el correo (se ve aunque el buzón bloquee imágenes externas).
+  let logo = null;
+  if (!SOLO_TEXTO) {
+    try {
+      logo = UrlFetchApp.fetch(URL_LOGO).getBlob().setName("logo-praat.png");
+    } catch (e) {}
+  }
 
   const html = `
   <div style="font-family:Arial,Helvetica,sans-serif;color:#08132d;max-width:640px">
     ${sinCorreo ? `<p style="background:#fff4d6;padding:8px 12px;border-radius:6px;font-size:13px">Aún no se ha capturado el correo de la ${esc(DESTINATARIO)} en el script; este recordatorio llegó a la cuenta que lo envía.</p>` : ""}
-    <div style="background:#123465;color:white;padding:14px 18px;border-radius:8px 8px 0 0">
-      <div style="font-size:13px;opacity:.85">PRAAT · Escuela de Vuelo</div>
-      <div style="font-size:19px;font-weight:bold">Evaluación de instructores de simulador</div>
-    </div>
+    <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;background:#ffffff;border:1px solid #c9d9e6;border-bottom:4px solid #123465;border-radius:8px 8px 0 0">
+      <tr>
+        ${logo ? `<td style="width:130px;padding:12px 0 12px 16px;vertical-align:middle"><img src="cid:logoPraat" alt="PRAAT Escuela de Vuelo" width="120" style="display:block;width:120px;height:auto"></td>` : ""}
+        <td style="padding:12px 16px;vertical-align:middle;${logo ? "border-left:2px solid #c9d9e6;" : ""}">
+          <div style="font-size:12px;color:#5c687a">PRAAT · Escuela de Vuelo</div>
+          <div style="font-size:19px;font-weight:bold;color:#123465">Evaluación de instructores de simulador</div>
+          <div style="font-size:13px;color:#ce0034;font-weight:bold">Aviso de ${mesTxt}</div>
+        </td>
+      </tr>
+    </table>
     <div style="border:1px solid #c9d9e6;border-top:0;padding:16px 18px;border-radius:0 0 8px 8px">
       <p style="margin:0 0 14px">Hola ${esc(DESTINATARIO)}, estas son las evaluaciones que tocan en <b>${mesTxt}</b>:</p>
       ${secciones.map(seccionHtml).join("")}
@@ -135,6 +150,7 @@ function enviarRecordatorio(esPrueba) {
 
   // Se envía como un correo normal de Gmail (mejor entrega que MailApp) y con el nombre de la cuenta.
   const opciones = SOLO_TEXTO ? {} : { htmlBody: html };
+  if (logo) opciones.inlineImages = { logoPraat: logo };
   if (COPIA.trim()) opciones.cc = COPIA.trim();
   GmailApp.sendEmail(para, `Aviso: evaluaciones de instructores de simulador de ${mesTxt}`, texto, opciones);
   Logger.log(`Enviado a ${para}${opciones.cc ? " (copia a " + opciones.cc + ")" : ""}. Evaluaciones del mes: ${total} (${secciones.map((x) => x.prog.nombre + ": " + (x.error ? "error" : x.lista.length)).join(", ")}).`);

@@ -701,3 +701,14 @@ button.gh-conectar {
     padding-left: 0;
   }
 }
+/* Encabezado PRAAT en celular: nunca recortado. */
+@media (max-width: 900px) {
+  body:not(.volaris) header {
+    height: auto !important;
+    overflow: visible;
+  }
+  body:not(.volaris) header h1 {
+    overflow-wrap: break-word;
+    max-width: 100%;
+  }
+}
