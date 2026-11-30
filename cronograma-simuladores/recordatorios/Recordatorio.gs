@@ -1,0 +1,156 @@
+// RECORDATORIO POR CORREO (GMAIL) DE LAS EVALUACIONES A INSTRUCTORES DE SIMULADOR.
+// Se pega en un proyecto de Google Apps Script (script.google.com). Instrucciones
+// en LEEME.md (misma carpeta). Los días 1, 10 y 15 de cada mes envía las
+// evaluaciones que tocan en el mes en curso, según el cronograma publicado.
+
+/* ==================== CONFIGURACIÓN ==================== */
+
+// ▶ Correo de la Cap. Liz (pregúntale cuál es y escríbelo entre las comillas).
+//   Para varios destinatarios: ["liz@ejemplo.com", "otro@ejemplo.com"].
+//   Mientras esté vacío, los recordatorios llegan a tu propio correo (el de esta cuenta).
+const CORREOS_DESTINO = [""];
+
+// Correo opcional que recibe copia (por ejemplo el tuyo). Vacío = sin copia.
+const COPIA = "";
+
+const DESTINATARIO = "Cap. Liz";      // Nombre en el saludo
+const DIAS_DE_ENVIO = [1, 10, 15];    // Días del mes
+const HORA_DE_ENVIO = 8;              // 8 = entre 8:00 y 9:00 a. m. (hora de CDMX)
+
+const URL_CRONOGRAMA = "https://davidfanvilla.github.io/dashboard-operativo-praat/cronograma-simuladores/";
+const URL_DATOS = URL_CRONOGRAMA + "datos.js";
+const ZONA = "America/Mexico_City";
+
+/* ==================== FUNCIONES PARA USAR ==================== */
+
+// 1) Ejecútala una vez: crea el envío automático (y pide los permisos de Google).
+function instalar() {
+  ScriptApp.getProjectTriggers()
+    .filter((t) => t.getHandlerFunction() === "enviarSiToca")
+    .forEach((t) => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger("enviarSiToca").timeBased().everyDays(1).atHour(HORA_DE_ENVIO).inTimezone(ZONA).create();
+  Logger.log(`Listo: se enviará los días ${DIAS_DE_ENVIO.join(", ")} a las ${HORA_DE_ENVIO}:00 aprox.`);
+}
+
+// 2) Envía un ejemplo ahora mismo, sin esperar al día 1, 10 o 15.
+function probar() {
+  enviarRecordatorio(true);
+}
+
+// Para detener los envíos automáticos.
+function desinstalar() {
+  ScriptApp.getProjectTriggers().forEach((t) => ScriptApp.deleteTrigger(t));
+  Logger.log("Envíos automáticos detenidos.");
+}
+
+/* ==================== FUNCIONAMIENTO ==================== */
+
+function enviarSiToca() {
+  const hoy = hoyISO();
+  if (!DIAS_DE_ENVIO.includes(Number(hoy.slice(8, 10)))) return;
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty("ultimoEnvio") === hoy) return; // evita duplicados
+  enviarRecordatorio(false);
+  props.setProperty("ultimoEnvio", hoy);
+}
+
+function enviarRecordatorio(esPrueba) {
+  const data = leerDatos();
+  const hoy = hoyISO();
+  const delMes = pendientes(data, hoy).filter((x) => x.fecha && mesIdx(x.fecha) === mesIdx(hoy));
+  const p = partes(hoy);
+  const mesTxt = `${MESES_LARGOS[p.m - 1]} de ${p.y}`;
+
+  const destinos = CORREOS_DESTINO.map((c) => c.trim()).filter(Boolean);
+  const sinCorreo = !destinos.length;
+  const para = sinCorreo ? Session.getEffectiveUser().getEmail() : destinos.join(",");
+
+  const filas = delMes.length
+    ? delMes
+        .map(
+          (x) =>
+            `<tr><td style="${TD}"><b>${esc(x.nombre)}</b></td><td style="${TD}">${esc(x.sim)}</td><td style="${TD}">${fmt(x.fecha)}${x.sugerida ? " <i>(fecha sugerida)</i>" : ""}</td></tr>`,
+        )
+        .join("")
+    : `<tr><td colspan="3" style="${TD}">Este mes no hay evaluaciones programadas.</td></tr>`;
+
+  const html = `
+  <div style="font-family:Arial,Helvetica,sans-serif;color:#08132d;max-width:640px">
+    ${sinCorreo ? `<p style="background:#fff4d6;padding:8px 12px;border-radius:6px;font-size:13px">Aún no se ha capturado el correo de la ${esc(DESTINATARIO)} en el script; este recordatorio llegó a la cuenta que lo envía.</p>` : ""}
+    <div style="background:#123465;color:white;padding:14px 18px;border-radius:8px 8px 0 0">
+      <div style="font-size:13px;opacity:.85">PRAAT · Escuela de Vuelo</div>
+      <div style="font-size:19px;font-weight:bold">Evaluación de instructores de simulador</div>
+    </div>
+    <div style="border:1px solid #c9d9e6;border-top:0;padding:16px 18px;border-radius:0 0 8px 8px">
+      <p style="margin:0 0 12px">Hola ${esc(DESTINATARIO)}, estas son las evaluaciones que tocan en <b>${mesTxt}</b>:</p>
+      <table style="border-collapse:collapse;width:100%;font-size:14px">
+        <tr><th style="${TH}">Instructor</th><th style="${TH}">Simulador</th><th style="${TH}">Fecha</th></tr>
+        ${filas}
+      </table>
+      <p style="margin:16px 0 0"><a href="${URL_CRONOGRAMA}" style="background:#ce0034;color:white;padding:9px 14px;border-radius:6px;text-decoration:none;font-weight:bold">Abrir cronograma</a></p>
+      <p style="font-size:11px;color:#5c687a;margin:16px 0 0">Recordatorio automático de los días ${DIAS_DE_ENVIO.join(", ")} de cada mes, con base en el cronograma publicado.</p>
+    </div>
+  </div>`;
+
+  const texto =
+    `Hola ${DESTINATARIO}, estas son las evaluaciones que tocan en ${mesTxt}:\n\n` +
+    (delMes.length ? delMes.map((x) => `• ${x.nombre} – ${x.sim} – ${fmt(x.fecha)}${x.sugerida ? " (fecha sugerida)" : ""}`).join("\n") : "Este mes no hay evaluaciones programadas.") +
+    `\n\nCronograma: ${URL_CRONOGRAMA}`;
+
+  const opciones = { htmlBody: html, name: "Recordatorios PRAAT" };
+  if (COPIA.trim()) opciones.cc = COPIA.trim();
+  MailApp.sendEmail(para, `${esPrueba ? "[Prueba] " : ""}Evaluaciones de instructores de simulador · ${mesTxt}`, texto, opciones);
+  Logger.log(`Enviado a ${para}${opciones.cc ? " (copia a " + opciones.cc + ")" : ""}. Evaluaciones del mes: ${delMes.length}.`);
+}
+
+/* ==================== DATOS Y REGLAS (iguales que el cronograma) ==================== */
+
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+const MESES_LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const TD = "border:1px solid #c9d9e6;padding:8px 10px;text-align:left";
+const TH = "border:1px solid #c9d9e6;padding:8px 10px;text-align:left;background:#e4eff8;font-size:12px";
+
+function leerDatos() {
+  const txt = UrlFetchApp.fetch(URL_DATOS + "?t=" + Date.now()).getContentText("UTF-8");
+  return JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1));
+}
+const pad = (n) => String(n).padStart(2, "0");
+const hoyISO = () => Utilities.formatDate(new Date(), ZONA, "yyyy-MM-dd");
+const esc = (x) => String(x == null ? "" : x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+function partes(f) {
+  const [y, m, d] = f.split("-").map(Number);
+  return { y, m, d: d || null };
+}
+const mesIdx = (f) => partes(f).y * 12 + partes(f).m - 1;
+function fmt(f) {
+  const p = partes(f);
+  return (p.d ? p.d + " " : "") + MESES[p.m - 1] + " " + p.y;
+}
+function sumarMeses(f, n) {
+  const p = partes(f),
+    i = p.y * 12 + p.m - 1 + n,
+    y = Math.floor(i / 12),
+    m = (i % 12) + 1;
+  return `${y}-${pad(m)}` + (p.d ? "-" + pad(Math.min(p.d, new Date(Date.UTC(y, m, 0)).getUTCDate())) : "");
+}
+function mesesSiguiente(data, e) {
+  if (Number.isFinite(e.siguienteMeses) && e.siguienteMeses > 0) return e.siguienteMeses;
+  if (e.resultado === "Aprobatoria") return data.reglas.aprobatoria;
+  if (e.resultado === "No aprobatoria") return data.reglas.noAprobatoria;
+  return null;
+}
+const porFecha = (a, b) => (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0);
+// Próxima evaluación de cada instructor y simulador: la programada o la sugerida por la regla.
+function pendientes(data) {
+  const out = [];
+  data.instructores.forEach((ins) =>
+    ins.simuladores.forEach((sim) => {
+      const evs = data.evaluaciones.filter((e) => e.instructor === ins.id && e.simulador === sim);
+      const ultima = evs.filter((e) => e.estado === "Realizada").sort(porFecha).pop();
+      const prog = evs.filter((e) => e.estado === "Programada").sort(porFecha)[0];
+      if (prog) out.push({ nombre: ins.nombre, sim, fecha: prog.fecha });
+      else if (ultima && mesesSiguiente(data, ultima)) out.push({ nombre: ins.nombre, sim, fecha: sumarMeses(ultima.fecha, mesesSiguiente(data, ultima)), sugerida: true });
+    }),
+  );
+  return out.sort(porFecha);
+}

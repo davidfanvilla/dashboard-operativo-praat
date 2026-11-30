@@ -57,6 +57,6 @@ Los archivos Word originales están sin cambios en `formatos/originales/`. Las v
 - Las firmas se pueden dibujar con el mouse, el dedo o un lápiz.
 - En el formato del instructor, **Registrar en el cronograma** guarda la supervisión: «6 m» cuenta como aprobatoria y «3 m» como no aprobatoria, y programa la siguiente. Si había una evaluación programada para ese simulador (o «Por confirmar»), se marca como realizada.
 
-## Recordatorio por Telegram
+## Recordatorio por correo
 
-Los días 1, 10 y 15 de cada mes se envía a la Cap. Liz un mensaje de Telegram con las evaluaciones que tocan en ese mes. La configuración está en [recordatorios/LEEME.md](recordatorios/LEEME.md).
+Los días 1, 10 y 15 de cada mes se envía a la Cap. Liz un correo (Gmail) con las evaluaciones que tocan en ese mes. La configuración está en [recordatorios/LEEME.md](recordatorios/LEEME.md).
