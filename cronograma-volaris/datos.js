@@ -93,7 +93,7 @@ const DATOS_INICIALES = {
       "id": "ev-mx3t2hqw",
       "instructor": "ivan-orozco",
       "simulador": "A-320",
-      "fecha": "2026-11",
+      "fecha": "2026-12",
       "estado": "Programada",
       "resultado": "Pendiente",
       "siguienteMeses": null,
@@ -102,5 +102,5 @@ const DATOS_INICIALES = {
       "notas": ""
     }
   ],
-  "guardadoEn": "2026-11-30T21:54:10.904Z"
+  "guardadoEn": "2026-11-30T21:55:07.142Z"
 };
