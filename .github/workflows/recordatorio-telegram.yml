@@ -1,8 +1,8 @@
-# Recordatorio por WhatsApp a la Cap. Liz con las evaluaciones que tocan en el
+# Recordatorio por Telegram a la Cap. Liz con las evaluaciones que tocan en el
 # mes, según el cronograma de simulador. Se envía los días 1, 10 y 15 de cada
 # mes a las 8:07 a. m. (hora de CDMX).
 # Instrucciones: cronograma-simuladores/recordatorios/LEEME.md
-name: Recordatorio WhatsApp de evaluaciones
+name: Recordatorio Telegram de evaluaciones
 
 on:
   schedule:
@@ -17,7 +17,7 @@ on:
 permissions:
   contents: write
 
-concurrency: recordatorio-whatsapp
+concurrency: recordatorio-telegram
 
 jobs:
   recordatorio:
@@ -31,8 +31,8 @@ jobs:
 
       - name: Enviar recordatorio si toca
         env:
-          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
-          WHATSAPP_TELEFONO: ${{ secrets.WHATSAPP_TELEFONO }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DESTINATARIO: "Cap. Liz"
           FORZAR: ${{ github.event_name == 'workflow_dispatch' && inputs.forzar }}
         run: node cronograma-simuladores/recordatorios/recordatorio.js
@@ -45,6 +45,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
           git add cronograma-simuladores/recordatorios/estado.json
-          git commit -m "Recordatorio WhatsApp enviado"
+          git commit -m "Recordatorio Telegram enviado"
           git pull --rebase
           git push
