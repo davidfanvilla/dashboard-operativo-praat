@@ -1,5 +1,5 @@
-// DATOS PUBLICADOS DEL CRONOGRAMA · PROGRAMA VOLARIS. Edita aquí o reemplaza este
-// archivo con el que descarga el botón «Descargar datos.js» de la pestaña Volaris.
+// DATOS PUBLICADOS DEL CRONOGRAMA. Los actualiza la página automáticamente
+// al guardar (o reemplaza este archivo con el de «Descargar datos.js»).
 //
 // Fechas: "AAAA-MM" cuando solo se conoce el mes; "AAAA-MM-DD" con día.
 // estado: "Programada" | "Realizada" | "Cancelada"
@@ -14,11 +14,81 @@ const DATOS_INICIALES = {
     "noAprobatoria": 3,
     "avisoDias": 45
   },
-  "simuladores": ["A-320"],
-  "instructores": [
-    { "id": "gustavo-angeles", "nombre": "Cap. Gustavo Angeles", "simuladores": ["A-320"] },
-    { "id": "ivan-orozco", "nombre": "Cap. Iván Orozco", "simuladores": ["A-320"] },
-    { "id": "eduardo-carballido", "nombre": "Cap. Eduardo Carballido", "simuladores": ["A-320"] }
+  "simuladores": [
+    "A-320"
   ],
-  "evaluaciones": []
+  "instructores": [
+    {
+      "id": "gustavo-angeles",
+      "nombre": "Cap. Gustavo Angeles",
+      "simuladores": [
+        "A-320"
+      ]
+    },
+    {
+      "id": "ivan-orozco",
+      "nombre": "Cap. Iván Orozco",
+      "simuladores": [
+        "A-320"
+      ]
+    },
+    {
+      "id": "eduardo-carballido",
+      "nombre": "Cap. Eduardo Carballido",
+      "simuladores": [
+        "A-320"
+      ]
+    }
+  ],
+  "evaluaciones": [
+    {
+      "id": "ev-mx3iyr0p",
+      "instructor": "gustavo-angeles",
+      "simulador": "A-320",
+      "fecha": "2026-10-30",
+      "estado": "Realizada",
+      "resultado": "Aprobatoria",
+      "siguienteMeses": null,
+      "evaluador": "",
+      "calificacion": null,
+      "notas": ""
+    },
+    {
+      "id": "ev-mx3iyr0r",
+      "instructor": "gustavo-angeles",
+      "simulador": "A-320",
+      "fecha": "2027-04-30",
+      "estado": "Programada",
+      "resultado": "Pendiente",
+      "siguienteMeses": null,
+      "evaluador": "",
+      "calificacion": null,
+      "notas": "Generada automáticamente: 6 meses después de la evaluación de 30 oct 2026 (aprobatoria)."
+    },
+    {
+      "id": "ev-mx3izcst",
+      "instructor": "ivan-orozco",
+      "simulador": "A-320",
+      "fecha": "2026-12-30",
+      "estado": "Programada",
+      "resultado": "Pendiente",
+      "siguienteMeses": null,
+      "evaluador": "",
+      "calificacion": null,
+      "notas": ""
+    },
+    {
+      "id": "ev-mx3izowl",
+      "instructor": "eduardo-carballido",
+      "simulador": "A-320",
+      "fecha": "2026-12-30",
+      "estado": "Programada",
+      "resultado": "Pendiente",
+      "siguienteMeses": null,
+      "evaluador": "",
+      "calificacion": null,
+      "notas": ""
+    }
+  ],
+  "guardadoEn": "2026-11-30T19:22:42.624Z"
 };
