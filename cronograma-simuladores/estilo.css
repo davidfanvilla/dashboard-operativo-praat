@@ -739,3 +739,26 @@ button.gh-conectar {
     min-width: 0;
   }
 }
+
+/* Enlaces solo para el editor (sin llave de GitHub no se muestran). */
+.sin-editor .solo-editor {
+  display: none !important;
+}
+
+/* Formatos: botones alineados al mismo nivel al pie de cada tarjeta. */
+.formatos-lista article {
+  display: flex;
+  flex-direction: column;
+}
+.formatos-lista article p {
+  flex: 1;
+}
+.formato-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+.formato-botones .button {
+  margin: 0;
+}

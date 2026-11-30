@@ -3,10 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!-- Sin la llave de GitHub (visitantes) se ocultan los enlaces solo para el editor. -->
+    <script>
+      try {
+        if (!localStorage.getItem("praat-github-token")) document.documentElement.classList.add("sin-editor");
+      } catch (e) {
+        document.documentElement.classList.add("sin-editor");
+      }
+    </script>
     <title>Cronograma de evaluación a los instructores de simulador · PRAAT</title>
     <!-- Mismo estilo base que el Dashboard Operativo PRAAT. -->
     <link rel="stylesheet" href="../style.css?v=cronograma-1" />
-    <link rel="stylesheet" href="estilo.css?v=16" />
+    <link rel="stylesheet" href="estilo.css?v=17" />
   </head>
   <body>
     <header aria-label="PRAAT Escuela de Vuelo">
@@ -17,7 +25,7 @@
     <div class="dates" id="dates"></div>
     <div class="history-nav">
       <strong>PRAAT:</strong>
-      <a href="../">Dashboard Operativo</a>
+      <a class="solo-editor" href="../">Dashboard Operativo</a>
       <a href="./">Cronograma de simulador</a>
       <a href="formatos/">Formatos de evaluación</a>
       <a href="formatos/#guardadas">Evaluaciones guardadas</a>
@@ -88,16 +96,20 @@
           <article>
             <h3>Lista de verificación de desempeño · Instructor de simulador</h3>
             <p>Supervisión del instructor. Al llenarlo puedes registrar la supervisión en este cronograma: «6 m» cuenta como aprobatoria y «3 m» como no aprobatoria.</p>
-            <a class="button primary" href="formatos/supervision-instructor.html">Llenar en línea</a>
-            <a class="button" href="formatos/supervision-instructor.html?blanco=1" target="_blank">Imprimir en blanco</a>
-            <a class="button" href="formatos/originales/Formato_Supervision_Instructor_Simulador.docx" download>Original (Word)</a>
+            <div class="formato-botones">
+              <a class="button primary" href="formatos/supervision-instructor.html">Llenar en línea</a>
+              <a class="button" href="formatos/supervision-instructor.html?blanco=1" target="_blank">Imprimir en blanco</a>
+              <a class="button" href="formatos/originales/Formato_Supervision_Instructor_Simulador.docx" download>Original (Word)</a>
+            </div>
           </article>
           <article>
             <h3>Evaluación de vuelo · Alumno</h3>
             <p>Evaluación del alumno en simulador, fase inicial (monomotor / bimotor básico).</p>
-            <a class="button primary" href="formatos/evaluacion-alumno.html">Llenar en línea</a>
-            <a class="button" href="formatos/evaluacion-alumno.html?blanco=1" target="_blank">Imprimir en blanco</a>
-            <a class="button" href="formatos/originales/Formato_Evaluacion_de_Vuelo_Alumno.docx" download>Original (Word)</a>
+            <div class="formato-botones">
+              <a class="button primary" href="formatos/evaluacion-alumno.html">Llenar en línea</a>
+              <a class="button" href="formatos/evaluacion-alumno.html?blanco=1" target="_blank">Imprimir en blanco</a>
+              <a class="button" href="formatos/originales/Formato_Evaluacion_de_Vuelo_Alumno.docx" download>Original (Word)</a>
+            </div>
           </article>
         </div>
       </section>
