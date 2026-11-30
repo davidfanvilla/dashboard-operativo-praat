@@ -1,0 +1,51 @@
+# Recordatorio por WhatsApp a la Cap. Liz con las evaluaciones pendientes del
+# cronograma de simulador. Corre todos los días a las 8:07 a. m. (hora de CDMX),
+# pero solo envía cuando ya pasaron 8 días desde el último envío.
+# Instrucciones: cronograma-simuladores/recordatorios/LEEME.md
+name: Recordatorio WhatsApp de evaluaciones
+
+on:
+  schedule:
+    - cron: "7 14 * * *"
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: "Enviar ahora aunque no hayan pasado 8 días"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency: recordatorio-whatsapp
+
+jobs:
+  recordatorio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Enviar recordatorio si toca
+        env:
+          CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
+          WHATSAPP_TELEFONO: ${{ secrets.WHATSAPP_TELEFONO }}
+          DESTINATARIO: "Cap. Liz"
+          CADA_DIAS: "8"
+          FORZAR: ${{ github.event_name == 'workflow_dispatch' && inputs.forzar }}
+        run: node cronograma-simuladores/recordatorios/recordatorio.js
+
+      # Guarda la fecha del envío (también mantiene activo el repositorio para
+      # que GitHub no pause este programa por inactividad).
+      - name: Registrar fecha del envío
+        run: |
+          if git diff --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add cronograma-simuladores/recordatorios/estado.json
+          git commit -m "Recordatorio WhatsApp enviado"
+          git pull --rebase
+          git push

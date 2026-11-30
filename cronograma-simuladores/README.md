@@ -56,3 +56,7 @@ Los archivos Word originales están sin cambios en `formatos/originales/`. Las v
 - **Imprimir / PDF** imprime en tamaño carta, en 2 páginas, como el original. **Imprimir en blanco** abre el formato vacío.
 - Las firmas se pueden dibujar con el mouse, el dedo o un lápiz.
 - En el formato del instructor, **Registrar en el cronograma** guarda la supervisión: «6 m» cuenta como aprobatoria y «3 m» como no aprobatoria, y programa la siguiente. Si había una evaluación programada para ese simulador (o «Por confirmar»), se marca como realizada.
+
+## Recordatorio por WhatsApp
+
+Cada 8 días se envía a la Cap. Liz un WhatsApp con las evaluaciones vencidas, las de este mes, las próximas y las que no tienen fecha. La configuración está en [recordatorios/LEEME.md](recordatorios/LEEME.md).
