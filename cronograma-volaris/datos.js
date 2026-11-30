@@ -31,6 +31,13 @@ const DATOS_INICIALES = {
       "simuladores": [
         "A-320"
       ]
+    },
+    {
+      "id": "ivan-orozco",
+      "nombre": "Cap. Ivan Orozco",
+      "simuladores": [
+        "A-320"
+      ]
     }
   ],
   "evaluaciones": [
@@ -71,5 +78,5 @@ const DATOS_INICIALES = {
       "notas": ""
     }
   ],
-  "guardadoEn": "2026-11-30T21:55:26.650Z"
+  "guardadoEn": "2026-11-30T21:56:17.798Z"
 };
