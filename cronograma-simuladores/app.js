@@ -138,7 +138,10 @@ function asignaciones() {
 /* ---------- Presentación ---------- */
 const pill = (t) => `<span class="pill" data-estado="${esc(t)}">${esc(t)}</span>`;
 const resPill = (t) => `<span class="res" data-resultado="${esc(t)}">${esc(t)}</span>`;
-let calInicio = hoyIdx() - 2;
+// Meses visibles del calendario según el ancho de la pantalla (celular, tablet, computadora).
+const mesesVisibles = () => (window.innerWidth < 480 ? 4 : window.innerWidth < 650 ? 6 : 12);
+const inicioCalendario = () => hoyIdx() - (mesesVisibles() < 12 ? 1 : 2);
+let calInicio = inicioCalendario();
 
 function render() {
   const asig = asignaciones(),
@@ -168,6 +171,7 @@ function render() {
   renderCalendario(asig);
   renderHistorial();
   renderInstructores();
+  etiquetarTablas();
 
   $("saved").textContent = savedAt
     ? "Último guardado en este navegador: " + new Date(savedAt).toLocaleString("es-MX") + "."
@@ -211,7 +215,7 @@ function renderProximas(asig) {
 }
 
 function renderCalendario(asig) {
-  const n = window.innerWidth < 650 ? 6 : 12,
+  const n = mesesVisibles(),
     meses = Array.from({ length: n }, (_, k) => calInicio + k),
     h = hoyIdx();
   // Filas: asignaciones vigentes y combinaciones que solo aparecen en el historial.
@@ -287,6 +291,16 @@ function renderHistorial() {
           .join("")
       : `<tr><td colspan="10">No hay evaluaciones con esos filtros.</td></tr>`) +
     "</tbody>";
+  etiquetarTablas();
+}
+
+// En celular las tablas se muestran como tarjetas: cada celda lleva el nombre de su columna.
+function etiquetarTablas() {
+  for (const id of ["proximas", "instructores", "historial"]) {
+    const t = $(id),
+      titulos = [...t.querySelectorAll("thead th")].map((th) => th.textContent.trim());
+    t.querySelectorAll("tbody tr").forEach((tr) => [...tr.children].forEach((td, i) => td.setAttribute("data-label", titulos[i] || "")));
+  }
 }
 
 function renderInstructores() {
@@ -534,7 +548,7 @@ $("nuevo-instructor").onclick = () => abrirInstructor(null);
 for (const id of ["f-instructor", "f-simulador", "f-estado"]) $(id).onchange = renderHistorial;
 $("cal-prev").onclick = () => ((calInicio -= 3), render());
 $("cal-next").onclick = () => ((calInicio += 3), render());
-$("cal-hoy").onclick = () => ((calInicio = hoyIdx() - 2), render());
+$("cal-hoy").onclick = () => ((calInicio = inicioCalendario()), render());
 $("export").onclick = () =>
   descargar(`cronograma-simuladores-${isoHoy()}.json`, JSON.stringify(data, null, 2), "application/json");
 $("import").onchange = async (ev) => {
@@ -577,10 +591,10 @@ $("full").onclick = async () => {
     toast("Utiliza F11 para pantalla completa.");
   }
 };
-let anchoPrevio = window.innerWidth < 650;
+let anchoPrevio = mesesVisibles();
 window.addEventListener("resize", () => {
-  const ahora = window.innerWidth < 650;
-  if (ahora !== anchoPrevio) ((anchoPrevio = ahora), render());
+  const ahora = mesesVisibles();
+  if (ahora !== anchoPrevio) ((anchoPrevio = ahora), (calInicio = inicioCalendario()), render());
 });
 
 render();

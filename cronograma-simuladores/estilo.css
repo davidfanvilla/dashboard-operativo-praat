@@ -473,3 +473,184 @@ a.button.mini {
     display: none;
   }
 }
+
+/* ===== Celulares y tablets ===== */
+.hdr-logo {
+  display: none;
+}
+/* Encabezado legible en tablet y celular (la imagen de fondo queda muy pequeña). */
+@media (max-width: 900px) {
+  body:not(.volaris) header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: auto;
+    min-height: 0;
+    padding: 12px 16px;
+    background: white;
+    border-bottom: 4px solid var(--navy);
+  }
+  body:not(.volaris) header:after {
+    display: none;
+  }
+  .hdr-logo {
+    display: block;
+    height: 52px;
+    width: auto;
+    flex-shrink: 0;
+  }
+  body:not(.volaris) header h1 {
+    position: static;
+    padding: 0 0 0 14px;
+    border-left: 2px solid #c9d9e6;
+    background: none;
+    font-size: clamp(15px, 3.4vw, 26px);
+    line-height: 1.2;
+  }
+}
+@media (max-width: 650px) {
+  .hdr-logo {
+    height: 38px;
+  }
+  body:not(.volaris) header h1 {
+    font-size: 15px;
+    padding-left: 10px;
+  }
+  .pestanas {
+    padding: 10px 8px 0;
+  }
+  .pestanas a {
+    flex: 1;
+    text-align: center;
+    padding: 9px 6px;
+  }
+  /* Calendario: menos meses y columna de nombres más angosta. */
+  #calendario {
+    min-width: 0;
+  }
+  #calendario th.cal-nombre,
+  #calendario td.cal-nombre {
+    width: 118px;
+    padding-left: 6px;
+    font-size: 12px;
+  }
+  #calendario th {
+    font-size: 11px;
+    padding: 6px 2px;
+  }
+  h2 .cal-nav {
+    float: none;
+    display: flex;
+    margin-top: 6px;
+  }
+  .leyenda {
+    font-size: 11px;
+  }
+  /* Tablas como tarjetas. */
+  :is(#proximas, #instructores, #historial, #guardadas-tabla),
+  :is(#proximas, #instructores, #historial, #guardadas-tabla) :is(tbody, tr, td) {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;
+  }
+  :is(#proximas, #instructores, #historial, #guardadas-tabla) thead {
+    display: none;
+  }
+  :is(#proximas, #instructores, #historial, #guardadas-tabla) tr {
+    margin: 0 0 12px;
+    border: 1px solid #c9d9e6;
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+  }
+  :is(#proximas, #instructores, #historial, #guardadas-tabla) td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    border: 0;
+    border-bottom: 1px solid #eef2f6;
+    padding: 8px 12px;
+    text-align: right;
+    font-size: 14px;
+    white-space: normal !important;
+  }
+  :is(#proximas, #instructores, #historial, #guardadas-tabla) td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    font-size: 12px;
+    color: #5c687a;
+    text-align: left;
+  }
+  :is(#proximas, #instructores, #historial, #guardadas-tabla) td:first-child {
+    justify-content: flex-start;
+    background: var(--navy);
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    text-align: left;
+  }
+  :is(#proximas, #instructores, #historial, #guardadas-tabla) td:first-child::before,
+  :is(#proximas, #instructores, #historial, #guardadas-tabla) td.acc::before,
+  :is(#proximas, #instructores, #historial, #guardadas-tabla) td[colspan]::before {
+    display: none;
+  }
+  :is(#proximas, #instructores, #historial, #guardadas-tabla) td.txt,
+  #instructores td:nth-child(2) {
+    display: block;
+    text-align: left;
+  }
+  :is(#proximas, #instructores, #historial, #guardadas-tabla) td.txt::before,
+  #instructores td:nth-child(2)::before {
+    display: block;
+    margin-bottom: 4px;
+  }
+  :is(#proximas, #instructores, #historial, #guardadas-tabla) td.acc {
+    justify-content: flex-end;
+    border-bottom: 0;
+  }
+  :is(#proximas, #instructores, #historial, #guardadas-tabla) td[colspan] {
+    text-align: left;
+    color: inherit;
+    background: none;
+  }
+  :is(#proximas, #instructores, #historial, #guardadas-tabla) button.mini,
+  :is(#proximas, #instructores, #historial, #guardadas-tabla) a.button.mini {
+    font-size: 13px;
+    padding: 7px 11px;
+  }
+  .filtros select,
+  .filtros input[type="search"] {
+    min-width: 0;
+    width: 100%;
+  }
+  .filtros label {
+    flex: 1 1 140px;
+  }
+  .guardadas .filtros .grow {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  /* Ventanas de captura a una sola columna. */
+  dialog {
+    width: calc(100vw - 16px);
+    max-width: none;
+    margin: auto;
+    padding: 14px;
+  }
+  dialog fieldset {
+    grid-template-columns: 1fr !important;
+  }
+  dialog fieldset .field input,
+  dialog fieldset .field select,
+  dialog fieldset .field textarea {
+    width: 100%;
+  }
+  dialog .actions {
+    flex-wrap: wrap;
+  }
+}

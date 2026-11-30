@@ -51,6 +51,9 @@ function pintarGuardadas() {
           .join("")
       : `<tr><td colspan="8">Aún no hay evaluaciones guardadas. Llena un formato y pulsa «Guardar evaluación».</td></tr>`) +
     "</tbody>";
+  // Nombre de columna en cada celda para la vista de tarjetas en celular.
+  const titulos = [...document.querySelectorAll("#guardadas-tabla thead th")].map((th) => th.textContent.trim());
+  document.querySelectorAll("#guardadas-tabla tbody tr").forEach((tr) => [...tr.children].forEach((td, i) => td.setAttribute("data-label", titulos[i] || "")));
 }
 
 document.addEventListener("click", async (ev) => {

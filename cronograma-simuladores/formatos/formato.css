@@ -429,3 +429,37 @@ hr.linea {
 .guardado {
   font-weight: bold;
 }
+
+/* Celular: la barra no se queda fija para dejar espacio al formato. */
+@media screen and (max-width: 650px) {
+  .barra {
+    position: static;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .barra .grow {
+    display: none;
+  }
+  .barra button,
+  .barra .boton {
+    flex: 1 1 45%;
+    text-align: center;
+  }
+  .barra #guardar {
+    flex-basis: 100%;
+    order: -1;
+  }
+  .guardado {
+    flex-basis: 100%;
+  }
+  .registro select {
+    margin: 6px 0;
+    width: 100%;
+  }
+  /* Campos de texto del formato a todo lo ancho de su casilla. */
+  .control input.largo {
+    flex-basis: 100%;
+    min-height: 26px;
+    font-size: 13px;
+  }
+}
