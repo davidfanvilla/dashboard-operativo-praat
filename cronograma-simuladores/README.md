@@ -59,4 +59,4 @@ Los archivos Word originales están sin cambios en `formatos/originales/`. Las v
 
 ## Recordatorio por WhatsApp
 
-Cada 8 días se envía a la Cap. Liz un WhatsApp con las evaluaciones vencidas, las de este mes, las próximas y las que no tienen fecha. La configuración está en [recordatorios/LEEME.md](recordatorios/LEEME.md).
+Los días 1, 10 y 15 de cada mes se envía a la Cap. Liz un WhatsApp con las evaluaciones que tocan en ese mes. La configuración está en [recordatorios/LEEME.md](recordatorios/LEEME.md).

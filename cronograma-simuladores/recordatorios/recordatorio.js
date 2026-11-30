@@ -1,6 +1,6 @@
 // RECORDATORIO POR WHATSAPP DE LAS EVALUACIONES A INSTRUCTORES DE SIMULADOR.
-// Lo ejecuta GitHub Actions (.github/workflows/recordatorio-whatsapp.yml) todos
-// los días; solo envía cuando ya pasaron CADA_DIAS desde el último envío.
+// Lo ejecuta GitHub Actions (.github/workflows/recordatorio-whatsapp.yml) los días
+// 1, 10 y 15 de cada mes, con las evaluaciones que tocan en el mes en curso.
 // Lee los datos publicados en ../datos.js y envía con CallMeBot.
 // Sin CALLMEBOT_APIKEY / WHATSAPP_TELEFONO solo muestra el mensaje (prueba).
 const fs = require("fs");
@@ -10,7 +10,6 @@ const vm = require("vm");
 const DIR = __dirname;
 const ESTADO = path.join(DIR, "estado.json");
 const URL_CRONOGRAMA = "https://davidfanvilla.github.io/dashboard-operativo-praat/cronograma-simuladores/";
-const CADA_DIAS = Number(process.env.CADA_DIAS || 8);
 const DESTINATARIO = process.env.DESTINATARIO || "Cap. Liz";
 const FORZAR = process.env.FORZAR === "true";
 const APIKEY = (process.env.CALLMEBOT_APIKEY || "").trim();
@@ -82,32 +81,27 @@ function pendientes() {
 
 /* ---------- Mensaje ---------- */
 function mensaje() {
-  const p = pendientes();
-  const linea = (x) => `• ${x.nombre} – ${x.sim}${x.fecha ? " – " + fmt(x.fecha) : ""}${x.sugerida ? " (sugerida)" : ""}`;
-  const bloque = (titulo, lista) => (lista.length ? `\n*${titulo}*\n${lista.map(linea).join("\n")}\n` : "");
-  const vencidas = p.filter((x) => x.estado === "Vencida"),
-    mes = p.filter((x) => x.estado === "Este mes"),
-    proximas = p.filter((x) => x.estado === "Próxima"),
-    sinFecha = p.filter((x) => x.estado === "Sin fecha");
-  const h = partes(HOY);
-  let t = `*PRAAT · Evaluación de instructores de simulador*\nHola ${DESTINATARIO}, este es el recordatorio de evaluaciones según el cronograma (${fmt(HOY)}).\n`;
-  t += bloque("⚠️ Vencidas", vencidas);
-  t += bloque(`📅 Este mes (${MESES[h.m - 1]} ${h.y})`, mes);
-  t += bloque(`🔜 Próximas (${data.reglas.avisoDias} días)`, proximas);
-  t += bloque("📝 Sin fecha programada", sinFecha);
-  if (!vencidas.length && !mes.length && !proximas.length) t += "\nNo hay evaluaciones pendientes en las próximas semanas.\n";
-  t += `\nCronograma: ${URL_CRONOGRAMA}`;
+  const h = partes(HOY),
+    MESES_LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    mesTxt = `${MESES_LARGOS[h.m - 1]} de ${h.y}`;
+  // Solo las evaluaciones que tocan en el mes en curso (programadas o sugeridas por la regla).
+  const delMes = pendientes().filter((x) => x.fecha && mesIdx(x.fecha) === mesIdx(HOY));
+  const linea = (x) => `• ${x.nombre} – ${x.sim} – ${fmt(x.fecha)}${x.sugerida ? " (fecha sugerida)" : ""}`;
+  let t = `*PRAAT · Evaluación de instructores de simulador*\nHola ${DESTINATARIO}, estas son las evaluaciones que tocan en ${mesTxt}:\n\n`;
+  t += delMes.length ? delMes.map(linea).join("\n") : "Este mes no hay evaluaciones programadas.";
+  t += `\n\nCronograma: ${URL_CRONOGRAMA}`;
   return t;
 }
 
 /* ---------- Envío ---------- */
 async function main() {
   const estado = fs.existsSync(ESTADO) ? JSON.parse(fs.readFileSync(ESTADO, "utf8")) : { ultimoEnvio: null, historial: [] };
-  const desde = estado.ultimoEnvio ? Math.round(dia(HOY) - dia(estado.ultimoEnvio)) : null;
+
   const texto = mensaje();
   console.log(texto + "\n");
-  if (!FORZAR && desde !== null && desde < CADA_DIAS) {
-    console.log(`No toca enviar: último envío ${estado.ultimoEnvio} (hace ${desde} días; se envía cada ${CADA_DIAS}).`);
+  // Evita enviar dos veces el mismo día si GitHub repite la ejecución.
+  if (!FORZAR && estado.ultimoEnvio === HOY) {
+    console.log(`Ya se envió hoy (${HOY}).`);
     return;
   }
   if (!APIKEY || !TELEFONO) {

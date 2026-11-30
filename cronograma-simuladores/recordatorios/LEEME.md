@@ -1,14 +1,8 @@
 # Recordatorio por WhatsApp a la Cap. Liz
 
-Cada 8 días le llega a la Cap. Liz un WhatsApp con las evaluaciones a instructores de simulador:
+Los días **1, 10 y 15 de cada mes**, a las 8:07 a. m., le llega a la Cap. Liz un WhatsApp con las evaluaciones a instructores de simulador que **tocan en ese mes** (programadas o sugeridas por la regla de 6/3 meses), con el enlace al cronograma. Las que ya se registraron como realizadas no aparecen. Si en el mes no hay ninguna, el mensaje lo indica.
 
-- **Vencidas**: fecha pasada sin resultado registrado.
-- **Este mes**.
-- **Próximas**: dentro de los días de aviso del cronograma (45).
-- **Sin fecha programada**.
-- El enlace al cronograma.
-
-Lo envía GitHub automáticamente con [.github/workflows/recordatorio-whatsapp.yml](../../.github/workflows/recordatorio-whatsapp.yml). El programa corre todos los días a las 8:07 a. m. y solo envía si ya pasaron 8 días desde el último envío. Para el envío usa CallMeBot, un servicio gratuito.
+Lo envía GitHub automáticamente con [.github/workflows/recordatorio-whatsapp.yml](../../.github/workflows/recordatorio-whatsapp.yml). Para el envío usa CallMeBot, un servicio gratuito.
 
 ## Configuración (una sola vez)
 
@@ -30,7 +24,7 @@ En el repositorio: **Settings → Secrets and variables → Actions → New repo
 ### 3. Probar
 
 1. **Actions → Recordatorio WhatsApp de evaluaciones → Run workflow → Run workflow**.
-2. En unos segundos le llega el mensaje. Ese envío cuenta como el primero: el siguiente sale 8 días después.
+2. En unos segundos le llega el mensaje. Después se envía solo los días 1, 10 y 15.
 3. Si falla, GitHub manda un correo. Abre la ejecución para ver el motivo. Por ejemplo, «APIKey is invalid» significa que la clave o el teléfono no coinciden con los que se registraron en CallMeBot.
 
 ## Qué datos usa
@@ -42,8 +36,7 @@ Usa los datos **publicados** en `cronograma-simuladores/datos.js`. Lo que se cap
 En el archivo del workflow:
 
 - **Nombre** en el saludo: `DESTINATARIO`.
-- **Cada cuántos días** se envía: `CADA_DIAS`.
-- **Hora**: `cron`. Está en hora UTC: `7 14` son las 8:07 a. m. en CDMX.
+- **Días y hora**: `cron`. Está en hora UTC: `"7 14 1,10,15 * *"` son las 8:07 a. m. en CDMX los días 1, 10 y 15. Para cambiar los días, edita `1,10,15`.
 
 El texto del mensaje se arma en [recordatorio.js](recordatorio.js), en la función `mensaje()`.
 

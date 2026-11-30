@@ -1,16 +1,16 @@
-# Recordatorio por WhatsApp a la Cap. Liz con las evaluaciones pendientes del
-# cronograma de simulador. Corre todos los días a las 8:07 a. m. (hora de CDMX),
-# pero solo envía cuando ya pasaron 8 días desde el último envío.
+# Recordatorio por WhatsApp a la Cap. Liz con las evaluaciones que tocan en el
+# mes, según el cronograma de simulador. Se envía los días 1, 10 y 15 de cada
+# mes a las 8:07 a. m. (hora de CDMX).
 # Instrucciones: cronograma-simuladores/recordatorios/LEEME.md
 name: Recordatorio WhatsApp de evaluaciones
 
 on:
   schedule:
-    - cron: "7 14 * * *"
+    - cron: "7 14 1,10,15 * *"
   workflow_dispatch:
     inputs:
       forzar:
-        description: "Enviar ahora aunque no hayan pasado 8 días"
+        description: "Enviar ahora aunque ya se haya enviado hoy"
         type: boolean
         default: true
 
@@ -34,7 +34,6 @@ jobs:
           CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
           WHATSAPP_TELEFONO: ${{ secrets.WHATSAPP_TELEFONO }}
           DESTINATARIO: "Cap. Liz"
-          CADA_DIAS: "8"
           FORZAR: ${{ github.event_name == 'workflow_dispatch' && inputs.forzar }}
         run: node cronograma-simuladores/recordatorios/recordatorio.js
 
