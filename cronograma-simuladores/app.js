@@ -1,6 +1,8 @@
 // FUNCIONAMIENTO DEL CRONOGRAMA. Los datos están en datos.js.
 const PUBLICADOS = DATOS_INICIALES;
-const KEY = "praat-cronograma-simuladores-v1";
+// Cada programa (PRAAT, Volaris) guarda sus datos aparte; la página puede fijar su clave y carpeta.
+const KEY = window.CRONOGRAMA_KEY || "praat-cronograma-simuladores-v1";
+const CARPETA = window.CRONOGRAMA_CARPETA || "cronograma-simuladores";
 const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 const ESTADOS = ["Programada", "Realizada", "Cancelada"];
 const RESULTADOS = ["Pendiente", "Aprobatoria", "No aprobatoria", "No registrado"];
@@ -557,7 +559,7 @@ $("descargar-datos").onclick = () => {
 // siguienteMeses: meses hasta la siguiente evaluación (vacío = según regla).
 `;
   descargar("datos.js", cabecera + "const DATOS_INICIALES = " + JSON.stringify(d, null, 2) + ";\n", "text/javascript");
-  toast("Sube este datos.js a la carpeta cronograma-simuladores en GitHub para publicarlo.");
+  toast(`Sube este datos.js a la carpeta ${CARPETA} en GitHub para publicarlo.`);
 };
 $("reset").onclick = () => {
   if (!confirm("Esto reemplaza los cambios guardados en este navegador por los datos publicados. ¿Continuar?")) return;

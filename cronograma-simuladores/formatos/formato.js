@@ -2,7 +2,10 @@
 // El contenido de cada formato reproduce el archivo Word original sin cambios.
 const F = FORMATO;
 const KEY = "praat-formato-" + F.id;
-const KEY_CRONO = "praat-cronograma-simuladores-v1";
+// ?programa=volaris usa el cronograma del programa Volaris en lugar del de PRAAT.
+const PROGRAMA = new URLSearchParams(location.search).get("programa") === "volaris" ? "Volaris" : "PRAAT";
+const KEY_CRONO = PROGRAMA === "Volaris" ? "praat-cronograma-volaris-v1" : "praat-cronograma-simuladores-v1";
+const URL_CRONO = PROGRAMA === "Volaris" ? "../../cronograma-volaris/" : "../";
 const PARAMS = new URLSearchParams(location.search);
 const BLANCO = PARAMS.has("blanco");
 const ABRIR = PARAMS.get("abrir"); // id de una evaluación guardada
@@ -18,7 +21,8 @@ function cronoData() {
     const s = JSON.parse(localStorage.getItem(KEY_CRONO));
     if (s && s.data) return s.data;
   } catch {}
-  return typeof DATOS_INICIALES !== "undefined" ? JSON.parse(JSON.stringify(DATOS_INICIALES)) : null;
+  const pub = PROGRAMA === "Volaris" ? window.DATOS_VOLARIS : typeof DATOS_INICIALES !== "undefined" ? DATOS_INICIALES : null;
+  return pub ? JSON.parse(JSON.stringify(pub)) : null;
 }
 
 /* ---------- Construcción del formato ---------- */
@@ -180,6 +184,7 @@ async function guardarEvaluacion() {
     id: estado._registro || F.id + "-" + Date.now().toString(36),
     formato: F.id,
     formatoNombre: F.nombre,
+    programa: PROGRAMA,
     pagina: location.pathname.split("/").pop(),
     fecha,
     evaluado,
@@ -393,7 +398,7 @@ function registrar() {
   const t = new Date();
   d.actualizado = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
   localStorage.setItem(KEY_CRONO, JSON.stringify({ data: d, savedAt: t.toISOString() }));
-  toast(`Registrada en el cronograma de este navegador.${extra} <a href="../">Ver cronograma</a>`, true);
+  toast(`Registrada en el cronograma ${PROGRAMA} de este navegador.${extra} <a href="${URL_CRONO}">Ver cronograma</a>`, true);
 }
 
 function toast(t, html) {
@@ -405,6 +410,20 @@ function toast(t, html) {
 }
 
 async function iniciar() {
+  if (PROGRAMA === "Volaris") {
+    // Datos publicados del programa Volaris y enlaces de regreso a su cronograma.
+    try {
+      const txt = await (await fetch("../../cronograma-volaris/datos.js")).text();
+      window.DATOS_VOLARIS = new Function(txt + "\nreturn DATOS_INICIALES;")();
+    } catch {}
+    document.querySelectorAll(".barra a").forEach((a) => {
+      const h = a.getAttribute("href");
+      if (h === "../") a.href = URL_CRONO;
+      else if (h.startsWith("./")) a.href = "./?programa=volaris" + h.slice(2);
+    });
+    const tit = document.querySelector(".registro h2");
+    if (tit) tit.textContent += " · Programa Volaris";
+  }
   construir();
   cargar();
   if (ABRIR) {

@@ -42,9 +42,9 @@ function pintarGuardadas() {
     (lista.length
       ? lista
           .map((r) => {
-            const pag = r.pagina || r.formato + ".html";
+            const pag = (r.pagina || r.formato + ".html") + (r.programa === "Volaris" ? "?programa=volaris&" : "?");
             const pendiente = Almacen.url && !r.enviado;
-            return `<tr><td>${escG(r.evaluado)}</td><td><b>${fechaG(r.fecha)}</b></td><td>${escG(r.formatoNombre || r.formato)}</td><td>${escG(r.evaluador) || "—"}</td><td>${escG(r.detalle) || "—"}</td><td>${r.s} / ${r.t}</td><td><small>${new Date(r.actualizado).toLocaleString("es-MX", { dateStyle: "short", timeStyle: "short" })}<br>${escG(r.origen || "Este equipo")}${pendiente ? " · <b>sin enviar</b>" : ""}</small></td><td class="acc"><a class="button mini primary" href="${pag}?abrir=${encodeURIComponent(r.id)}">Abrir</a> <a class="button mini" href="${pag}?abrir=${encodeURIComponent(r.id)}&imprimir=1" target="_blank">Imprimir</a>${
+            return `<tr><td>${escG(r.evaluado)}</td><td><b>${fechaG(r.fecha)}</b></td><td>${escG(r.formatoNombre || r.formato)}${r.programa ? `<br><small>Programa ${escG(r.programa)}</small>` : ""}</td><td>${escG(r.evaluador) || "—"}</td><td>${escG(r.detalle) || "—"}</td><td>${r.s} / ${r.t}</td><td><small>${new Date(r.actualizado).toLocaleString("es-MX", { dateStyle: "short", timeStyle: "short" })}<br>${escG(r.origen || "Este equipo")}${pendiente ? " · <b>sin enviar</b>" : ""}</small></td><td class="acc"><a class="button mini primary" href="${pag}abrir=${encodeURIComponent(r.id)}">Abrir</a> <a class="button mini" href="${pag}abrir=${encodeURIComponent(r.id)}&imprimir=1" target="_blank">Imprimir</a>${
               pendiente ? ` <button class="mini" data-enviar="${escG(r.id)}">Enviar</button>` : ""
             } <button class="mini danger" data-borrar="${escG(r.id)}">Eliminar</button></td></tr>`;
           })

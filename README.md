@@ -4,6 +4,8 @@
 
 [Cronograma de evaluación a los instructores de simulador](https://davidfanvilla.github.io/dashboard-operativo-praat/cronograma-simuladores/) · [instrucciones](cronograma-simuladores/README.md)
 
+[Cronograma de evaluación · Programa Volaris](https://davidfanvilla.github.io/dashboard-operativo-praat/cronograma-volaris/) · [instrucciones](cronograma-volaris/README.md)
+
 ## Qué archivo editar
 
 | Quiero cambiar… | Archivo |

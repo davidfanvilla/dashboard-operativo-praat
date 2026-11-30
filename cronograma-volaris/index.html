@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cronograma de evaluación a los instructores de simulador · Programa Volaris · PRAAT</title>
+    <!-- Mismo estilo base que el Dashboard Operativo PRAAT. -->
+    <link rel="stylesheet" href="../style.css?v=cronograma-1" />
+    <link rel="stylesheet" href="../cronograma-simuladores/estilo.css?v=9" />
+    <link rel="stylesheet" href="volaris.css?v=1" />
+  </head>
+  <body class="volaris">
+    <header class="vh" aria-label="PRAAT Escuela de Vuelo · Programa Volaris">
+      <img class="vh-praat" src="../cronograma-simuladores/formatos/logo-praat.png" alt="PRAAT Escuela de Vuelo" />
+      <div class="vh-titulo">
+        <h1>Cronograma de evaluación a los instructores de simulador</h1>
+        <span class="vh-programa">Programa Volaris</span>
+      </div>
+      <!-- Logo de Volaris: sube el archivo como logo-volaris.png en esta carpeta. -->
+      <img class="vh-volaris" src="logo-volaris.png" alt="Volaris" onerror="this.remove()" />
+      <div class="vh-avion"><img src="a320-volaris.svg" alt="Airbus A320" /></div>
+    </header>
+    <div class="dates" id="dates"></div>
+    <div class="history-nav">
+      <strong>PRAAT:</strong>
+      <a href="../">Dashboard Operativo</a>
+      <a href="../cronograma-simuladores/">Cronograma PRAAT</a>
+      <a href="./">Cronograma Volaris</a>
+      <a href="../cronograma-simuladores/formatos/?programa=volaris">Formatos de evaluación</a>
+      <a href="../cronograma-simuladores/formatos/?programa=volaris#guardadas">Evaluaciones guardadas</a>
+    </div>
+    <div class="pestanas" role="tablist" aria-label="Programa">
+      <a href="../cronograma-simuladores/" role="tab" aria-selected="false">Programa PRAAT</a>
+      <a href="./" class="activa" role="tab" aria-selected="true">Programa Volaris</a>
+    </div>
+    <main>
+      <section id="kpis" class="kpis"></section>
+
+      <section class="week-note">
+        <b>Regla de estandarización</b>
+        <p id="reglas"></p>
+      </section>
+
+      <section class="panel calendario">
+        <h2>
+          ▥ Calendario de evaluaciones
+          <span class="cal-nav">
+            <button type="button" id="cal-prev" aria-label="Meses anteriores">‹</button>
+            <button type="button" id="cal-hoy">Hoy</button>
+            <button type="button" id="cal-next" aria-label="Meses siguientes">›</button>
+          </span>
+        </h2>
+        <div class="tablewrap"><table id="calendario"></table></div>
+        <p class="foot leyenda">
+          <span class="mk ok">✓</span> Aprobatoria
+          <span class="mk bad">✗</span> No aprobatoria
+          <span class="mk done">✓</span> Realizada sin resultado registrado
+          <span class="mk prog">●</span> Programada
+          <span class="mk late">●</span> Vencida
+          <span class="mk sug">◌</span> Sugerida por la regla
+        </p>
+      </section>
+
+
+
+      <section class="panel proximas">
+          <h2>◷ Próximas evaluaciones</h2>
+          <div class="tablewrap"><table id="proximas"></table></div>
+          <p class="foot">
+            «Por programar» es una fecha sugerida por la regla a partir de la
+            última evaluación; pulsa «Programar» para confirmarla.
+          </p>
+      </section>
+
+      <section class="panel historial">
+        <h2>♙ Instructores y simuladores</h2>
+        <div class="tablewrap"><table id="instructores"></table></div>
+        <p class="foot">Cada simulador muestra su próxima evaluación (rojo: vencida; amarillo: este mes). «Editar» cambia el nombre y los simuladores; «Eliminar» borra al instructor y su historial (pide confirmación).</p>
+      </section>
+
+      <section class="panel historial">
+        <h2>✓ Historial y registro de evaluaciones</h2>
+        <div class="filtros">
+          <label>Instructor <select id="f-instructor"></select></label>
+          <label>Simulador <select id="f-simulador"></select></label>
+          <label>Estado <select id="f-estado"></select></label>
+          <button type="button" class="primary" id="nueva-2">＋ Evaluación realizada</button>
+        </div>
+        <div class="tablewrap"><table id="historial"></table></div>
+      </section>
+
+      <section class="panel formatos">
+        <h2>🖹 Formatos de evaluación</h2>
+        <div class="formatos-lista">
+          <article>
+            <h3>Lista de verificación de desempeño · Instructor de simulador</h3>
+            <p>Supervisión del instructor. Al llenarlo puedes registrar la supervisión en este cronograma del programa Volaris: «6 m» cuenta como aprobatoria y «3 m» como no aprobatoria.</p>
+            <a class="button primary" href="../cronograma-simuladores/formatos/supervision-instructor.html?programa=volaris">Llenar en línea</a>
+            <a class="button" href="../cronograma-simuladores/formatos/supervision-instructor.html?blanco=1" target="_blank">Imprimir en blanco</a>
+            <a class="button" href="../cronograma-simuladores/formatos/originales/Formato_Supervision_Instructor_Simulador.docx" download>Original (Word)</a>
+          </article>
+          <article>
+            <h3>Evaluación de vuelo · Alumno</h3>
+            <p>Evaluación del alumno en simulador, fase inicial (monomotor / bimotor básico).</p>
+            <a class="button primary" href="../cronograma-simuladores/formatos/evaluacion-alumno.html?programa=volaris">Llenar en línea</a>
+            <a class="button" href="../cronograma-simuladores/formatos/evaluacion-alumno.html?blanco=1" target="_blank">Imprimir en blanco</a>
+            <a class="button" href="../cronograma-simuladores/formatos/originales/Formato_Evaluacion_de_Vuelo_Alumno.docx" download>Original (Word)</a>
+          </article>
+        </div>
+      </section>
+
+      <p class="source">
+        Fuente: indicaciones de Coordinación PRAAT.
+        <span id="saved"></span>
+      </p>
+      <p id="warning" class="warning"></p>
+    </main>
+    <nav>
+      <div>
+        <button id="nueva">＋ Programar evaluación</button
+        ><button id="nueva-realizada" class="primary">＋ Evaluación realizada</button
+        ><button id="nuevo-instructor">＋ Instructor</button
+        ><button id="export">Exportar JSON</button
+        ><label class="button"
+          >Importar JSON<input id="import" type="file" accept="application/json" hidden /></label
+        ><button id="descargar-datos">Descargar datos.js</button
+        ><button id="reset">Cargar datos publicados</button
+        ><button onclick="window.print()">Imprimir / PDF</button
+        ><button id="full">Pantalla completa</button>
+      </div>
+    </nav>
+
+    <dialog id="dlg-evaluacion">
+      <form id="form-evaluacion">
+        <div class="dialoghead">
+          <div>
+            <h2 id="ev-titulo">Registrar evaluación</h2>
+            <p>Si solo conoces el mes, deja el día vacío.</p>
+          </div>
+          <button type="button" class="cerrar" aria-label="Cerrar">✕</button>
+        </div>
+        <fieldset>
+          <legend>Evaluación</legend>
+          <label class="field">Instructor<select name="instructor" required></select></label>
+          <label class="field">Simulador<select name="simulador" required></select></label>
+          <label class="field">Estado<select name="estado" required></select></label>
+          <label class="field">Mes<input name="mes" type="month" required /></label>
+          <label class="field">Día (opcional)<input name="dia" type="number" min="1" max="31" /></label>
+          <label class="field">Resultado<select name="resultado" required></select></label>
+          <label class="field">Meses hasta la siguiente<input name="siguienteMeses" type="number" min="1" max="36" /></label>
+          <label class="field">Calificación (opcional)<input name="calificacion" type="number" step="any" min="0" placeholder="Ej. 92" /></label>
+          <label class="field">Evaluador (opcional)<input name="evaluador" type="text" /></label>
+          <label class="field full">Notas<textarea name="notas" rows="2"></textarea></label>
+          <label class="check full" id="auto-wrap"
+            ><input type="checkbox" name="auto" checked />
+            <span id="auto-texto">Programar automáticamente la siguiente evaluación</span></label
+          >
+        </fieldset>
+        <p class="note">Los cambios se guardan en este navegador. Usa «Descargar datos.js» y súbelo a GitHub para que todos vean la misma información.</p>
+        <div class="actions">
+          <button type="button" id="ev-borrar" class="danger">Eliminar</button
+          ><button type="button" class="cerrar">Cancelar</button
+          ><button class="primary" type="submit">Guardar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-instructor">
+      <form id="form-instructor">
+        <div class="dialoghead">
+          <div>
+            <h2 id="in-titulo">Instructor</h2>
+            <p>Marca los simuladores en los que se evalúa.</p>
+          </div>
+          <button type="button" class="cerrar" aria-label="Cerrar">✕</button>
+        </div>
+        <fieldset>
+          <legend>Datos</legend>
+          <label class="field full">Nombre<input name="nombre" type="text" required placeholder="Cap. Nombre Apellido" /></label>
+          <div class="full sims" id="in-sims"></div>
+          <label class="field full">Otro simulador (separa con comas)<input name="otros" type="text" placeholder="Ej. ATR 72" /></label>
+        </fieldset>
+        <div class="actions">
+          <button type="button" id="in-borrar" class="danger">Eliminar instructor</button
+          ><button type="button" class="cerrar">Cancelar</button
+          ><button class="primary" type="submit">Guardar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" role="status"></div>
+    <script>
+      // Datos separados del programa PRAAT.
+      window.CRONOGRAMA_KEY = "praat-cronograma-volaris-v1";
+      window.CRONOGRAMA_CARPETA = "cronograma-volaris";
+    </script>
+    <script src="datos.js?v=20261130"></script>
+    <script src="../cronograma-simuladores/app.js?v=4"></script>
+  </body>
+</html>

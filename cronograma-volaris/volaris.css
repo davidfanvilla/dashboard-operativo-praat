@@ -1,0 +1,237 @@
+/* Colores del programa Volaris sobre el estilo del cronograma PRAAT.
+   Morado #6E216E, magenta #B4237F, azul #6BABDB, verde #8CC43C, gris #D5D2DA. */
+body.volaris {
+  --navy: #6e216e;
+  --red: #b4237f;
+  --blue: #6babdb;
+  --line: #d5d2da;
+  --v-morado: #6e216e;
+  --v-magenta: #b4237f;
+  --v-azul: #6babdb;
+  --v-verde: #8cc43c;
+  --v-gris: #d5d2da;
+  background: #fbf9fc;
+}
+
+/* ---------- Encabezado: logo PRAAT, título, logo Volaris y A320 ---------- */
+body.volaris header.vh {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 0;
+  aspect-ratio: auto;
+  height: clamp(86px, 9vw, 132px);
+  padding: 0 0 0 clamp(12px, 2vw, 34px);
+  background: white;
+  overflow: hidden;
+  border-bottom: 4px solid var(--v-morado);
+}
+body.volaris header.vh:after {
+  display: none;
+}
+/* Franjas diagonales detrás del avión. */
+body.volaris header.vh:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 34%;
+  background:
+    linear-gradient(115deg, white 0 30%, transparent 30%),
+    linear-gradient(115deg, transparent 0 38%, var(--v-verde) 38% 41%, transparent 41%),
+    linear-gradient(115deg, transparent 0 44%, var(--v-azul) 44% 49%, transparent 49%),
+    linear-gradient(115deg, transparent 0 52%, var(--v-magenta) 52% 70%, var(--v-morado) 70%);
+}
+.vh-praat {
+  height: 78%;
+  width: auto;
+  position: relative;
+  z-index: 1;
+}
+.vh-titulo {
+  position: relative;
+  z-index: 1;
+  padding-left: 22px;
+  border-left: 2px solid var(--v-gris);
+  max-width: 48%;
+}
+body.volaris header.vh h1 {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: var(--v-morado);
+  font-size: clamp(13px, 1.9vw, 34px);
+  font-weight: 800;
+  line-height: 1.12;
+}
+.vh-programa {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--v-morado), var(--v-magenta));
+  color: white;
+  font-weight: bold;
+  font-size: clamp(10px, 1vw, 15px);
+  letter-spacing: 0.03em;
+}
+.vh-volaris {
+  position: relative;
+  z-index: 1;
+  height: 46%;
+  width: auto;
+  max-width: 14%;
+  object-fit: contain;
+}
+.vh-avion {
+  position: absolute;
+  right: 1%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 27%;
+  z-index: 1;
+}
+.vh-avion img {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 6px 8px #3a103a40);
+}
+
+/* ---------- Colores de tablas, botones y estados ---------- */
+body.volaris nav {
+  background: var(--v-morado);
+}
+body.volaris h2 {
+  background: linear-gradient(#8a2a85, var(--v-morado));
+}
+body.volaris th {
+  background: linear-gradient(#f1e6f1, #ddc6de);
+}
+body.volaris .dialoghead h2,
+body.volaris legend {
+  background: none;
+  color: var(--v-morado);
+}
+body.volaris button,
+body.volaris .button {
+  color: var(--v-morado);
+  border-color: #d8c7da;
+}
+body.volaris button:hover,
+body.volaris .button:hover {
+  background: #f4e9f4;
+}
+body.volaris .primary,
+body.volaris button.primary {
+  background: var(--v-magenta);
+  border-color: var(--v-magenta);
+  color: white;
+}
+body.volaris .primary:hover {
+  background: var(--v-morado);
+}
+body.volaris #toast {
+  background: var(--v-morado);
+}
+body.volaris .history-nav {
+  background: #f4ecf4;
+}
+body.volaris .history-nav a {
+  color: var(--v-morado);
+}
+body.volaris .week-note {
+  border-left-color: var(--v-magenta);
+  background: #f7eef6;
+}
+body.volaris .pestanas a {
+  background: #f1e6f1;
+}
+body.volaris .pestanas a.activa {
+  background: linear-gradient(90deg, var(--v-morado), var(--v-magenta));
+  color: white;
+}
+body.volaris .pill[data-estado="Programada"] {
+  background: var(--v-morado);
+}
+body.volaris .pill[data-estado="Por programar"] {
+  color: var(--v-morado);
+  border-color: var(--v-morado);
+}
+body.volaris .pill[data-estado="Próxima"] {
+  background: #e7f2fa;
+  color: #2c6a98;
+  border-color: var(--v-azul);
+}
+body.volaris .mk.prog,
+body.volaris .mk.sug {
+  color: var(--v-morado);
+}
+body.volaris .mk.ok {
+  background: #5f9a2a;
+}
+body.volaris .res[data-resultado="Aprobatoria"] {
+  color: #4b7d1c;
+  background: #eef6e3;
+}
+body.volaris .chip {
+  background: #f1e6f1;
+  color: var(--v-morado);
+}
+body.volaris .formatos-lista article {
+  background: #faf5fa;
+  border-color: #e3d3e4;
+}
+body.volaris .formatos-lista h3 {
+  color: var(--v-morado);
+}
+body.volaris #calendario .hoy {
+  background: #fdf2f8;
+  box-shadow: inset 0 0 0 2px var(--v-magenta);
+}
+body.volaris #calendario th.hoy {
+  background: linear-gradient(#f6c6de, #eba1c7);
+}
+
+@media (max-width: 650px) {
+  body.volaris header.vh {
+    height: 78px;
+    gap: 8px;
+    padding-left: 8px;
+  }
+  .vh-praat {
+    height: 46%;
+  }
+  .vh-titulo {
+    max-width: 47%;
+    padding-left: 8px;
+  }
+  body.volaris header.vh h1 {
+    font-size: 11px;
+  }
+  .vh-programa {
+    font-size: 9px;
+    padding: 2px 8px;
+    margin-top: 3px;
+  }
+  .vh-volaris {
+    display: none;
+  }
+  body.volaris header.vh:before {
+    width: 26%;
+  }
+  .vh-avion {
+    width: 25%;
+  }
+}
+@media print {
+  body.volaris header.vh {
+    height: 96px;
+  }
+}
