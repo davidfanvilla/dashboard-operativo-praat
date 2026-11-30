@@ -712,3 +712,30 @@ button.gh-conectar {
     max-width: 100%;
   }
 }
+
+/* Celular y tablet: imagen del avión completa arriba y, debajo, logo y título. */
+.hdr-avion {
+  display: none;
+}
+@media (max-width: 900px) {
+  body:not(.volaris) header {
+    flex-wrap: wrap;
+    padding: 0 16px 12px;
+    row-gap: 12px;
+  }
+  .hdr-avion {
+    display: block;
+    order: -1;
+    width: calc(100% + 32px);
+    margin: 0 -16px;
+    height: clamp(84px, 24vw, 150px);
+    object-fit: cover;
+    object-position: 70% center;
+  }
+}
+@media (max-width: 900px) {
+  body:not(.volaris) header h1 {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
