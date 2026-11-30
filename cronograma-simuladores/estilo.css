@@ -762,3 +762,34 @@ button.gh-conectar {
 .formato-botones .button {
   margin: 0;
 }
+
+/* Tablets (pantallas táctiles medianas): calendario con columnas legibles que se desliza con el dedo. */
+@media (pointer: coarse) and (min-width: 651px) {
+  #calendario,
+  #calendario[class] {
+    min-width: 1160px !important;
+  }
+  .calendario .tablewrap {
+    padding-left: 0;
+  }
+  #calendario .cal-nombre {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+  }
+  #calendario th.cal-nombre {
+    background: #dcebf7;
+  }
+  #calendario td.cal-nombre {
+    background: var(--navy);
+    box-shadow: 2px 0 4px #0002;
+  }
+  .calendario h2::after {
+    content: "Desliza de lado para ver más meses →";
+    display: block;
+    font-size: 12px;
+    font-weight: normal;
+    opacity: 0.85;
+    margin-top: 4px;
+  }
+}

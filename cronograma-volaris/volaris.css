@@ -365,3 +365,9 @@ body.volaris #calendario th.cal-nombre {
     object-position: center 45%;
   }
 }
+
+@media (pointer: coarse) and (min-width: 651px) {
+  body.volaris #calendario th.cal-nombre {
+    background: #ead7ea;
+  }
+}
