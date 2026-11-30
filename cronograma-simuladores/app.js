@@ -799,7 +799,8 @@ $("gh-conectar").onclick = conectarGitHub;
 aplicarModo();
 render();
 // Cambios guardados en este equipo que no se alcanzaron a publicar (por ejemplo, desde un formato).
-if (ghToken() && local && local.pendiente) publicar();
+// También lo capturado antes de conectar GitHub (copias sin la marca «pendiente»).
+if (ghToken() && local && (local.pendiente || local.pendiente === undefined)) publicar();
 if (EN_LINEA) {
   $("reset").textContent = "Recargar desde Google Sheets";
   cargarDelServidor();

@@ -16,6 +16,8 @@ const COPIA = "";
 const DESTINATARIO = "Cap. Liz";      // Nombre en el saludo
 const DIAS_DE_ENVIO = [1, 10, 15];    // Días del mes
 const HORA_DE_ENVIO = 8;              // 8 = entre 8:00 y 9:00 a. m. (hora de CDMX)
+// true = correo de texto simple (llega mejor a la bandeja de entrada); false = con diseño y tablas.
+const SOLO_TEXTO = true;
 
 // Cronogramas que se incluyen en el correo (cada uno con su sección).
 const URL_BASE = "https://davidfanvilla.github.io/dashboard-operativo-praat/";
@@ -128,12 +130,13 @@ function enviarRecordatorio(esPrueba) {
               : "Este mes no hay evaluaciones programadas.") +
           `\nCronograma: ${prog.url}`,
       )
-      .join("\n");
+      .join("\n") +
+    `\n\nSaludos,\nCoordinación PRAAT · Escuela de Vuelo`;
 
   // Se envía como un correo normal de Gmail (mejor entrega que MailApp) y con el nombre de la cuenta.
-  const opciones = { htmlBody: html };
+  const opciones = SOLO_TEXTO ? {} : { htmlBody: html };
   if (COPIA.trim()) opciones.cc = COPIA.trim();
-  GmailApp.sendEmail(para, `Evaluaciones de instructores de simulador · ${mesTxt}`, texto, opciones);
+  GmailApp.sendEmail(para, `Aviso: evaluaciones de instructores de simulador de ${mesTxt}`, texto, opciones);
   Logger.log(`Enviado a ${para}${opciones.cc ? " (copia a " + opciones.cc + ")" : ""}. Evaluaciones del mes: ${total} (${secciones.map((x) => x.prog.nombre + ": " + (x.error ? "error" : x.lista.length)).join(", ")}).`);
 }
 
