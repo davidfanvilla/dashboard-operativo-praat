@@ -16,14 +16,89 @@ const esc = (x) =>
 /* ---------- Datos y guardado ---------- */
 let data = clone(PUBLICADOS),
   savedAt = null;
+let local = null; // copia guardada en este navegador: { data, savedAt, rev, pendiente }
 try {
   const s = JSON.parse(localStorage.getItem(KEY));
   if (s) {
     validar(s.data);
     data = s.data;
     savedAt = s.savedAt;
+    local = s;
   }
 } catch {}
+
+// Conexión con Google Sheets (../servidor.js). Sin URL, todo queda en este navegador.
+const PROGRAMA_ID = CARPETA === "cronograma-volaris" ? "volaris" : "praat";
+const EN_LINEA = typeof Servidor !== "undefined" && !!Servidor.url;
+let rev = local && local.rev != null ? local.rev : null; // versión vigente en Google Sheets
+let textoSync = "";
+function guardarLocal(pendiente) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ data, savedAt, rev, pendiente }));
+  } catch {}
+}
+function estadoSync(t) {
+  textoSync = t;
+  if ($("saved")) $("saved").textContent = t;
+}
+// Envía el cronograma completo a Google Sheets.
+async function subir(mensaje) {
+  estadoSync("Guardando en Google Sheets…");
+  try {
+    const j = await Servidor.guardarCronograma(PROGRAMA_ID, data, rev);
+    if (j.conflicto) {
+      data = j.data;
+      rev = j.rev;
+      guardarLocal(false);
+      render();
+      estadoSync("Sincronizado con Google Sheets.");
+      toast("Otra persona guardó cambios antes que tú. Se cargó la versión más reciente; vuelve a hacer tu último cambio.");
+      return;
+    }
+    rev = j.rev;
+    guardarLocal(false);
+    estadoSync("Guardado en Google Sheets · " + new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" }));
+    if (mensaje) toast(mensaje.replace(/ en este navegador/, "") + " · guardado en Google Sheets");
+  } catch (e) {
+    guardarLocal(true);
+    estadoSync("Sin conexión con Google Sheets: el cambio quedó en este equipo y se enviará al volver a abrir la página.");
+    toast("No se pudo guardar en Google Sheets (" + e.message + "). El cambio quedó en este equipo.");
+  }
+}
+// Al abrir la página: trae la versión vigente de Google Sheets.
+async function cargarDelServidor() {
+  estadoSync("Cargando desde Google Sheets…");
+  try {
+    const j = await Servidor.leerCronograma(PROGRAMA_ID);
+    const legado = local && local.rev == null && local.savedAt; // capturado antes de conectar Google Sheets
+    if (!j.data) {
+      // Primera vez: se suben los datos de este equipo (o los publicados).
+      rev = null;
+      return subir("Datos del cronograma subidos a Google Sheets");
+    }
+    if (legado && confirm(`Este equipo tiene cambios guardados el ${new Date(local.savedAt).toLocaleString("es-MX")} que no están en Google Sheets. ¿Subirlos y reemplazar lo que hay en Google Sheets?`)) {
+      data = local.data;
+      rev = j.rev;
+      local = null;
+      return subir("Cambios de este equipo subidos a Google Sheets");
+    }
+    if (local && local.pendiente && local.rev === j.rev) {
+      data = local.data;
+      rev = j.rev;
+      local = null;
+      return subir("Cambios pendientes enviados");
+    }
+    if (local && local.pendiente) toast("Había cambios sin enviar en este equipo, pero el cronograma se actualizó desde otro equipo. Se cargó la versión más reciente.");
+    data = j.data;
+    rev = j.rev;
+    local = null;
+    guardarLocal(false);
+    render();
+    estadoSync("Sincronizado con Google Sheets.");
+  } catch (e) {
+    estadoSync("No se pudo conectar con Google Sheets; se muestran los datos guardados en este equipo.");
+  }
+}
 
 function validar(d) {
   if (!d || !Array.isArray(d.instructores) || !Array.isArray(d.evaluaciones))
@@ -50,9 +125,15 @@ function guardar(d, mensaje = "Cambios guardados en este navegador") {
   validar(d);
   d.actualizado = isoHoy();
   const time = new Date().toISOString();
-  localStorage.setItem(KEY, JSON.stringify({ data: d, savedAt: time }));
   data = d;
   savedAt = time;
+  if (EN_LINEA) {
+    guardarLocal(true);
+    render();
+    subir(mensaje);
+    return;
+  }
+  localStorage.setItem(KEY, JSON.stringify({ data: d, savedAt: time }));
   render();
   toast(mensaje);
 }
@@ -173,11 +254,13 @@ function render() {
   renderInstructores();
   etiquetarTablas();
 
-  $("saved").textContent = savedAt
-    ? "Último guardado en este navegador: " + new Date(savedAt).toLocaleString("es-MX") + "."
-    : "Datos publicados en GitHub (datos.js).";
+  $("saved").textContent = EN_LINEA
+    ? textoSync
+    : savedAt
+      ? "Último guardado en este navegador: " + new Date(savedAt).toLocaleString("es-MX") + "."
+      : "Datos publicados en GitHub (datos.js).";
   $("warning").textContent =
-    savedAt && PUBLICADOS.actualizado > (data.actualizado || "")
+    !EN_LINEA && savedAt && PUBLICADOS.actualizado > (data.actualizado || "")
       ? `Hay datos publicados más recientes (${fmtFecha(PUBLICADOS.actualizado)}). Para verlos, usa «Cargar datos publicados»; exporta antes un JSON si quieres conservar tus cambios locales.`
       : "";
 }
@@ -576,6 +659,7 @@ $("descargar-datos").onclick = () => {
   toast(`Sube este datos.js a la carpeta ${CARPETA} en GitHub para publicarlo.`);
 };
 $("reset").onclick = () => {
+  if (EN_LINEA) return cargarDelServidor().then(() => toast("Datos recargados desde Google Sheets"));
   if (!confirm("Esto reemplaza los cambios guardados en este navegador por los datos publicados. ¿Continuar?")) return;
   localStorage.removeItem(KEY);
   data = clone(PUBLICADOS);
@@ -598,3 +682,7 @@ window.addEventListener("resize", () => {
 });
 
 render();
+if (EN_LINEA) {
+  $("reset").textContent = "Recargar desde Google Sheets";
+  cargarDelServidor();
+}

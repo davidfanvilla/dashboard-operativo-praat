@@ -25,11 +25,10 @@ Usa el mismo estilo y encabezado que el [Dashboard Operativo](../) (`../style.cs
 
 ## Dónde se guarda la información
 
-- Lo que registras en la página se guarda **solo en ese navegador**.
-- Para que quede publicado para todos y no se pierda: **Descargar datos.js** → en GitHub abre la carpeta `cronograma-simuladores` → **Add file → Upload files** → sube el `datos.js` descargado (reemplaza al actual) → **Commit changes**. Espera a **Actions → pages-build-deployment** y recarga.
-- **Exportar JSON / Importar JSON** sirven como respaldo o para pasar los datos a otro equipo.
-- **Cargar datos publicados** reemplaza los cambios locales por los de GitHub. Exporta un JSON antes si quieres conservarlos.
-- GitHub guarda cada versión de `datos.js`, así que el historial de cambios queda en **History** del archivo.
+- **Con Google Sheets conectado** (URL en [servidor.js](servidor.js)): cada cambio se guarda al momento y todos los equipos ven lo mismo. Configuración en [recordatorios/LEEME.md](recordatorios/LEEME.md).
+- **Sin conectar:** lo que registras se guarda solo en ese navegador. Para publicarlo hay que usar **Descargar datos.js** y subirlo a GitHub.
+- **Exportar JSON / Importar JSON** sirven como respaldo.
+- `datos.js` son los datos iniciales; con Google Sheets conectado solo se usan la primera vez.
 
 ## Formato de datos.js
 
@@ -51,7 +50,7 @@ Los archivos Word originales están sin cambios en `formatos/originales/`. Las v
 
 - **Guardar evaluación** guarda el formato terminado (con marcas, observaciones y firmas). Se pide al menos el nombre del evaluado y la fecha. Si después la abres y corriges, vuelve a pulsar **Guardar evaluación** y se actualiza la misma evaluación.
 - **Evaluaciones guardadas** (en la página de formatos) lista todo lo guardado: **Abrir** para revisar o corregir, **Imprimir**, **Eliminar**, y **Exportar / Importar respaldo**.
-- Sin configurar nada, se guardan solo en el navegador del equipo donde se llenaron. Para que se guarden en Google Sheets y se vean desde cualquier equipo, sigue [formatos/apps-script/LEEME.md](formatos/apps-script/LEEME.md) (una sola vez) y pega la URL en `formatos/config.js`.
+- Con Google Sheets conectado ([recordatorios/LEEME.md](recordatorios/LEEME.md)) se guardan en la hoja y se ven desde cualquier equipo; sin conectar, solo en el navegador donde se llenaron.
 - Mientras llenas, el formato se conserva como borrador en el navegador y la barra indica si hay cambios sin guardar. **Nuevo formato** empieza uno vacío (avisa si hay cambios sin guardar).
 - **Imprimir / PDF** imprime en tamaño carta, en 2 páginas, como el original. **Imprimir en blanco** abre el formato vacío.
 - Las firmas se pueden dibujar con el mouse, el dedo o un lápiz.

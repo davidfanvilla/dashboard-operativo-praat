@@ -30,6 +30,11 @@ const Almacen = {
   // Envía (o elimina) un registro en Google Sheets. Devuelve false si no hay URL.
   async enviar(r, eliminar = false) {
     if (!this.url) return false;
+    // Con ../servidor.js se envía con la clave de edición (la pide si hace falta).
+    if (typeof Servidor !== "undefined" && Servidor.url) {
+      await Servidor.post(eliminar ? { id: r.id, eliminar: true } : r);
+      return true;
+    }
     const res = await fetch(this.url, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },

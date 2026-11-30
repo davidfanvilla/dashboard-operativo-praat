@@ -16,7 +16,16 @@ const pad = (n) => String(n).padStart(2, "0");
 const $ = (s) => document.querySelector(s);
 
 /* ---------- Datos del cronograma (para sugerir nombres y registrar) ---------- */
+// Con Google Sheets (../servidor.js) se usa la versión vigente del cronograma.
+const CON_SERVIDOR = typeof Servidor !== "undefined" && !!Servidor.url;
+let cronoServidor = null; // { data, rev }
+async function traerCronoServidor() {
+  if (!CON_SERVIDOR) return;
+  const j = await Servidor.leerCronograma(PROGRAMA.toLowerCase());
+  cronoServidor = j.data ? { data: j.data, rev: j.rev } : null;
+}
 function cronoData() {
+  if (cronoServidor) return JSON.parse(JSON.stringify(cronoServidor.data));
   try {
     const s = JSON.parse(localStorage.getItem(KEY_CRONO));
     if (s && s.data) return s.data;
@@ -352,7 +361,14 @@ function actualizarRegistro() {
     : `Se registrará como <b>${meses === 6 ? "aprobatoria" : "no aprobatoria"}</b> el ${fmtFecha(fecha)} y se programará la siguiente supervisión para <b>${fmtFecha(sumarMeses(fecha, meses))}</b>.`;
   $("#reg-btn").disabled = faltan.length > 0;
 }
-function registrar() {
+async function registrar() {
+  if (CON_SERVIDOR) {
+    try {
+      await traerCronoServidor();
+    } catch (e) {
+      return toast("No se pudo conectar con Google Sheets: " + e.message);
+    }
+  }
   const c = F.cronograma;
   const { d, ins, fecha, meses } = datosRegistro();
   const sim = $("#reg-sim").value;
@@ -397,6 +413,20 @@ function registrar() {
   }
   const t = new Date();
   d.actualizado = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+  if (CON_SERVIDOR) {
+    try {
+      const j = await Servidor.guardarCronograma(PROGRAMA.toLowerCase(), d, cronoServidor ? cronoServidor.rev : null);
+      if (j.conflicto) {
+        cronoServidor = { data: j.data, rev: j.rev };
+        return toast("El cronograma cambió mientras registrabas. Vuelve a pulsar «Registrar en el cronograma».");
+      }
+      cronoServidor = { data: d, rev: j.rev };
+      localStorage.setItem(KEY_CRONO, JSON.stringify({ data: d, savedAt: t.toISOString(), rev: j.rev, pendiente: false }));
+      return toast(`Registrada en el cronograma ${PROGRAMA} (Google Sheets).${extra} <a href="${URL_CRONO}">Ver cronograma</a>`, true);
+    } catch (e) {
+      return toast("No se pudo registrar en Google Sheets: " + e.message);
+    }
+  }
   localStorage.setItem(KEY_CRONO, JSON.stringify({ data: d, savedAt: t.toISOString() }));
   toast(`Registrada en el cronograma ${PROGRAMA} de este navegador.${extra} <a href="${URL_CRONO}">Ver cronograma</a>`, true);
 }
@@ -424,6 +454,7 @@ async function iniciar() {
     const tit = document.querySelector(".registro h2");
     if (tit) tit.textContent += " · Programa Volaris";
   }
+  await traerCronoServidor().catch(() => {});
   construir();
   cargar();
   if (ABRIR) {

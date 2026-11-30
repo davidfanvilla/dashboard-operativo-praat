@@ -20,8 +20,8 @@ const HORA_DE_ENVIO = 8;              // 8 = entre 8:00 y 9:00 a. m. (hora de CD
 // Cronogramas que se incluyen en el correo (cada uno con su sección).
 const URL_BASE = "https://davidfanvilla.github.io/dashboard-operativo-praat/";
 const PROGRAMAS = [
-  { nombre: "Programa PRAAT", url: URL_BASE + "cronograma-simuladores/", color: "#123465", boton: "#ce0034" },
-  { nombre: "Programa Volaris", url: URL_BASE + "cronograma-volaris/", color: "#6E216E", boton: "#B4237F" },
+  { id: "praat", nombre: "Programa PRAAT", url: URL_BASE + "cronograma-simuladores/", color: "#123465", boton: "#ce0034" },
+  { id: "volaris", nombre: "Programa Volaris", url: URL_BASE + "cronograma-volaris/", color: "#6E216E", boton: "#B4237F" },
 ];
 const ZONA = "America/Mexico_City";
 
@@ -66,7 +66,9 @@ function enviarRecordatorio(esPrueba) {
   // Evaluaciones del mes en curso de cada programa.
   const secciones = PROGRAMAS.map((prog) => {
     try {
-      const data = leerDatos(prog.url + "datos.js");
+      // Datos guardados en la hoja (Datos.gs); si aún no hay, los publicados en GitHub.
+      const guardados = typeof datosCronograma_ === "function" ? datosCronograma_(prog.id) : null;
+      const data = guardados || leerDatos(prog.url + "datos.js");
       return { prog, lista: pendientes(data).filter((x) => x.fecha && mesIdx(x.fecha) === mesIdx(hoy)) };
     } catch (e) {
       return { prog, lista: [], error: String(e) };
