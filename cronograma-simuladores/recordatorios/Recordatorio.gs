@@ -96,7 +96,7 @@ function enviarRecordatorio(esPrueba) {
           <tr><th style="${TH}">Instructor</th><th style="${TH}">Simulador</th><th style="${TH}">Fecha</th></tr>
           ${filas}
         </table>
-        <p style="margin:10px 0 0"><a href="${prog.url}" style="background:${prog.boton};color:white;padding:7px 12px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:13px">Abrir cronograma ${esc(prog.nombre.replace("Programa ", ""))}</a></p>
+        <p style="margin:8px 0 0;font-size:13px">Cronograma ${esc(prog.nombre.replace("Programa ", ""))}: <a href="${prog.url}" style="color:${prog.color};font-weight:bold">${prog.url}</a></p>
       </div>`;
   };
 
@@ -129,9 +129,10 @@ function enviarRecordatorio(esPrueba) {
       )
       .join("\n");
 
-  const opciones = { htmlBody: html, name: "Recordatorios PRAAT" };
+  // Se envía como un correo normal de Gmail (mejor entrega que MailApp) y con el nombre de la cuenta.
+  const opciones = { htmlBody: html };
   if (COPIA.trim()) opciones.cc = COPIA.trim();
-  MailApp.sendEmail(para, `${esPrueba ? "[Prueba] " : ""}Evaluaciones de instructores de simulador · ${mesTxt}`, texto, opciones);
+  GmailApp.sendEmail(para, `Evaluaciones de instructores de simulador · ${mesTxt}`, texto, opciones);
   Logger.log(`Enviado a ${para}${opciones.cc ? " (copia a " + opciones.cc + ")" : ""}. Evaluaciones del mes: ${total} (${secciones.map((x) => x.prog.nombre + ": " + (x.error ? "error" : x.lista.length)).join(", ")}).`);
 }
 

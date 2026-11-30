@@ -13,7 +13,7 @@ Lo envía tu propia cuenta de Google con [Recordatorio.gs](Recordatorio.gs), un 
    - Mientras esté vacío, los recordatorios te llegan a ti, con un aviso de que falta su correo.
 5. **Probar:** en la barra de arriba elige la función **probar** y pulsa **Ejecutar**.
    - La primera vez Google pide permisos: **Revisar permisos** → tu cuenta → **Configuración avanzada** → **Ir a Recordatorios PRAAT** → **Permitir**.
-   - Te llega (o le llega a la Cap. Liz) un correo «[Prueba] Evaluaciones de instructores de simulador».
+   - Te llega (o le llega a la Cap. Liz) un correo «Evaluaciones de instructores de simulador · mes».
 6. **Activar los envíos automáticos:** elige la función **instalar** y pulsa **Ejecutar**. Desde ese momento se envía solo los días 1, 10 y 15.
 
 Para cambiar el correo después, edita `CORREOS_DESTINO`, guarda, y listo (no hace falta volver a instalar).
@@ -21,6 +21,7 @@ Para cambiar el correo después, edita `CORREOS_DESTINO`, guarda, y listo (no ha
 ## Que llegue a la bandeja de entrada (y avise)
 
 - **Si te lo envías a ti mismo**, Gmail no manda notificación: los correos que salen de tu propia cuenta no avisan en el teléfono. Para probar la notificación, pon otro correo en `CORREOS_DESTINO`.
+- El script envía con **GmailApp** (como un correo normal de tu Gmail, que queda en «Enviados»). Si actualizas el script desde una versión anterior, Google vuelve a pedir permisos la primera vez.
 - **La primera vez puede caer en Spam**, porque Gmail todavía no conoce al remitente. Quien lo recibe hace esto una sola vez:
   1. En **Spam**, abre el correo y pulsa **No es spam** (o «Informar que no es spam»).
   2. Agrega el correo que lo envía a sus **Contactos**.
