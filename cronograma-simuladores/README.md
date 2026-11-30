@@ -59,4 +59,4 @@ Los archivos Word originales están sin cambios en `formatos/originales/`. Las v
 
 ## Recordatorio por correo
 
-Los días 1, 10 y 15 de cada mes se envía a la Cap. Liz un correo (Gmail) con las evaluaciones que tocan en ese mes. La configuración está en [recordatorios/LEEME.md](recordatorios/LEEME.md).
+Los días 1, 10 y 15 de cada mes se envía a la Cap. Liz un correo (Gmail) con las evaluaciones que tocan en ese mes, del programa PRAAT y del programa Volaris. La configuración está en [recordatorios/LEEME.md](recordatorios/LEEME.md).

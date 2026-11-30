@@ -1,6 +1,6 @@
 # Recordatorio por correo (Gmail) a la Cap. Liz
 
-Los días **1, 10 y 15 de cada mes**, entre 8 y 9 a. m., la Cap. Liz recibe un correo con las evaluaciones a instructores de simulador que **tocan en ese mes** (programadas o sugeridas por la regla de 6/3 meses), con un botón para abrir el cronograma. Las que ya se registraron como realizadas no aparecen. Si en el mes no hay ninguna, el correo lo indica.
+Los días **1, 10 y 15 de cada mes**, entre 8 y 9 a. m., la Cap. Liz recibe un correo con las evaluaciones a instructores de simulador que **tocan en ese mes** (programadas o sugeridas por la regla de 6/3 meses), en dos secciones: **Programa PRAAT** y **Programa Volaris**, cada una con un botón para abrir su cronograma. Las que ya se registraron como realizadas no aparecen. Si en el mes no hay ninguna, el correo lo indica.
 
 Lo envía tu propia cuenta de Google con [Recordatorio.gs](Recordatorio.gs), un script de Google Apps Script. No hay contraseñas ni claves guardadas en GitHub.
 
@@ -32,4 +32,4 @@ Para detener los envíos: ejecuta **desinstalar**.
 
 ## Qué datos usa
 
-Lee los datos **publicados** del cronograma (`cronograma-simuladores/datos.js` en GitHub Pages). Lo que se captura en el cronograma se guarda primero en el navegador. Para que entre en el recordatorio hay que usar **Descargar datos.js** y subirlo a GitHub (ver el README del cronograma).
+Lee los datos **publicados** de los dos cronogramas (`cronograma-simuladores/datos.js` y `cronograma-volaris/datos.js` en GitHub Pages). Para agregar o quitar un programa, edita la lista `PROGRAMAS` al inicio del script. Lo que se captura en el cronograma se guarda primero en el navegador. Para que entre en el recordatorio hay que usar **Descargar datos.js** y subirlo a GitHub (ver el README del cronograma).

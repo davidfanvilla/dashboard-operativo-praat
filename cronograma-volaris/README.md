@@ -12,5 +12,6 @@ Es la pestaña «Programa Volaris» del cronograma. Funciona igual que el del PR
 | `../cronograma-simuladores/app.js` | Funcionamiento, compartido con el cronograma PRAAT |
 
 - Lo que se captura se guarda en el navegador, separado del PRAAT. Para publicarlo: **Descargar datos.js** y súbelo a **esta carpeta** (`cronograma-volaris`), reemplazando el actual.
+- El recordatorio por correo de la Cap. Liz (días 1, 10 y 15) incluye también las evaluaciones de Volaris. Ver `../cronograma-simuladores/recordatorios/LEEME.md`.
 - Los formatos de evaluación son los mismos del PRAAT. Abiertos desde esta pestaña, «Registrar en el cronograma» guarda en el cronograma Volaris.
 - La foto del encabezado es un A320 de Volaris de [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:N505VL_Volaris_2011_Airbus_A320-233_-_cn_4798_%22Guatemala%22_(33497950982).jpg), autor Tomás Del Coro, licencia [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/deed.es). El crédito aparece sobre la foto; conservarlo es condición de la licencia. Para usar otra foto, cambia la dirección del `<img>` dentro de `<figure class="vh-foto">` en `index.html`.

@@ -17,8 +17,12 @@ const DESTINATARIO = "Cap. Liz";      // Nombre en el saludo
 const DIAS_DE_ENVIO = [1, 10, 15];    // Días del mes
 const HORA_DE_ENVIO = 8;              // 8 = entre 8:00 y 9:00 a. m. (hora de CDMX)
 
-const URL_CRONOGRAMA = "https://davidfanvilla.github.io/dashboard-operativo-praat/cronograma-simuladores/";
-const URL_DATOS = URL_CRONOGRAMA + "datos.js";
+// Cronogramas que se incluyen en el correo (cada uno con su sección).
+const URL_BASE = "https://davidfanvilla.github.io/dashboard-operativo-praat/";
+const PROGRAMAS = [
+  { nombre: "Programa PRAAT", url: URL_BASE + "cronograma-simuladores/", color: "#123465", boton: "#ce0034" },
+  { nombre: "Programa Volaris", url: URL_BASE + "cronograma-volaris/", color: "#6E216E", boton: "#B4237F" },
+];
 const ZONA = "America/Mexico_City";
 
 /* ==================== FUNCIONES PARA USAR ==================== */
@@ -55,24 +59,46 @@ function enviarSiToca() {
 }
 
 function enviarRecordatorio(esPrueba) {
-  const data = leerDatos();
   const hoy = hoyISO();
-  const delMes = pendientes(data, hoy).filter((x) => x.fecha && mesIdx(x.fecha) === mesIdx(hoy));
   const p = partes(hoy);
   const mesTxt = `${MESES_LARGOS[p.m - 1]} de ${p.y}`;
+
+  // Evaluaciones del mes en curso de cada programa.
+  const secciones = PROGRAMAS.map((prog) => {
+    try {
+      const data = leerDatos(prog.url + "datos.js");
+      return { prog, lista: pendientes(data).filter((x) => x.fecha && mesIdx(x.fecha) === mesIdx(hoy)) };
+    } catch (e) {
+      return { prog, lista: [], error: String(e) };
+    }
+  });
+  const total = secciones.reduce((n, x) => n + x.lista.length, 0);
 
   const destinos = CORREOS_DESTINO.map((c) => c.trim()).filter(Boolean);
   const sinCorreo = !destinos.length;
   const para = sinCorreo ? Session.getEffectiveUser().getEmail() : destinos.join(",");
 
-  const filas = delMes.length
-    ? delMes
-        .map(
-          (x) =>
-            `<tr><td style="${TD}"><b>${esc(x.nombre)}</b></td><td style="${TD}">${esc(x.sim)}</td><td style="${TD}">${fmt(x.fecha)}${x.sugerida ? " <i>(fecha sugerida)</i>" : ""}</td></tr>`,
-        )
-        .join("")
-    : `<tr><td colspan="3" style="${TD}">Este mes no hay evaluaciones programadas.</td></tr>`;
+  const seccionHtml = ({ prog, lista, error }) => {
+    const filas = error
+      ? `<tr><td colspan="3" style="${TD}">No se pudieron leer los datos de este programa. Revisa el cronograma.</td></tr>`
+      : lista.length
+        ? lista
+            .map(
+              (x) =>
+                `<tr><td style="${TD}"><b>${esc(x.nombre)}</b></td><td style="${TD}">${esc(x.sim)}</td><td style="${TD}">${fmt(x.fecha)}${x.sugerida ? " <i>(fecha sugerida)</i>" : ""}</td></tr>`,
+            )
+            .join("")
+        : `<tr><td colspan="3" style="${TD}">Este mes no hay evaluaciones programadas.</td></tr>`;
+    return `
+      <div style="margin:0 0 18px">
+        <div style="background:${prog.color};color:white;padding:7px 12px;border-radius:6px 6px 0 0;font-weight:bold">${esc(prog.nombre)}</div>
+        <table style="border-collapse:collapse;width:100%;font-size:14px">
+          <tr><th style="${TH}">Instructor</th><th style="${TH}">Simulador</th><th style="${TH}">Fecha</th></tr>
+          ${filas}
+        </table>
+        <p style="margin:10px 0 0"><a href="${prog.url}" style="background:${prog.boton};color:white;padding:7px 12px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:13px">Abrir cronograma ${esc(prog.nombre.replace("Programa ", ""))}</a></p>
+      </div>`;
+  };
 
   const html = `
   <div style="font-family:Arial,Helvetica,sans-serif;color:#08132d;max-width:640px">
@@ -82,25 +108,31 @@ function enviarRecordatorio(esPrueba) {
       <div style="font-size:19px;font-weight:bold">Evaluación de instructores de simulador</div>
     </div>
     <div style="border:1px solid #c9d9e6;border-top:0;padding:16px 18px;border-radius:0 0 8px 8px">
-      <p style="margin:0 0 12px">Hola ${esc(DESTINATARIO)}, estas son las evaluaciones que tocan en <b>${mesTxt}</b>:</p>
-      <table style="border-collapse:collapse;width:100%;font-size:14px">
-        <tr><th style="${TH}">Instructor</th><th style="${TH}">Simulador</th><th style="${TH}">Fecha</th></tr>
-        ${filas}
-      </table>
-      <p style="margin:16px 0 0"><a href="${URL_CRONOGRAMA}" style="background:#ce0034;color:white;padding:9px 14px;border-radius:6px;text-decoration:none;font-weight:bold">Abrir cronograma</a></p>
-      <p style="font-size:11px;color:#5c687a;margin:16px 0 0">Recordatorio automático de los días ${DIAS_DE_ENVIO.join(", ")} de cada mes, con base en el cronograma publicado.</p>
+      <p style="margin:0 0 14px">Hola ${esc(DESTINATARIO)}, estas son las evaluaciones que tocan en <b>${mesTxt}</b>:</p>
+      ${secciones.map(seccionHtml).join("")}
+      <p style="font-size:11px;color:#5c687a;margin:6px 0 0">Recordatorio automático de los días ${DIAS_DE_ENVIO.join(", ")} de cada mes, con base en los cronogramas publicados.</p>
     </div>
   </div>`;
 
   const texto =
-    `Hola ${DESTINATARIO}, estas son las evaluaciones que tocan en ${mesTxt}:\n\n` +
-    (delMes.length ? delMes.map((x) => `• ${x.nombre} – ${x.sim} – ${fmt(x.fecha)}${x.sugerida ? " (fecha sugerida)" : ""}`).join("\n") : "Este mes no hay evaluaciones programadas.") +
-    `\n\nCronograma: ${URL_CRONOGRAMA}`;
+    `Hola ${DESTINATARIO}, estas son las evaluaciones que tocan en ${mesTxt}:\n` +
+    secciones
+      .map(
+        ({ prog, lista, error }) =>
+          `\n${prog.nombre.toUpperCase()}\n` +
+          (error
+            ? "No se pudieron leer los datos de este programa."
+            : lista.length
+              ? lista.map((x) => `• ${x.nombre} – ${x.sim} – ${fmt(x.fecha)}${x.sugerida ? " (fecha sugerida)" : ""}`).join("\n")
+              : "Este mes no hay evaluaciones programadas.") +
+          `\nCronograma: ${prog.url}`,
+      )
+      .join("\n");
 
   const opciones = { htmlBody: html, name: "Recordatorios PRAAT" };
   if (COPIA.trim()) opciones.cc = COPIA.trim();
   MailApp.sendEmail(para, `${esPrueba ? "[Prueba] " : ""}Evaluaciones de instructores de simulador · ${mesTxt}`, texto, opciones);
-  Logger.log(`Enviado a ${para}${opciones.cc ? " (copia a " + opciones.cc + ")" : ""}. Evaluaciones del mes: ${delMes.length}.`);
+  Logger.log(`Enviado a ${para}${opciones.cc ? " (copia a " + opciones.cc + ")" : ""}. Evaluaciones del mes: ${total} (${secciones.map((x) => x.prog.nombre + ": " + (x.error ? "error" : x.lista.length)).join(", ")}).`);
 }
 
 /* ==================== DATOS Y REGLAS (iguales que el cronograma) ==================== */
@@ -110,8 +142,8 @@ const MESES_LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "ju
 const TD = "border:1px solid #c9d9e6;padding:8px 10px;text-align:left";
 const TH = "border:1px solid #c9d9e6;padding:8px 10px;text-align:left;background:#e4eff8;font-size:12px";
 
-function leerDatos() {
-  const txt = UrlFetchApp.fetch(URL_DATOS + "?t=" + Date.now()).getContentText("UTF-8");
+function leerDatos(url) {
+  const txt = UrlFetchApp.fetch(url + "?t=" + Date.now()).getContentText("UTF-8");
   return JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1));
 }
 const pad = (n) => String(n).padStart(2, "0");
