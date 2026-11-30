@@ -198,6 +198,8 @@ async function publicar() {
   estadoSync("Publicando en GitHub…");
   try {
     const actual = await gh("GET");
+    // Marca de tiempo para que los demás equipos reconozcan esta versión como la más reciente.
+    if (!data.guardadoEn) data.guardadoEn = new Date().toISOString();
     const enviado = data;
     await gh("PUT", {
       message: `Cronograma ${PROGRAMA_ID === "volaris" ? "Volaris" : "PRAAT"}: actualización desde la página`,

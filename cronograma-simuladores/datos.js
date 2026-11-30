@@ -121,5 +121,6 @@ const DATOS_INICIALES = {
       "evaluador": "",
       "notas": "Generada automáticamente: 6 meses después de la evaluación de nov 2026 (aprobatoria)."
     }
-  ]
+  ],
+  "guardadoEn": "2026-11-30T19:15:16.000Z"
 };
