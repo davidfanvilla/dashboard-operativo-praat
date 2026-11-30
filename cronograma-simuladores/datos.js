@@ -1,5 +1,5 @@
-// DATOS PUBLICADOS DEL CRONOGRAMA. Edita aquí o reemplaza este archivo con
-// el que descarga el botón «Descargar datos.js» del cronograma.
+// DATOS PUBLICADOS DEL CRONOGRAMA. Los actualiza la página automáticamente
+// al guardar (o reemplaza este archivo con el de «Descargar datos.js»).
 //
 // Fechas: "AAAA-MM" cuando solo se conoce el mes; "AAAA-MM-DD" con día.
 // estado: "Programada" | "Realizada" | "Cancelada"
@@ -7,27 +7,58 @@
 // siguienteMeses: meses hasta la siguiente evaluación (vacío = según regla).
 const DATOS_INICIALES = {
   "version": 1,
-  "actualizado": "2026-11-26",
+  "actualizado": "2026-11-30",
   "reglas": {
     "aprobatoria": 6,
     "noAprobatoria": 3,
     "avisoDias": 45
   },
-  "simuladores": ["Cirrus", "Red Bird", "A-320", "B737", "B787"],
+  "simuladores": [
+    "Cirrus",
+    "Red Bird",
+    "A-320",
+    "B737",
+    "B787"
+  ],
   "instructores": [
-    { "id": "sergio-damian", "nombre": "Cap. Sergio Damián", "simuladores": ["Cirrus"] },
-    { "id": "bernardo", "nombre": "Cap. Bernardo", "simuladores": ["Por confirmar"] },
-    { "id": "marco-gusman", "nombre": "Cap. Marco Gusmán", "simuladores": ["Red Bird", "Cirrus"] },
-    { "id": "corona", "nombre": "Cap. Corona", "simuladores": ["B737", "B787", "Red Bird"] },
-    { "id": "gustavo-angeles", "nombre": "Cap. Gustavo Angeles", "simuladores": ["Cirrus", "A-320"] },
-    { "id": "ivan-orozco", "nombre": "Cap. Iván Orozco", "simuladores": ["Cirrus", "A-320"] }
+    {
+      "id": "sergio-damian",
+      "nombre": "Cap. Sergio Damián",
+      "simuladores": [
+        "Cirrus"
+      ]
+    },
+    {
+      "id": "bernardo",
+      "nombre": "Cap. Bernardo Muñoz",
+      "simuladores": [
+        "Cirrus",
+        "Por confirmar"
+      ]
+    },
+    {
+      "id": "marco-gusman",
+      "nombre": "Cap. Marco Guzmán",
+      "simuladores": [
+        "Red Bird"
+      ]
+    },
+    {
+      "id": "corona",
+      "nombre": "Cap. Corona",
+      "simuladores": [
+        "B737",
+        "B787",
+        "Red Bird"
+      ]
+    }
   ],
   "evaluaciones": [
     {
       "id": "ev-001",
       "instructor": "sergio-damian",
       "simulador": "Cirrus",
-      "fecha": "2026-11",
+      "fecha": "2026-12",
       "estado": "Programada",
       "resultado": "Pendiente",
       "siguienteMeses": null,
@@ -37,27 +68,50 @@ const DATOS_INICIALES = {
     {
       "id": "ev-002",
       "instructor": "bernardo",
-      "simulador": "Por confirmar",
-      "fecha": "2026-11",
+      "simulador": "Cirrus",
+      "fecha": "2026-12",
       "estado": "Programada",
       "resultado": "Pendiente",
       "siguienteMeses": null,
       "evaluador": "",
+      "calificacion": null,
       "notas": "Segundo en la secuencia. Si no es aprobatoria, siguiente a 3 meses; si es aprobatoria, a 6 meses."
     },
     {
       "id": "ev-003",
       "instructor": "marco-gusman",
-      "simulador": "No indicado",
+      "simulador": "Red Bird",
       "fecha": "2026-11",
       "estado": "Realizada",
-      "resultado": "No registrado",
+      "resultado": "Aprobatoria",
       "siguienteMeses": 6,
-      "evaluador": "",
+      "evaluador": "Cap. Liz Abadie",
       "notas": "Evaluado en noviembre de 2026."
     },
     {
-      "id": "ev-004",
+      "id": "ev-mwuwlfy4",
+      "instructor": "marco-gusman",
+      "simulador": "Cirrus",
+      "fecha": "2026-11",
+      "estado": "Realizada",
+      "resultado": "Aprobatoria",
+      "siguienteMeses": 6,
+      "evaluador": "Cap. Liz Abadie",
+      "notas": "Generada automáticamente: 6 meses después de la evaluación de nov 2026 (aprobatoria)."
+    },
+    {
+      "id": "ev-mwxxs0dj",
+      "instructor": "marco-gusman",
+      "simulador": "Cirrus",
+      "fecha": "2027-05",
+      "estado": "Programada",
+      "resultado": "Pendiente",
+      "siguienteMeses": null,
+      "evaluador": "",
+      "notas": "Generada automáticamente: 6 meses después de la evaluación de nov 2026 (aprobatoria)."
+    },
+    {
+      "id": "ev-mwxxsf98",
       "instructor": "marco-gusman",
       "simulador": "Red Bird",
       "fecha": "2027-05",
@@ -65,7 +119,7 @@ const DATOS_INICIALES = {
       "resultado": "Pendiente",
       "siguienteMeses": null,
       "evaluador": "",
-      "notas": "Seis meses después de la evaluación de noviembre de 2026."
+      "notas": "Generada automáticamente: 6 meses después de la evaluación de nov 2026 (aprobatoria)."
     }
   ]
 };
