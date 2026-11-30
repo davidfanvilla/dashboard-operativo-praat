@@ -793,3 +793,22 @@ button.gh-conectar {
     margin-top: 4px;
   }
 }
+
+/* Encabezado PRAAT en alta resolución (misma imagen, ampliada 4x). */
+body:not(.volaris) header {
+  background-image: url(encabezado-banda.jpg?v=1);
+}
+@media (max-width: 900px) {
+  body:not(.volaris) header {
+    background-image: none;
+  }
+}
+@media (max-width: 900px) {
+  /* Misma proporción de la imagen en vertical y horizontal (sin recortar la avioneta). */
+  .hdr-avion {
+    height: auto;
+    aspect-ratio: 1868 / 472;
+    max-height: 200px;
+    object-position: center 60%;
+  }
+}
