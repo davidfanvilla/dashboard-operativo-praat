@@ -257,3 +257,23 @@ body.volaris #calendario th.hoy {
     height: 96px;
   }
 }
+
+/* Botones de la barra inferior: letras blancas sobre el morado. */
+body.volaris nav button,
+body.volaris nav .button {
+  color: white;
+  border-color: #ffffff80;
+  background: transparent;
+}
+body.volaris nav button:hover,
+body.volaris nav .button:hover {
+  background: white;
+  color: var(--v-morado);
+}
+body.volaris nav button.primary {
+  background: var(--v-magenta);
+  border-color: var(--v-magenta);
+}
+body.volaris #calendario th.cal-nombre {
+  background: #ead7ea;
+}

@@ -664,3 +664,40 @@ a.button.mini {
 button.gh-conectar {
   opacity: 0.75;
 }
+
+/* Calendario deslizable en celular y tablet: 12 meses, nombres fijos a la izquierda. */
+.calendario .tablewrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 900px) {
+  #calendario,
+  #calendario[class] {
+    min-width: 820px !important;
+  }
+  #calendario .cal-nombre {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+  }
+  #calendario th.cal-nombre {
+    background: #dcebf7;
+  }
+  #calendario td.cal-nombre {
+    background: var(--navy);
+    box-shadow: 2px 0 4px #0002;
+  }
+  .calendario h2::after {
+    content: "Desliza de lado para ver más meses →";
+    display: block;
+    font-size: 12px;
+    font-weight: normal;
+    opacity: 0.85;
+    margin-top: 4px;
+  }
+}
+@media (max-width: 900px) {
+  .calendario .tablewrap {
+    padding-left: 0;
+  }
+}

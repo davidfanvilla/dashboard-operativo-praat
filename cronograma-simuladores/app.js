@@ -342,8 +342,9 @@ function asignaciones() {
 const pill = (t) => `<span class="pill" data-estado="${esc(t)}">${esc(t)}</span>`;
 const resPill = (t) => `<span class="res" data-resultado="${esc(t)}">${esc(t)}</span>`;
 // Meses visibles del calendario según el ancho de la pantalla (celular, tablet, computadora).
-const mesesVisibles = () => (window.innerWidth < 480 ? 4 : window.innerWidth < 650 ? 6 : 12);
-const inicioCalendario = () => hoyIdx() - (mesesVisibles() < 12 ? 1 : 2);
+// Siempre 12 meses; en celular el calendario se desliza de lado (con el nombre fijo a la izquierda).
+const mesesVisibles = () => 12;
+const inicioCalendario = () => hoyIdx() - 2;
 let calInicio = inicioCalendario();
 
 function render() {
@@ -458,6 +459,13 @@ function renderCalendario(asig) {
     html += "</tr>";
   });
   $("calendario").innerHTML = html + "</tbody>";
+  // En pantallas angostas, desliza el calendario para que el mes actual quede a la vista.
+  requestAnimationFrame(() => {
+    const caja = $("calendario").parentElement,
+      hoyTh = $("calendario").querySelector("th.hoy"),
+      nombre = $("calendario").querySelector("th.cal-nombre");
+    if (hoyTh && nombre && caja.scrollWidth > caja.clientWidth) caja.scrollLeft = hoyTh.offsetLeft - nombre.offsetWidth - 70;
+  });
 }
 
 function opciones(lista, sel, todas) {
