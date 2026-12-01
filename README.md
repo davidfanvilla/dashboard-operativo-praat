@@ -112,7 +112,8 @@ Los archivos están formateados con sangría. Puedes abrirlos en un editor de te
 
 ## Ediciones semanales e historial
 
-- [Dashboard actual](https://davidfanvilla.github.io/dashboard-operativo-praat/): mantenimiento al 01/12/2026, roles del 30 de noviembre al 6 de diciembre e incidencias al 22/11/2026.
+- [Dashboard actual](https://davidfanvilla.github.io/dashboard-operativo-praat/): mantenimiento al 01/12/2026, roles del 30 de noviembre al 6 de diciembre, no confirmados al 29/11/2026 y cancelaciones al 30/11/2026.
+- [Corte del 01/12/2026 previo a la actualización de incidencias](historial/2026-12-01/).
 - [Corte del 30/11/2026](historial/2026-11-30/).
 - [Corte del 26/11/2026](historial/2026-11-26/).
 - [Corte del 24/11/2026 con incidencias al 22](historial/2026-11-24-incidencias/).
