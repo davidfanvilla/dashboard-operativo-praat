@@ -1,4 +1,5 @@
 // Proyección del consumo de horas a partir del rol y del reporte de mantenimiento.
+const projectionBases = ["QET", "PBC", "JJC"];
 const projectionDayMs = 86_400_000;
 const projectionStorageKey = key + "-rol-proyeccion-" + ROL_PARA_PROYECCION.start;
 const projectionDateFormat = new Intl.DateTimeFormat("es-MX", {
@@ -85,14 +86,24 @@ function renderServiceProjection() {
   }));
   projected.sort((a, b) => a.priority - b.priority || a.day - b.day || a.record.id.localeCompare(b.record.id));
   $("projection-period").textContent = "Rol: " + projectionDate(startDay) + " al " + projectionDate(startDay + 6);
-  $("projection-results").innerHTML = projected.map(({record, service, hours, weeklyBlocks, day, reference}) =>
-    '<tr data-base="' + esc(record.base) + '"><td>' + esc(record.base) + '</td>' +
-    '<th scope="row">' + esc(record.id) + '</th><td>' + esc(service) + '</td>' +
+  renderProjectionGroups("projection-results", projected, (item) => item.record.base, 6,
+    ({record, service, hours, weeklyBlocks, day, reference}) =>
+    '<tr><th scope="row">' + esc(record.id) + '</th><td>' + esc(service) + '</td>' +
     '<td>' + (hours == null ? "—" : fmt(hours, 1) + " h") +
     (hours != null && /^\d{2}\/\d{2}\/\d{4}$/.test(record.date) ? '<br><small>' + esc(record.date) + '</small>' : "") + '</td>' +
     '<td>' + fmt(weeklyBlocks) + '</td><td>' + (day === null ? "—" : esc(projectionDate(day))) + '</td>' +
     '<td>' + esc(reference) + '</td></tr>'
-  ).join("");
+  );
+}
+
+function renderProjectionGroups(prefix, items, baseOf, columns, rowHtml) {
+  for (const base of projectionBases) {
+    const rows = items.filter((item) => baseOf(item) === base);
+    $(prefix + "-" + base).innerHTML = rows.length
+      ? '<tr class="projection-base"><th scope="rowgroup" colspan="' + columns + '">' + base + '</th></tr>' +
+        rows.map(rowHtml).join("")
+      : "";
+  }
 }
 
 function renderProjectionDays(iso) {
@@ -107,7 +118,7 @@ function renderProjectionEditor() {
   $("projection-start").value = projectionRole.start;
   renderProjectionDays(projectionRole.start);
   const aircraft = (data.fleetRecords || []).filter((record) => record.status === "GO");
-  $("projection-blocks").innerHTML = aircraft.map((record) => {
+  renderProjectionGroups("projection-blocks", aircraft, (record) => record.base, 9, (record) => {
     const id = esc(record.id);
     const days = projectionRole.blocks[record.id] || Array(7).fill(0);
     const inputs = days.map((count, index) =>
@@ -116,7 +127,7 @@ function renderProjectionEditor() {
     const planned = projectionRole.serviceStarts?.[record.id] || "";
     return '<tr data-aircraft="' + id + '"><th scope="row">' + id + '</th>' + inputs +
       '<td><input type="date" aria-label="' + id + ' · servicio en rol" value="' + esc(planned) + '"></td></tr>';
-  }).join("");
+  });
 }
 
 function saveProjectionRole(status) {
@@ -131,14 +142,14 @@ function saveProjectionRole(status) {
 
 $("projection-start").onchange = (event) => {
   renderProjectionDays(event.target.value);
-  for (const input of $("projection-blocks").querySelectorAll('input[type="date"]')) input.value = "";
+  for (const input of $("projection-editor-table").querySelectorAll('tbody input[type="date"]')) input.value = "";
 };
 $("projection-rate").onchange = renderServiceProjection;
 $("projection-form").onsubmit = (event) => {
   event.preventDefault();
   const start = $("projection-start").value;
   if (parseProjectionDay(start) === null) return;
-  const rows = Array.from($("projection-blocks").rows);
+  const rows = Array.from($("projection-editor-table").querySelectorAll("tr[data-aircraft]"));
   const blocks = Object.fromEntries(rows.map((row) => [
     row.dataset.aircraft, Array.from(row.querySelectorAll('input[type="number"]'), (cell) => cell.valueAsNumber),
   ]));

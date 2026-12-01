@@ -865,3 +865,10 @@ header h1 {
 #projection-form .tablewrap {
   margin-top: .6rem;
 }
+
+.projection-table .projection-base > th {
+  background: var(--base-color);
+  color: white;
+  text-align: left;
+  padding-left: .8rem;
+}

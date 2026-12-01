@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Dashboard Operativo PRAAT</title>
-    <link rel="stylesheet" href="style.css?v=proyeccion-1" />
+    <link rel="stylesheet" href="style.css?v=proyeccion-2" />
   </head>
   <body>
     <header aria-label="Dashboard Operativo PRAAT, Escuela de Vuelo">
@@ -68,11 +68,13 @@
           </select>
           <span id="projection-period"></span>
         </div>
-        <p>Se acumulan 2 h por bloque asignado, ajustadas al porcentaje elegido. El cálculo empieza al día siguiente de la lectura de cada avión. Si el rol marca un servicio antes de agotar el remanente, se muestra esa fecha y las horas que quedarían. Las fechas fuera del rol suponen que continúa el mismo ritmo semanal.</p>
+        <p>Los bloques y días previstos de servicio vienen del rol de vuelos. Los remanentes y estados vienen del reporte de mantenimiento. Se acumulan 2 h por bloque asignado, ajustadas al porcentaje elegido. El cálculo empieza al día siguiente de la lectura de cada avión. Si el rol marca un servicio antes de agotar el remanente, se muestra esa fecha y las horas que quedarían. Las fechas fuera del rol suponen que continúa el mismo ritmo semanal.</p>
         <div class="tablewrap">
           <table class="projection-table" aria-labelledby="titulo-proyeccion">
-            <thead><tr><th scope="col">Base</th><th scope="col">Matrícula</th><th scope="col">Servicio</th><th scope="col">Remanente</th><th scope="col">Bloques por semana</th><th scope="col">Fecha estimada o en rol</th><th scope="col">Referencia</th></tr></thead>
-            <tbody id="projection-results"></tbody>
+            <thead><tr><th scope="col">Matrícula</th><th scope="col">Servicio</th><th scope="col">Remanente</th><th scope="col">Bloques por semana</th><th scope="col">Fecha estimada o en rol</th><th scope="col">Referencia</th></tr></thead>
+            <tbody id="projection-results-QET" data-base="QET"></tbody>
+            <tbody id="projection-results-PBC" data-base="PBC"></tbody>
+            <tbody id="projection-results-JJC" data-base="JJC"></tbody>
           </table>
         </div>
         <details>
@@ -82,9 +84,11 @@
             <label for="projection-start">Inicio del rol</label>
             <input id="projection-start" type="date" min="2000-01-01" max="2099-12-25" required />
             <div class="tablewrap">
-              <table class="projection-table" aria-label="Bloques asignados por aeronave y día">
+              <table class="projection-table" id="projection-editor-table" aria-label="Bloques asignados por aeronave y día">
                 <thead id="projection-days"></thead>
-                <tbody id="projection-blocks"></tbody>
+                <tbody id="projection-blocks-QET" data-base="QET"></tbody>
+                <tbody id="projection-blocks-PBC" data-base="PBC"></tbody>
+                <tbody id="projection-blocks-JJC" data-base="JJC"></tbody>
               </table>
             </div>
             <div class="projection-controls">
@@ -178,6 +182,6 @@
     <script src="datos.js?v=operativo-20261201"></script>
     <script src="textos.js?v=semanal-20261119"></script>
     <script src="app.js?v=proyeccion-1"></script>
-    <script src="proyeccion.js?v=1"></script>
+    <script src="proyeccion.js?v=2"></script>
   </body>
 </html>
