@@ -134,115 +134,79 @@ function validate(d) {
       throw Error("Mantenimiento inválido.");
   });
 }
-const sum = (k) => data.bases.reduce((s, b) => s + b[k], 0),
-  cap = (b) => (b.mono + b.bi) * data.blocks * data.duration * data.days,
-  weeks = (h, c) => (c ? fmt(h / c, 1) : "—");
-// La base se obtiene por matrícula del registro fuente de mantenimiento.
-function maintenanceBaseLabel(aircraft) {
-  const base = aircraft.base || data.fleetRecords?.find(
-    (record) => record.id === aircraft.id
-  )?.base;
-  const names = {
-    QET: "QUET",
-    QRO: "QUET",
-    PBC: "PBC",
-    JJC: "JJC",
-  };
-  return names[base] || base || "Base no indicada";
+const sum = (key) => data.bases.reduce((total, base) => total + base[key], 0);
+const roleAircraft = (base) => base.mono + base.bi;
+const capacity = (base) => roleAircraft(base) * data.blocks * data.duration * data.days;
+
+function renderBaseTable(id, headings, columnValues, totals = []) {
+  const headingRow = headings.map((title) => '<th scope="col">' + esc(title) + '</th>').join("");
+  const cells = (values) => values.map((value) => '<td>' + esc(value) + '</td>').join("");
+  const body = data.bases.map((base) =>
+    '<tr data-base="' + esc(base.name) + '"><th scope="row">' + esc(base.name) + '</th>' +
+    cells(columnValues(base)) + '</tr>'
+  ).join("");
+  const footer = totals.length ? '<tfoot><tr><th scope="row">Total</th>' + cells(totals) + '</tr></tfoot>' : "";
+  $(id).innerHTML = '<thead><tr>' + headingRow + '</tr></thead><tbody>' + body + '</tbody>' + footer;
 }
+
 function render() {
-  const h = sum("hours"),
-    c = data.bases.reduce((s, b) => s + cap(b), 0),
-    g = data.fleetRecords ? data.fleetRecords.filter(r => r.status === "GO").length : data.goMono + data.goBi;
+  const goByBase = new Map();
+  let g = 0, aog = 0, ovh = 0, inService = 0;
+  for (const record of data.fleetRecords || []) {
+    if (record.status === "GO") {
+      goByBase.set(record.base, (goByBase.get(record.base) || 0) + 1);
+      g++;
+      if (/^EN SERVICIO\b/i.test(record.note || "")) inService++;
+    }
+    if (record.status === "AOG") aog++;
+    if (record.status === "OVH") ovh++;
+  }
+  if (!data.fleetRecords) g = data.goMono + data.goBi;
+
+  const statuses = [];
+  if (inService) statuses.push(fmt(inService) + " GO en servicio");
+  if (aog) statuses.push(fmt(aog) + " AOG");
+  if (ovh) statuses.push(fmt(ovh) + " OVH");
   const kpis = [
-    ["♙", TEXTOS.kpis[0], fmt(sum("students"))],
-    ["◷", TEXTOS.kpis[1], fmt(h, 1) + " h"],
-    ["✈", TEXTOS.kpis[2], fmt(g)],
-    ["▱", TEXTOS.kpis[3], fmt(c) + " h"],
-    ["▦", TEXTOS.kpis[4], fmt(sum("assigned"))],
-    ["ⓘ", TEXTOS.kpis[5], fmt(sum("unconfirmed"))],
-    ["⊗", TEXTOS.kpis[6] + " " + data.period, fmt(data.cancellations)],
-    ["♙", TEXTOS.kpis[7], fmt(sum("near"))],
+    [TEXTOS.kpis[2], g, statuses.join(" · ")],
+    [TEXTOS.kpis[4], sum("assigned"), data.roles],
+    [TEXTOS.kpis[5], sum("unconfirmed"), "Corte " + data.unconfirmedCut],
+    [TEXTOS.kpis[6], data.cancellations, data.period],
   ];
-  $("dates").textContent =
-    `Mantenimiento: ${data.maintenanceCut || data.cut} | Alumnos y demanda: ${data.cut} | Roles: ${data.roles} | No confirmados: corte ${data.unconfirmedCut} | Cancelaciones: corte ${data.incidents}`;
-  $("kpis").innerHTML = kpis
-    .map(
-      ([icon, title, value], i) =>
-        `<article class="kpi"><div class="ktitle"><span class="icon">${icon}</span>${esc(title)}</div><div class="kvalue">${value}</div>${i === 3 ? `<small>${data.blocks} bloques × ${data.duration} h × ${data.days} días × aeronaves en rol</small>` : ""}</article>`,
-    )
-    .join("");
-  const max = Math.max(...data.bases.map((b) => b.hours), 1);
-  $("chart").innerHTML = data.bases
-    .map(
-      (b) =>
-        `<div class="bar" data-base="${esc(b.name)}" style="height:${(b.hours / max) * 85}%"><strong>${fmt(b.hours, 1)} h</strong><span>${esc(b.name)}</span></div>`,
-    )
-    .join("");
-  $("shares").innerHTML = data.bases
-    .map(
-      (b) =>
-        `<div data-base="${esc(b.name)}" style="flex:${b.hours || 1}">${esc(b.name)}<br>${fmt(h ? (b.hours / h) * 100 : 0, 1)}%</div>`,
-    )
-    .join("");
-  $("table").innerHTML =
-    "<thead><tr>" +
-    TEXTOS.columnas
-      .map((texto, i) => (i === 8 ? texto + " " + esc(data.period) : texto))
-      .map((x) => `<th>${x}</th>`)
-      .join("") +
-    "</tr></thead><tbody>" +
-    data.bases
-      .map(
-        (b) =>
-          `<tr data-base="${esc(b.name)}">` +
-          [
-            esc(b.name),
-            fmt(b.students),
-            fmt(b.hours, 1),
-            b.mono + b.bi,
-            `${b.mono} mono${b.bi ? " / " + b.bi + " bi" : ""}`,
-            fmt(cap(b)) + " h",
-            fmt(b.assigned),
-            fmt(b.unconfirmed),
-            fmt(b.cancel),
-            fmt(b.instructors),
-            esc(TEXTOS.plazoPendiente),
-          ]
-            .map((x) => `<td>${x}</td>`)
-            .join("") +
-          "</tr>",
-      )
-      .join("") +
-    `</tbody><tfoot><tr>${["Total", fmt(sum("students")), fmt(h, 1), sum("mono") + sum("bi"), sum("mono") + " mono / " + sum("bi") + " bi", fmt(c) + " h", fmt(sum("assigned")), fmt(sum("unconfirmed")), fmt(data.cancellations), fmt(sum("instructors")), esc(TEXTOS.plazoPendiente)].map((x) => `<td>${x}</td>`).join("")}</tr></tfoot>`;
-  $("fleet").innerHTML = [
-    ["Flota total", data.totalMono, data.totalBi],
-    ["Flota GO", data.goMono, data.goBi],
-  ]
-    .map(
-      ([t, m, b]) =>
-        `<div class="fleetcard"><div><b>${t}</b><br><strong>${m + b}</strong> aeronaves</div><div><p>✈ &nbsp;<b>${m}</b> monomotores</p><p>✈ &nbsp;<b>${b}</b> bimotores</p></div></div>`,
-    )
-    .join("");
-  $("students").innerHTML =
-    `<div class="bigicon">♧</div><ul><li><b>${fmt(sum("near"))}</b> alumnos tienen 10 h o menos pendientes</li><li>Horas requeridas para ese grupo: <b>${fmt(sum("nearHours"), 1)} h</b></li><li>Distribución:<br>${data.bases.map((b) => `— &nbsp;<b class="base-label" data-base="${esc(b.name)}">${esc(b.name)}</b> &nbsp;${fmt(b.near)} alumnos / ${fmt(b.nearHours, 1)} h`).join("<br>")}</li></ul>`;
-  $("maintenance").innerHTML =
-    `<div class="bigicon">⚠</div><ul>${data.maintenance.map((m) => {
-      const base = maintenanceBaseLabel(m);
-      const observation = data.fleetRecords?.find((r) => r.id === m.id)?.note;
-      const inService = observation?.startsWith("EN SERVICIO");
-      return `<li><b>${esc(m.id)}</b> · <span class="base-label" data-base="${esc(base)}">${esc(base)}</span>: ${fmt(m.hours, 1)} h al próximo servicio (${esc(m.service)})${inService ? ` · <strong>${esc(observation)}</strong>` : ""}</li>`;
-    }).join("")}</ul><aside>ⓘ &nbsp;${esc(data.maintenanceNote)}</aside>`;
-  const messages = data.bases.map(
-    (b) =>
-      `<b>${esc(b.name)}</b><br>Alumnos: <b>${fmt(b.students)}</b><br>Horas pendientes: <b>${fmt(b.hours, 1)} h</b><br>Aeronaves en rol: <b>${b.mono + b.bi}</b><br>Instructores: <b>${fmt(b.instructors)}</b><br>Alumnos por instructor: <b>${b.instructors ? fmt(b.students / b.instructors, 1) : "—"}</b><br>Asignaciones: <b>${fmt(b.assigned)}</b><br>Cancelaciones (${esc(data.period)}): <b>${fmt(b.cancel)}</b>`,
+
+  $("dates").textContent = "Mantenimiento: " + (data.maintenanceCut || data.cut) +
+    " · Roles: " + data.roles + " · Alumnos y demanda: " + data.cut;
+  $("kpis").innerHTML = kpis.map(([title, value, context]) =>
+    '<article class="kpi"><div class="ktitle">' + esc(title) + '</div><div class="kvalue">' +
+    fmt(value) + '</div>' + (context ? '<small>' + esc(context) + '</small>' : '') + '</article>'
+  ).join("");
+
+  const showBlocks = (base) => base.available === undefined ? "—" : fmt(base.available);
+  renderBaseTable("table",
+    ["Base", "Aeronaves GO", TEXTOS.columnas[6], "Bloques disponibles", TEXTOS.columnas[7], TEXTOS.columnas[8], TEXTOS.columnas[9]],
+    (base) => [
+      data.fleetRecords ? fmt(goByBase.get(base.name) || 0) : "—",
+      fmt(base.assigned), showBlocks(base), fmt(base.unconfirmed), fmt(base.cancel), fmt(base.instructors)
+    ],
+    [fmt(g), fmt(sum("assigned")), data.bases.every((base) => base.available !== undefined) ? fmt(sum("available")) : "—",
+      fmt(sum("unconfirmed")), fmt(data.cancellations), fmt(sum("instructors"))]
   );
-  $("messages").innerHTML = messages
-    .map(
-      (m, i) =>
-        `<div class="message" data-base="${esc(data.bases[i].name)}"><span class="badge">${i + 1}</span><span>${m}</span></div>`,
-    )
-    .join("");
+
+  renderBaseTable("training-table",
+    ["Base", TEXTOS.columnas[1], TEXTOS.columnas[2], "Alumnos por instructor", TEXTOS.columnas[3], TEXTOS.columnas[5]],
+    (base) => [
+      fmt(base.students), fmt(base.hours, 1) + " h", base.instructors ? fmt(base.students / base.instructors, 1) : "—",
+      roleAircraft(base) + " (" + base.mono + " mono" + (base.bi ? " / " + base.bi + " bi" : "") + ")", fmt(capacity(base)) + " h"
+    ],
+    [fmt(sum("students")), fmt(sum("hours"), 1) + " h", sum("instructors") ? fmt(sum("students") / sum("instructors"), 1) : "—",
+      sum("mono") + sum("bi"), fmt(data.bases.reduce((total, base) => total + capacity(base), 0)) + " h"]
+  );
+
+  $("students").innerHTML = '<p><strong>' + fmt(sum("near")) + '</strong> alumnos tienen 10 h o menos pendientes (' +
+    fmt(sum("nearHours"), 1) + ' h en total).</p><ul>' + data.bases.map((base) =>
+      '<li><b class="base-label" data-base="' + esc(base.name) + '">' + esc(base.name) + '</b> · ' +
+      fmt(base.near) + ' alumnos / ' + fmt(base.nearHours, 1) + ' h</li>').join("") + '</ul>';
+  $("maintenance-note").textContent = data.maintenanceNote;
   $("training").textContent = data.trainingNote;
   renderWeeklyReport();
   if (typeof renderServiceProjection === "function") renderServiceProjection();
@@ -378,15 +342,7 @@ $("full").onclick = async () => {
 function renderWeeklyReport() {
   if (!data.fleetRecords) return;
   const records = data.fleetRecords;
-  const go = records.filter(r => r.status === "GO").length;
-  const aog = records.filter(r => r.status === "AOG").length;
-  const ovh = records.filter(r => r.status === "OVH").length;
-  $("fleet").innerHTML = '<div class="fleetcard"><div><b>Flota en reporte</b><br><strong>' + records.length + '</strong> aeronaves</div><div><p><b>' + go + '</b> GO</p><p><b>' + aog + '</b> AOG · <b>' + ovh + '</b> OVH</p></div></div><div class="fleetcard"><div><b>GO por base</b><br><strong>' + go + '</strong> aeronaves</div><div>' + data.bases.map(b => '<p><b class="base-label" data-base="' + esc(b.name) + '">' + esc(b.name) + '</b>: ' + records.filter(r=>r.base===b.name && r.status==="GO").length + '</p>').join('') + '</div></div><p class="foot">Corte: ' + esc(data.maintenanceCut) + '. El reporte no distingue monomotor y bimotor.</p>';
   $("report-table").innerHTML = '<thead><tr>' + ['Base','Estado','Matrícula','Remanente (h)','OVH motor (h)','OVH hélice (h)','Fecha de registro','Próximo evento','Observación'].map(t=>'<th>'+t+'</th>').join('') + '</tr></thead><tbody>' + records.map(r=>'<tr data-base="' + esc(r.base) + '">' + [r.base,r.status,r.id,r.hours===null?'No indicado':fmt(r.hours,1),r.engine===null?'—':fmt(r.engine,1),r.propeller===null?'—':fmt(r.propeller,1),r.date,r.service,r.note||'—'].map(v=>'<td>'+esc(v)+'</td>').join('') + '</tr>').join('') + '</tbody>';
-  $("role-availability").innerHTML = data.bases.map((b) =>
-    `<span class="base-label" data-base="${esc(b.name)}">${esc(b.name)}</span> ${b.available === undefined ? "—" : fmt(b.available)}`
-  ).join(" · ");
-  $("week-summary").textContent = 'Actualización de mantenimiento al ' + data.maintenanceCut + ': ' + go + ' GO, ' + aog + ' AOG y ' + ovh + ' OVH. Por base: ' + data.bases.map(b => b.name + ': ' + records.filter(r => r.base === b.name && r.status === 'GO').length + ' GO').join('; ') + '. Los indicadores operativos tienen cortes propios en el encabezado. La capacidad teórica usa la flota del rol y no descuenta servicio ni descansos.';
 }
 
 render();

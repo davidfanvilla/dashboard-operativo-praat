@@ -872,3 +872,72 @@ header h1 {
   text-align: left;
   padding-left: .8rem;
 }
+
+.dashboard-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  align-items: baseline;
+  padding: .6rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: #edf3f9;
+  font-size: .875rem;
+}
+.dashboard-links a, .dashboard-links summary {
+  color: var(--navy);
+  font-weight: 700;
+}
+.dashboard-history { position: relative; }
+.dashboard-history summary { cursor: pointer; }
+.dashboard-history ul {
+  position: absolute;
+  right: 0;
+  z-index: 2;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  margin: .4rem 0 0;
+  padding: .6rem 1rem .6rem 1.8rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: white;
+  box-shadow: 0 3px 12px #12346520;
+}
+.dashboard-history li + li { margin-top: .3rem; }
+.dashboard-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dashboard-kpis .kpi { min-height: 0; padding: .7rem .8rem; }
+.dashboard-kpis .ktitle { min-height: 0; }
+.dashboard-kpis .kvalue { margin: .2rem 0; font-size: clamp(1.5rem, 3vw, 2.3rem); }
+.dashboard-kpis .kvalue::after { display: none; }
+.dashboard-panel, .projection { margin: .85rem 0; }
+.dashboard-panel .tablewrap, .projection .tablewrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.dashboard-panel table { min-width: 590px; }
+.dashboard-panel tbody tr[data-base] > th:first-child {
+  background: var(--base-color);
+  color: white;
+}
+.dashboard-detail > details { margin: 0; border-top: 1px solid var(--line); }
+.dashboard-detail summary { padding: .8rem 1rem; cursor: pointer; font-weight: 700; color: var(--navy); }
+.dashboard-detail details p { margin: .65rem 1rem; }
+.dashboard-detail details.students ul { list-style: none; padding: 0 1rem; }
+.dashboard-detail details.students li { margin: .3rem 0; }
+.projection .projection-note { margin-bottom: .35rem; }
+.projection .projection-observation {
+  border-left: 3px solid var(--line);
+  padding: .25rem .65rem;
+  font-size: .875rem;
+}
+.projection-observation:empty { display: none; }
+.projection-method p { line-height: 1.5; }
+@media (max-width: 700px) {
+  .dashboard-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-history { position: static; }
+  .dashboard-history ul { right: 1rem; }
+}
+@media print {
+  .dashboard-links { display: none; }
+  .dashboard-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dashboard-panel, .projection { break-inside: auto; }
+}

@@ -4,62 +4,38 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Dashboard Operativo PRAAT</title>
-    <link rel="stylesheet" href="style.css?v=proyeccion-2" />
+    <link rel="stylesheet" href="style.css?v=resumen-1" />
   </head>
   <body>
     <header aria-label="Dashboard Operativo PRAAT, Escuela de Vuelo">
       <h1 data-texto="pagina">Dashboard Operativo PRAAT</h1>
     </header>
     <div class="dates" id="dates"></div>
-    <p class="dates">No confirmados: corte del 29 de noviembre, con 71 turnos del 30 de noviembre al 6 de diciembre y 2 del 28 de noviembre. Cancelaciones: eventos registrados del 1 al 30 de noviembre, según la fecha de registro.</p><div class="history-nav"><strong>Historial:</strong> <a href="./">Dashboard actual</a> <a href="historial/2026-11-05/">Versión anterior · 5 nov 2026</a> <a href="historial/2026-11-19/">Corte · 19 nov 2026</a> <a href="historial/2026-11-20/">Corte · 20 nov 2026</a> <a href="historial/2026-11-23/">Corte · 23 nov 2026</a> <a href="historial/2026-11-24/">Corte · 24 nov 2026 (previo a incidencias)</a> <a href="historial/2026-11-24-incidencias/">Corte · 24 nov 2026 (incidencias al 22)</a> <a href="historial/2026-11-26/">Corte · 26 nov 2026</a> <a href="historial/2026-11-30/">Corte · 30 nov 2026</a> <a href="historial/2026-12-01/">Corte · 1 dic 2026 (previo a incidencias)</a></div><section class="week-note"><b>Corte de mantenimiento · 1 de diciembre de 2026</b><p id="week-summary"></p></section>
+    <div class="dashboard-links" role="navigation" aria-label="Secciones">
+      <a href="#proyeccion-servicios">Proyección</a>
+      <a href="#indicadores-base">Indicadores por base</a>
+      <a href="#detalle-operativo">Reportes y detalle</a>
+      <details class="dashboard-history">
+        <summary>Historial</summary>
+        <ul>
+            <li><a href="historial/2026-12-01/">1 dic 2026 (previo a incidencias)</a></li>
+            <li><a href="historial/2026-11-30/">30 nov 2026</a></li>
+            <li><a href="historial/2026-11-26/">26 nov 2026</a></li>
+            <li><a href="historial/2026-11-24-incidencias/">24 nov 2026 (incidencias al 22)</a></li>
+            <li><a href="historial/2026-11-24/">24 nov 2026 (previo a incidencias)</a></li>
+            <li><a href="historial/2026-11-23/">23 nov 2026</a></li>
+            <li><a href="historial/2026-11-20/">20 nov 2026</a></li>
+            <li><a href="historial/2026-11-19/">19 nov 2026</a></li>
+            <li><a href="historial/2026-11-05/">5 nov 2026</a></li>
+        </ul>
+      </details>
+    </div>
     <main>
-      <section id="kpis" class="kpis"></section>
-      <div class="mainrow">
-        <section class="panel demand">
-          <h2>
-            <span data-texto="demanda"></span>
-            <small data-texto="subtituloDemanda"></small>
-          </h2>
-          <div id="chart"></div>
-          <div class="share">
-            <h3 data-texto="participacion">◕ Participación de la demanda</h3>
-            <div id="shares"></div>
-          </div>
-        </section>
-        <section class="panel indicators">
-          <h2 data-texto="indicadores">▦ Indicadores por base</h2>
-          <div class="tablewrap"><table id="table"></table></div>
-          <p class="foot">
-            *Plazo pendiente de calcular: requiere horas pendientes por etapa y
-            disponibilidad real de instructores, aeronaves y nocturnos. La
-            capacidad teórica solo mide espacios de programación de aeronaves;
-            no es capacidad efectiva ni fecha de conclusión.
-          </p>
-        </section>
-        <section class="panel fleet">
-          <h2 data-texto="flota">✈ Flota</h2>
-          <div id="fleet"></div>
-          <p class="foot">
-            ⓘ QET corresponde a QRO en el reporte de mantenimiento.
-          </p>
-        </section>
-      </div>
-      <div class="secondrow">
-        <section class="panel students">
-          <h2 data-texto="alumnos">✓ Alumnos próximos a completar</h2>
-          <div id="students"></div>
-        </section>
-        <section class="panel maintenance">
-          <h2 data-texto="mantenimiento">
-            ⚒ Mantenimiento y continuidad operativa
-          </h2>
-          <div id="maintenance"></div>
-        </section>
-      </div>
+      <section id="kpis" class="kpis dashboard-kpis" aria-label="Resumen operativo"></section>
       <section class="panel training projection" id="proyeccion-servicios" aria-labelledby="titulo-proyeccion">
-        <h2 id="titulo-proyeccion">Proyección de próximos servicios por aeronave</h2>
+        <h2 id="titulo-proyeccion">Próximos servicios por aeronave</h2>
         <div class="projection-controls">
-          <label for="projection-rate">Horas programadas que se espera volar</label>
+          <label for="projection-rate">Horas del rol que se espera volar</label>
           <select id="projection-rate">
             <option value="100">100 % · sin pérdidas</option>
             <option value="75" selected>75 % · escenario base</option>
@@ -68,7 +44,7 @@
           </select>
           <span id="projection-period"></span>
         </div>
-        <p>Los bloques y días previstos de servicio vienen del rol de vuelos. Los remanentes y estados vienen del reporte de mantenimiento. Se acumulan 2 h por bloque asignado, ajustadas al porcentaje elegido. El cálculo empieza al día siguiente de la lectura de cada avión. Si el rol marca un servicio antes de agotar el remanente, se muestra esa fecha y las horas que quedarían. Las fechas fuera del rol suponen que continúa el mismo ritmo semanal.</p>
+        <p class="projection-note">La fecha estimada usa las horas remanentes y los bloques asignados de 2 h del rol.</p>
         <div class="tablewrap">
           <table class="projection-table" aria-labelledby="titulo-proyeccion">
             <thead><tr><th scope="col">Matrícula</th><th scope="col">Servicio</th><th scope="col">Remanente</th><th scope="col">Bloques por semana</th><th scope="col">Fecha estimada o en rol</th><th scope="col">Referencia</th></tr></thead>
@@ -77,8 +53,12 @@
             <tbody id="projection-results-JJC" data-base="JJC"></tbody>
           </table>
         </div>
+        <details class="projection-method">
+          <summary>Cómo se calcula</summary>
+          <p>Los bloques y días previstos de servicio vienen del rol de vuelos. Los remanentes y estados vienen del reporte de mantenimiento. Se acumulan 2 h por bloque asignado, ajustadas al porcentaje elegido. El cálculo empieza al día siguiente de la lectura de cada avión. Si el rol marca un servicio antes de agotar el remanente, se muestra esa fecha y las horas que quedarían. Las fechas fuera del rol suponen que continúa el mismo ritmo semanal.</p>
+        </details>
         <details>
-          <summary>Ajustar la semana y los bloques por aeronave</summary>
+          <summary>Editar bloques y fechas del rol</summary>
           <form id="projection-form">
             <p>Ingresa solo bloques asignados que consumirían horas. Si hay servicio programado, indica su primer día. El rol editado se guarda en este navegador.</p>
             <label for="projection-start">Inicio del rol</label>
@@ -99,9 +79,22 @@
           </form>
         </details>
       </section>
-      <section class="panel training" id="servicios-programados" aria-labelledby="titulo-servicios">
-        <h2 id="titulo-servicios">Entradas a servicio programadas · 30 nov–6 dic 2026</h2>
-        <p>Bloques disponibles en el rol por base: <span id="role-availability"></span>. Cada bloque equivale a 2 h programadas.</p>
+      <section class="panel indicators dashboard-panel" id="indicadores-base" aria-labelledby="titulo-indicadores">
+        <h2 id="titulo-indicadores" data-texto="indicadores">Indicadores por base</h2>
+        <div class="tablewrap"><table id="table" aria-labelledby="titulo-indicadores"></table></div>
+        <p class="foot">Los bloques disponibles corresponden al rol publicado. El corte del 29 de noviembre incluye 71 turnos del 30 de noviembre al 6 de diciembre y 2 del 28 de noviembre.</p>
+      </section>
+      <section class="panel dashboard-panel dashboard-detail" id="detalle-operativo" aria-labelledby="titulo-detalle">
+        <h2 id="titulo-detalle">Reportes y detalle</h2>
+        <details class="weekly-report">
+          <summary>Reporte de flota y mantenimiento</summary>
+          <p class="projection-observation" id="maintenance-note"></p>
+          <div class="tablewrap"><table id="report-table" aria-label="Reporte de flota y mantenimiento"></table></div>
+          <p class="foot">GO = Good to go · AOG = Aircraft On Ground · OVH = Overhaul. QET corresponde a QRO en el reporte. Las fechas de cada fila son las del registro de la aeronave.</p>
+        </details>
+        <details id="servicios-programados">
+          <summary id="titulo-servicios">Entradas a servicio programadas · 30 nov–6 dic 2026</summary>
+          <p>Cada bloque equivale a 2 h programadas.</p>
         <div class="tablewrap">
           <table aria-labelledby="titulo-servicios" style="min-width: 620px">
             <thead><tr><th scope="col">Base</th><th scope="col">Matrícula</th><th scope="col">Servicio según reporte</th><th scope="col">Bloqueado en el rol</th><th scope="col">Bloques</th><th scope="col">Horas</th></tr></thead>
@@ -118,23 +111,18 @@
             <tfoot><tr><th scope="row" colspan="4">Total bloqueado por servicio</th><td>66</td><td>132 h</td></tr></tfoot>
           </table>
         </div>
-        <p>El rol marca los bloques programados de servicio. El reporte del 1 de diciembre identifica el servicio actual o el próximo evento. La fecha efectiva de regreso depende de la liberación de cada avión.</p>
         <p><strong>XB-ODC · QET.</strong> El rol solo muestra un vuelo de verificación el martes 1 a las 13:30. La capacidad teórica conserva las ocho aeronaves de QET programadas para instrucción.</p>
-      </section>
-      <section class="panel weekly-report"><h2>Reporte de flota · 1 dic 2026</h2><details><summary>Ver las 23 aeronaves, estados y remanentes del reporte</summary><div class="tablewrap"><table id="report-table"></table></div></details><p class="foot">GO = Good to go · AOG = Aircraft On Ground · OVH = Overhaul. Las fechas de cada fila son las del reporte. «No indicado» no equivale a cero.</p></section><section class="panel training">
-        <h2 data-texto="formacion">
-          Formación y disponibilidad de instructores
-        </h2>
-        <p id="training"></p>
-        <p>
-          IFR/NOC y bimotor comparten instructores con VFR. La disponibilidad de
-          ambos capitanes y los requisitos de avance condicionan la atención de
-          estas etapas.
-        </p>
-      </section>
-      <section class="messages panel">
-        <h2 data-texto="mensajes">⚑ Mensajes clave</h2>
-        <div id="messages"></div>
+        </details>
+        <details>
+          <summary>Demanda, instructores y capacidad teórica</summary>
+          <p id="training"></p>
+          <div class="tablewrap"><table id="training-table" aria-label="Demanda y capacidad por base"></table></div>
+          <p class="foot">La capacidad teórica usa las aeronaves del rol y no descuenta servicio ni descansos. Para estimar el plazo de atención se necesitan horas por etapa y disponibilidad de instructores y nocturnos.</p>
+        </details>
+        <details class="students">
+          <summary>Alumnos próximos a completar</summary>
+          <div id="students"></div>
+        </details>
       </section>
       <p class="source">
         Fuente de mantenimiento: PRAAT-MNT-CR-003/26, 01/12/2026. Fuente de programación: roles de QET, PBC y JJC del 30 de noviembre al 6 de diciembre. Fuentes de incidencias: «No confirmados 2026 11 29.xlsx» y «Cancelaciones al 2026 11 30.xlsx». Datos de alumnos y demanda: imagen “Dashboard Operativo PRAAT”.
@@ -161,7 +149,7 @@
         <div class="dialoghead">
           <div>
             <h2>Editar datos operativos</h2>
-            <p>Los totales, gráficas y mensajes se recalculan al guardar.</p>
+            <p>Las tablas y proyecciones se actualizan al guardar.</p>
           </div>
           <button type="button" id="close" aria-label="Cerrar">✕</button>
         </div>
@@ -180,8 +168,8 @@
     <div id="toast" role="status"></div>
     <script src="datos-rol.js?v=20261130"></script>
     <script src="datos.js?v=incidencias-20261130"></script>
-    <script src="textos.js?v=semanal-20261119"></script>
-    <script src="app.js?v=proyeccion-1"></script>
-    <script src="proyeccion.js?v=2"></script>
+    <script src="textos.js?v=resumen-1"></script>
+    <script src="app.js?v=resumen-1"></script>
+    <script src="proyeccion.js?v=3"></script>
   </body>
 </html>

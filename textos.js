@@ -4,7 +4,7 @@ const TEXTOS = {
   demanda: "▥ Demanda por base",
   subtituloDemanda: "(horas pendientes)",
   participacion: "◕ Participación de la demanda",
-  indicadores: "▦ Indicadores por base",
+  indicadores: "Indicadores por base",
   flota: "✈ Flota",
   alumnos: "✓ Alumnos próximos a completar",
   mantenimiento: "⚒ Mantenimiento y continuidad operativa",
@@ -67,4 +67,3 @@ const ETIQUETAS_EDITOR = {
   id: "Matrícula",
   service: "Servicio",
 };
-

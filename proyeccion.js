@@ -79,7 +79,7 @@ function renderServiceProjection() {
   const hoursPerBlock = 2 * Number($("projection-rate").value) / 100;
   const maintenance = new Map(data.maintenance.map((item) => [item.id, item]));
   const serviceStarts = projectionRole.serviceStarts || {};
-  const projected = (data.fleetRecords || []).map((record) => ({
+  const projected = (data.fleetRecords || []).filter((record) => record.status === "GO").map((record) => ({
     record, service: maintenance.get(record.id)?.service ?? record.service,
     ...estimateService(record, maintenance.get(record.id), projectionRole.blocks[record.id] || Array(7).fill(0),
       startDay, hoursPerBlock, parseProjectionDay(serviceStarts[record.id])),

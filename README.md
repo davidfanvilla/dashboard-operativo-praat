@@ -141,3 +141,7 @@ Para otra semana, crea primero una copia histórica de la edición publicada y d
 - Cambia el inicio del rol, los bloques asignados por día y matrícula y las primeras fechas de servicio programado en [datos-rol.js](datos-rol.js). Sube la versión nueva y cambia la fecha del parámetro `v` en la etiqueta del archivo dentro de [index.html](index.html).
 - El cálculo parte del remanente del reporte y usa los bloques posteriores al día de lectura. Después del rol, extrapola con el promedio semanal de bloques; cuando faltan días entre la lectura y el rol, la tabla lo indica.
 - Los estados AOG, OVH y las observaciones «EN SERVICIO» suspenden la proyección. Los cambios del rol en el navegador se guardan por semana publicada. El remanente se puede ajustar en **Editar datos**.
+
+## Vista principal
+
+El resumen muestra flota GO, asignaciones, turnos no confirmados y cancelaciones. La proyección muestra las aeronaves GO por base y permite editar el rol. En **Reportes y detalle** están la flota completa, las entradas programadas, la demanda y los alumnos próximos a completar. El selector **Historial** abre los cortes archivados.
