@@ -70,8 +70,8 @@ const DATOS_INICIALES = {
       "instructor": "bernardo",
       "simulador": "Cirrus",
       "fecha": "2026-12",
-      "estado": "Programada",
-      "resultado": "Pendiente",
+      "estado": "Realizada",
+      "resultado": "Aprobatoria",
       "siguienteMeses": null,
       "evaluador": "",
       "calificacion": null,
@@ -146,5 +146,5 @@ const DATOS_INICIALES = {
       "notas": "Generada automáticamente: 6 meses después de la evaluación de 1 dic 2026 (aprobatoria)."
     }
   ],
-  "guardadoEn": "2026-12-01T16:27:27.903Z"
+  "guardadoEn": "2026-12-01T16:27:44.790Z"
 };
