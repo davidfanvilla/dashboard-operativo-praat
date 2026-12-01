@@ -245,6 +245,7 @@ function render() {
     .join("");
   $("training").textContent = data.trainingNote;
   renderWeeklyReport();
+  if (typeof renderServiceProjection === "function") renderServiceProjection();
 
   const warnings = [];
   if (sum("cancel") !== data.cancellations)

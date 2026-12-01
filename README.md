@@ -134,3 +134,9 @@ En la edición semanal, `fleetRecords` es el registro fuente: 23 aeronaves en el
 Los estados se conservan como aparecen en el reporte. Una observación «EN SERVICIO» se muestra junto al remanente y también se conserva en el reporte detallado. Los remanentes no indicados se representan con `null`, nunca con cero.
 
 Para otra semana, crea primero una copia histórica de la edición publicada y después actualiza `maintenanceCut`, `sourceReport`, `fleetRecords`, `maintenance` y `maintenanceNote`. Conserva `edition` para mantener la compatibilidad con los datos guardados. Conserva los cortes de los indicadores que no tengan una fuente nueva.
+
+## Proyección de próximos servicios
+
+- Cambia el inicio del rol, los bloques asignados por día y matrícula y las primeras fechas de servicio programado en [datos-rol.js](datos-rol.js). Sube la versión nueva y cambia la fecha del parámetro `v` en la etiqueta del archivo dentro de [index.html](index.html).
+- El cálculo parte del remanente del reporte y usa los bloques posteriores al día de lectura. Después del rol, extrapola con el promedio semanal de bloques; cuando faltan días entre la lectura y el rol, la tabla lo indica.
+- Los estados AOG, OVH y las observaciones «EN SERVICIO» suspenden la proyección. Los cambios del rol en el navegador se guardan por semana publicada. El remanente se puede ajustar en **Editar datos**.

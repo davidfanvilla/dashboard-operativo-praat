@@ -832,3 +832,36 @@ header h1 {
 .message[data-base] > span:last-child > b:first-child {
   color: var(--base-color);
 }
+
+.projection-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+  margin: .75rem 0;
+}
+.projection select {
+  font: inherit;
+  color: inherit;
+  padding: .4rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: #fff;
+}
+.projection-table {
+  min-width: 690px;
+}
+.projection-table input[type="number"] {
+  width: 4rem;
+  margin: 0 auto;
+}
+.projection details {
+  margin-top: .8rem;
+}
+.projection summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+#projection-form .tablewrap {
+  margin-top: .6rem;
+}

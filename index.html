@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Dashboard Operativo PRAAT</title>
-    <link rel="stylesheet" href="style.css?v=paleta-bases-2" />
+    <link rel="stylesheet" href="style.css?v=proyeccion-1" />
   </head>
   <body>
     <header aria-label="Dashboard Operativo PRAAT, Escuela de Vuelo">
@@ -56,6 +56,45 @@
           <div id="maintenance"></div>
         </section>
       </div>
+      <section class="panel training projection" id="proyeccion-servicios" aria-labelledby="titulo-proyeccion">
+        <h2 id="titulo-proyeccion">Proyección de próximos servicios por aeronave</h2>
+        <div class="projection-controls">
+          <label for="projection-rate">Horas programadas que se espera volar</label>
+          <select id="projection-rate">
+            <option value="100">100 % · sin pérdidas</option>
+            <option value="75" selected>75 % · escenario base</option>
+            <option value="50">50 % · más cancelaciones</option>
+            <option value="25">25 % · operación muy reducida</option>
+          </select>
+          <span id="projection-period"></span>
+        </div>
+        <p>Se acumulan 2 h por bloque asignado, ajustadas al porcentaje elegido. El cálculo empieza al día siguiente de la lectura de cada avión. Si el rol marca un servicio antes de agotar el remanente, se muestra esa fecha y las horas que quedarían. Las fechas fuera del rol suponen que continúa el mismo ritmo semanal.</p>
+        <div class="tablewrap">
+          <table class="projection-table" aria-labelledby="titulo-proyeccion">
+            <thead><tr><th scope="col">Base</th><th scope="col">Matrícula</th><th scope="col">Servicio</th><th scope="col">Remanente</th><th scope="col">Bloques por semana</th><th scope="col">Fecha estimada o en rol</th><th scope="col">Referencia</th></tr></thead>
+            <tbody id="projection-results"></tbody>
+          </table>
+        </div>
+        <details>
+          <summary>Ajustar la semana y los bloques por aeronave</summary>
+          <form id="projection-form">
+            <p>Ingresa solo bloques asignados que consumirían horas. Si hay servicio programado, indica su primer día. El rol editado se guarda en este navegador.</p>
+            <label for="projection-start">Inicio del rol</label>
+            <input id="projection-start" type="date" min="2000-01-01" max="2099-12-25" required />
+            <div class="tablewrap">
+              <table class="projection-table" aria-label="Bloques asignados por aeronave y día">
+                <thead id="projection-days"></thead>
+                <tbody id="projection-blocks"></tbody>
+              </table>
+            </div>
+            <div class="projection-controls">
+              <button class="button" type="submit">Aplicar rol</button>
+              <button class="button" id="projection-reset" type="button">Volver al rol publicado</button>
+              <span id="projection-status" role="status"></span>
+            </div>
+          </form>
+        </details>
+      </section>
       <section class="panel training" id="servicios-programados" aria-labelledby="titulo-servicios">
         <h2 id="titulo-servicios">Entradas a servicio programadas · 30 nov–6 dic 2026</h2>
         <p>Bloques disponibles en el rol por base: <span id="role-availability"></span>. Cada bloque equivale a 2 h programadas.</p>
@@ -135,8 +174,10 @@
       </form>
     </dialog>
     <div id="toast" role="status"></div>
+    <script src="datos-rol.js?v=20261130"></script>
     <script src="datos.js?v=operativo-20261201"></script>
     <script src="textos.js?v=semanal-20261119"></script>
-    <script src="app.js?v=operativo-20261126"></script>
+    <script src="app.js?v=proyeccion-1"></script>
+    <script src="proyeccion.js?v=1"></script>
   </body>
 </html>
