@@ -66,18 +66,6 @@ const DATOS_INICIALES = {
       "notas": "Primero en la secuencia de estandarización."
     },
     {
-      "id": "ev-002",
-      "instructor": "bernardo",
-      "simulador": "Cirrus",
-      "fecha": "2026-12",
-      "estado": "Realizada",
-      "resultado": "Aprobatoria",
-      "siguienteMeses": null,
-      "evaluador": "",
-      "calificacion": null,
-      "notas": "Segundo en la secuencia. Si no es aprobatoria, siguiente a 3 meses; si es aprobatoria, a 6 meses."
-    },
-    {
       "id": "ev-003",
       "instructor": "marco-gusman",
       "simulador": "Red Bird",
@@ -135,5 +123,5 @@ const DATOS_INICIALES = {
       "notas": "Generada automáticamente: 6 meses después de la evaluación de 1 dic 2026 (aprobatoria)."
     }
   ],
-  "guardadoEn": "2026-12-01T16:28:00.568Z"
+  "guardadoEn": "2026-12-01T16:28:39.545Z"
 };
