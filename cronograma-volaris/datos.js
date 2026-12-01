@@ -57,7 +57,7 @@ const DATOS_INICIALES = {
       "id": "ev-mx3iyr0r",
       "instructor": "gustavo-angeles",
       "simulador": "A-320",
-      "fecha": "2027-04-30",
+      "fecha": "2027-04",
       "estado": "Programada",
       "resultado": "Pendiente",
       "siguienteMeses": null,
@@ -90,5 +90,5 @@ const DATOS_INICIALES = {
       "notas": ""
     }
   ],
-  "guardadoEn": "2026-12-01T00:00:43.332Z"
+  "guardadoEn": "2026-12-01T00:00:50.357Z"
 };
