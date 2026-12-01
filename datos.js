@@ -1,7 +1,7 @@
 // EDICIÓN SEMANAL. El corte de mantenimiento se actualiza por separado.
 const DATOS_INICIALES = {
   "cut": "2026-11-05",
-  "roles": "23–29 nov 2026",
+  "roles": "30 nov–06 dic 2026",
   "incidents": "2026-11-22",
   "unconfirmedCut": "2026-11-22",
   "period": "1–22 nov 2026",
@@ -14,7 +14,7 @@ const DATOS_INICIALES = {
   "goBi": 2,
   "cancellations": 71,
   "trainingNote": "IFR/NOC y bimotor se vuelan únicamente en Querétaro. Cap. Carreto y Cap. Castillo, incluidos en los 7 instructores de esa base, también vuelan VFR: su disponibilidad se comparte entre las tres modalidades. No realizan nocturnos toda la semana. Para iniciar bimotor, el alumno debe completar 155 h visuales y 15 h IFR/NOC.",
-  "maintenanceNote": "Los menores remanentes entre las aeronaves GO son XB-PDL (5.1 h al E4) y XB-NCK (6.3 h al E2). XB-ODC figura GO en QET. El reporte indica 48.6 h remanentes y «25 HRS» como próximo evento. XB-PLH y XB-RHP figuran GO sin observación de servicio. La nota técnica mantiene el registro de 50.4 h de XB-NTP para su próximo servicio.",
+  "maintenanceNote": "XB-PDL figura GO con observación «EN SERVICIO E4». El reporte registra 50 h para su próximo evento E1. La liberación queda por confirmar. Los menores remanentes entre las aeronaves GO sin observación de servicio son XB-NCK (6.3 h al E2), XB-PMJ (6.5 h al E1) y XB-OWB (8.0 h al E3). La nota técnica mantiene el registro de 50.4 h de XB-NTP para su próximo servicio.",
   "bases": [
     {
       "name": "QET",
@@ -23,12 +23,12 @@ const DATOS_INICIALES = {
       "hours": 7613.4,
       "mono": 6,
       "bi": 2,
-      "assigned": 159,
+      "assigned": 148,
       "unconfirmed": 23,
       "cancel": 28,
       "near": 175,
       "nearHours": 1086.7,
-      "available": 0
+      "available": 6
     },
     {
       "name": "PBC",
@@ -37,7 +37,7 @@ const DATOS_INICIALES = {
       "hours": 1816.3,
       "mono": 2,
       "bi": 0,
-      "assigned": 30,
+      "assigned": 46,
       "unconfirmed": 28,
       "cancel": 28,
       "near": 36,
@@ -51,7 +51,7 @@ const DATOS_INICIALES = {
       "hours": 1449,
       "mono": 2,
       "bi": 0,
-      "assigned": 20,
+      "assigned": 49,
       "unconfirmed": 43,
       "cancel": 15,
       "near": 8,
@@ -61,43 +61,38 @@ const DATOS_INICIALES = {
   ],
   "maintenance": [
     {
-      "id": "XB-PDL",
-      "hours": 5.1,
-      "service": "E4"
-    },
-    {
       "id": "XB-NCK",
       "hours": 6.3,
       "service": "E2"
     },
     {
       "id": "XB-PMJ",
-      "hours": 10.1,
+      "hours": 6.5,
       "service": "E1"
     },
     {
       "id": "XB-OWB",
-      "hours": 12,
+      "hours": 8,
       "service": "E3"
     },
     {
-      "id": "XB-PBH",
-      "hours": 16,
-      "service": "E4"
-    },
-    {
       "id": "XB-OGV",
-      "hours": 21.5,
+      "hours": 11.5,
       "service": "E2"
     },
     {
+      "id": "XB-PBH",
+      "hours": 12.3,
+      "service": "E4"
+    },
+    {
       "id": "XB-OHB",
-      "hours": 26,
+      "hours": 19.1,
       "service": "E3"
     },
     {
       "id": "XB-NTP",
-      "hours": 30.6,
+      "hours": 26.8,
       "service": "E2"
     },
     {
@@ -107,12 +102,12 @@ const DATOS_INICIALES = {
     },
     {
       "id": "XB-NAP",
-      "hours": 39.6,
+      "hours": 32.3,
       "service": "E2"
     },
     {
       "id": "XB-PLH",
-      "hours": 45.6,
+      "hours": 40.1,
       "service": "E3"
     },
     {
@@ -124,11 +119,16 @@ const DATOS_INICIALES = {
       "id": "XB-ODC",
       "hours": 48.6,
       "service": "25 HRS"
+    },
+    {
+      "id": "XB-PDL",
+      "hours": 50,
+      "service": "E1"
     }
   ],
   "edition": "2026-11-19",
-  "maintenanceCut": "2026-11-30",
-  "sourceReport": "PRAAT-MNT-CR-003/26 · 30/11/2026",
+  "maintenanceCut": "2026-12-01",
+  "sourceReport": "PRAAT-MNT-CR-003/26 · 01/12/2026",
   "fleetRecords": [
     {
       "base": "QET",
@@ -156,12 +156,12 @@ const DATOS_INICIALES = {
       "base": "QET",
       "status": "GO",
       "id": "XB-NAP",
-      "hours": 39.6,
+      "hours": 32.3,
       "service": "E2",
-      "date": "25/11/2026",
+      "date": "30/11/2026",
       "note": "",
-      "engine": 930,
-      "propeller": 730
+      "engine": 922.7,
+      "propeller": 722.7
     },
     {
       "base": "QET",
@@ -178,12 +178,12 @@ const DATOS_INICIALES = {
       "base": "QET",
       "status": "GO",
       "id": "XB-NTP",
-      "hours": 30.6,
+      "hours": 26.8,
       "service": "E2",
-      "date": "25/11/2026",
+      "date": "30/11/2026",
       "note": "",
-      "engine": 343.9,
-      "propeller": 143.9
+      "engine": 340.1,
+      "propeller": 140.1
     },
     {
       "base": "QET",
@@ -200,45 +200,45 @@ const DATOS_INICIALES = {
       "base": "QET",
       "status": "GO",
       "id": "XB-OGV",
-      "hours": 21.5,
+      "hours": 11.5,
       "service": "E2",
-      "date": "25/11/2026",
+      "date": "30/11/2026",
       "note": "",
-      "engine": 1928.6,
-      "propeller": 1728.6
+      "engine": 1918.6,
+      "propeller": 1718.6
     },
     {
       "base": "QET",
       "status": "GO",
       "id": "XB-OHB",
-      "hours": 26,
+      "hours": 19.1,
       "service": "E3",
-      "date": "29/11/2026",
+      "date": "30/11/2026",
       "note": "",
-      "engine": 715.3,
-      "propeller": 515.3
+      "engine": 708.4,
+      "propeller": 508.4
     },
     {
       "base": "QET",
       "status": "GO",
       "id": "XB-PDL",
-      "hours": 5.1,
-      "service": "E4",
-      "date": "29/11/2026",
-      "note": "",
-      "engine": 865.1,
-      "propeller": 665.1
+      "hours": 50,
+      "service": "E1",
+      "date": "30/11/2026",
+      "note": "EN SERVICIO E4",
+      "engine": 860.7,
+      "propeller": 660.7
     },
     {
       "base": "QET",
       "status": "GO",
       "id": "XB-PLH",
-      "hours": 45.6,
+      "hours": 40.1,
       "service": "E3",
-      "date": "29/11/2026",
+      "date": "30/11/2026",
       "note": "",
-      "engine": 1528.2,
-      "propeller": 1251.3
+      "engine": 1522.7,
+      "propeller": 1245.8
     },
     {
       "base": "QET",
@@ -277,23 +277,23 @@ const DATOS_INICIALES = {
       "base": "PBC",
       "status": "GO",
       "id": "XB-PBH",
-      "hours": 16,
+      "hours": 12.3,
       "service": "E4",
-      "date": "26/11/2026",
+      "date": "30/11/2026",
       "note": "",
-      "engine": 1635.9,
-      "propeller": 1435.9
+      "engine": 1632.2,
+      "propeller": 1432.2
     },
     {
       "base": "PBC",
       "status": "GO",
       "id": "XB-PMJ",
-      "hours": 10.1,
+      "hours": 6.5,
       "service": "E1",
-      "date": "25/11/2026",
+      "date": "30/11/2026",
       "note": "",
-      "engine": 240.6,
-      "propeller": 40.6
+      "engine": 237,
+      "propeller": 37
     },
     {
       "base": "PBC",
@@ -310,12 +310,12 @@ const DATOS_INICIALES = {
       "base": "JJC",
       "status": "GO",
       "id": "XB-OWB",
-      "hours": 12,
+      "hours": 8,
       "service": "E3",
-      "date": "29/11/2026",
+      "date": "30/11/2026",
       "note": "",
-      "engine": 330.5,
-      "propeller": 1280.2
+      "engine": 326.5,
+      "propeller": 1276.2
     },
     {
       "base": "JJC",
@@ -384,5 +384,5 @@ const DATOS_INICIALES = {
       "propeller": null
     }
   ],
-  "rolesStart": "2026-11-23"
+  "rolesStart": "2026-11-30"
 };

@@ -11,7 +11,7 @@
       <h1 data-texto="pagina">Dashboard Operativo PRAAT</h1>
     </header>
     <div class="dates" id="dates"></div>
-    <p class="dates">No confirmados: corte del 22 de noviembre, con turnos del 23 al 29. Cancelaciones: eventos registrados del 1 al 22 de noviembre, según la fecha de registro.</p><div class="history-nav"><strong>Historial:</strong> <a href="./">Dashboard actual</a> <a href="historial/2026-11-05/">Versión anterior · 5 nov 2026</a> <a href="historial/2026-11-19/">Corte · 19 nov 2026</a> <a href="historial/2026-11-20/">Corte · 20 nov 2026</a> <a href="historial/2026-11-23/">Corte · 23 nov 2026</a> <a href="historial/2026-11-24/">Corte · 24 nov 2026 (previo a incidencias)</a> <a href="historial/2026-11-24-incidencias/">Corte · 24 nov 2026 (incidencias al 22)</a> <a href="historial/2026-11-26/">Corte · 26 nov 2026</a></div><section class="week-note"><b>Corte de mantenimiento · 30 de noviembre de 2026</b><p id="week-summary"></p></section>
+    <p class="dates">No confirmados: corte del 22 de noviembre, con turnos del 23 al 29. Cancelaciones: eventos registrados del 1 al 22 de noviembre, según la fecha de registro.</p><div class="history-nav"><strong>Historial:</strong> <a href="./">Dashboard actual</a> <a href="historial/2026-11-05/">Versión anterior · 5 nov 2026</a> <a href="historial/2026-11-19/">Corte · 19 nov 2026</a> <a href="historial/2026-11-20/">Corte · 20 nov 2026</a> <a href="historial/2026-11-23/">Corte · 23 nov 2026</a> <a href="historial/2026-11-24/">Corte · 24 nov 2026 (previo a incidencias)</a> <a href="historial/2026-11-24-incidencias/">Corte · 24 nov 2026 (incidencias al 22)</a> <a href="historial/2026-11-26/">Corte · 26 nov 2026</a> <a href="historial/2026-11-30/">Corte · 30 nov 2026</a></div><section class="week-note"><b>Corte de mantenimiento · 1 de diciembre de 2026</b><p id="week-summary"></p></section>
     <main>
       <section id="kpis" class="kpis"></section>
       <div class="mainrow">
@@ -57,24 +57,28 @@
         </section>
       </div>
       <section class="panel training" id="servicios-programados" aria-labelledby="titulo-servicios">
-        <h2 id="titulo-servicios">Historial de servicios programados · 23–29 nov 2026</h2>
+        <h2 id="titulo-servicios">Entradas a servicio programadas · 30 nov–6 dic 2026</h2>
         <p>Bloques disponibles en el rol por base: <span id="role-availability"></span>. Cada bloque equivale a 2 h programadas.</p>
         <div class="tablewrap">
           <table aria-labelledby="titulo-servicios" style="min-width: 620px">
             <thead><tr><th scope="col">Base</th><th scope="col">Matrícula</th><th scope="col">Servicio según reporte</th><th scope="col">Bloqueado en el rol</th><th scope="col">Bloques</th><th scope="col">Horas</th></tr></thead>
             <tbody>
-              <tr data-base="QET"><td>QET</td><td>XB-RHP</td><td>E2 en servicio</td><td>Miércoles 25 y jueves 26</td><td>12</td><td>24 h</td></tr>
-              <tr data-base="QET"><td>QET</td><td>XB-PLH</td><td>E2 en servicio</td><td>Jueves 26 y viernes 27</td><td>12</td><td>24 h</td></tr>
-              <tr data-base="QET"><td>QET</td><td>XB-PDL</td><td>E4</td><td>Sábado 28 y domingo 29</td><td>12</td><td>24 h</td></tr>
-              <tr data-base="PBC"><td>PBC</td><td>XB-PMJ</td><td>E1</td><td>Sábado 28</td><td>5</td><td>10 h</td></tr>
-              <tr data-base="JJC"><td>JJC</td><td>XB-OWB</td><td>E3</td><td>Domingo 29</td><td>5</td><td>10 h</td></tr>
+              <tr data-base="QET"><td>QET</td><td>XB-PDL</td><td>E4 en servicio</td><td>Martes 1 y miércoles 2</td><td>11</td><td>22 h</td></tr>
+              <tr data-base="QET"><td>QET</td><td>XB-OGV</td><td>E2</td><td>Miércoles 2 y jueves 3</td><td>12</td><td>24 h</td></tr>
+              <tr data-base="PBC"><td>PBC</td><td>XB-PMJ</td><td>E1</td><td>Miércoles 2</td><td>5</td><td>10 h</td></tr>
+              <tr data-base="JJC"><td>JJC</td><td>XB-OWB</td><td>E3</td><td>Miércoles 2</td><td>5</td><td>10 h</td></tr>
+              <tr data-base="PBC"><td>PBC</td><td>XB-PBH</td><td>E4</td><td>Jueves 3 y viernes 4</td><td>10</td><td>20 h</td></tr>
+              <tr data-base="QET"><td>QET</td><td>XB-OHB</td><td>E3</td><td>Viernes 4</td><td>6</td><td>12 h</td></tr>
+              <tr data-base="QET"><td>QET</td><td>XB-NCK</td><td>E2</td><td>Sábado 5 y domingo 6</td><td>12</td><td>24 h</td></tr>
+              <tr data-base="JJC"><td>JJC</td><td>XB-PDM</td><td>E4</td><td>Domingo 6</td><td>5</td><td>10 h</td></tr>
             </tbody>
-            <tfoot><tr><th scope="row" colspan="4">Total bloqueado por servicio</th><td>46</td><td>92 h</td></tr></tfoot>
+            <tfoot><tr><th scope="row" colspan="4">Total bloqueado por servicio</th><td>66</td><td>132 h</td></tr></tfoot>
           </table>
         </div>
-        <p>La tabla conserva los bloqueos del rol del 23 al 29 y los servicios identificados en el reporte del 26. Consulta el reporte del 30 para ver el estado y los remanentes más recientes.</p>
+        <p>El rol marca los bloques programados de servicio. El reporte del 1 de diciembre identifica el servicio actual o el próximo evento. La fecha efectiva de regreso depende de la liberación de cada avión.</p>
+        <p><strong>XB-ODC · QET.</strong> El rol solo muestra un vuelo de verificación el martes 1 a las 13:30. La capacidad teórica conserva las ocho aeronaves de QET programadas para instrucción.</p>
       </section>
-      <section class="panel weekly-report"><h2>Reporte de flota · 30 nov 2026</h2><details><summary>Ver las 23 aeronaves, estados y remanentes del reporte</summary><div class="tablewrap"><table id="report-table"></table></div></details><p class="foot">GO = Good to go · AOG = Aircraft On Ground · OVH = Overhaul. Las fechas de cada fila son las del reporte. «No indicado» no equivale a cero.</p></section><section class="panel training">
+      <section class="panel weekly-report"><h2>Reporte de flota · 1 dic 2026</h2><details><summary>Ver las 23 aeronaves, estados y remanentes del reporte</summary><div class="tablewrap"><table id="report-table"></table></div></details><p class="foot">GO = Good to go · AOG = Aircraft On Ground · OVH = Overhaul. Las fechas de cada fila son las del reporte. «No indicado» no equivale a cero.</p></section><section class="panel training">
         <h2 data-texto="formacion">
           Formación y disponibilidad de instructores
         </h2>
@@ -90,7 +94,7 @@
         <div id="messages"></div>
       </section>
       <p class="source">
-        Fuente de mantenimiento: PRAAT-MNT-CR-003/26, 30/11/2026. Fuente de programación: roles de QET, PBC y JJC del 23 al 29 de noviembre. Fuentes de incidencias: «No Confirmados 2026 11 22.xlsx» y «Cancelaciones al 2026 11 22.xlsx». Datos de alumnos y demanda: imagen “Dashboard Operativo PRAAT”.
+        Fuente de mantenimiento: PRAAT-MNT-CR-003/26, 01/12/2026. Fuente de programación: roles de QET, PBC y JJC del 30 de noviembre al 6 de diciembre. Fuentes de incidencias: «No Confirmados 2026 11 22.xlsx» y «Cancelaciones al 2026 11 22.xlsx». Datos de alumnos y demanda: imagen “Dashboard Operativo PRAAT”.
         <span id="saved">Datos iniciales de la referencia.</span>
       </p>
       <p id="warning" class="warning"></p>
@@ -131,7 +135,7 @@
       </form>
     </dialog>
     <div id="toast" role="status"></div>
-    <script src="datos.js?v=mantenimiento-20261130"></script>
+    <script src="datos.js?v=operativo-20261201"></script>
     <script src="textos.js?v=semanal-20261119"></script>
     <script src="app.js?v=operativo-20261126"></script>
   </body>
