@@ -100,17 +100,6 @@ const DATOS_INICIALES = {
       "notas": "Generada automáticamente: 6 meses después de la evaluación de nov 2026 (aprobatoria)."
     },
     {
-      "id": "ev-mwxxs0dj",
-      "instructor": "marco-gusman",
-      "simulador": "Cirrus",
-      "fecha": "2027-05",
-      "estado": "Programada",
-      "resultado": "Pendiente",
-      "siguienteMeses": null,
-      "evaluador": "",
-      "notas": "Generada automáticamente: 6 meses después de la evaluación de nov 2026 (aprobatoria)."
-    },
-    {
       "id": "ev-mwxxsf98",
       "instructor": "marco-gusman",
       "simulador": "Red Bird",
@@ -146,5 +135,5 @@ const DATOS_INICIALES = {
       "notas": "Generada automáticamente: 6 meses después de la evaluación de 1 dic 2026 (aprobatoria)."
     }
   ],
-  "guardadoEn": "2026-12-01T16:27:44.790Z"
+  "guardadoEn": "2026-12-01T16:28:00.568Z"
 };
