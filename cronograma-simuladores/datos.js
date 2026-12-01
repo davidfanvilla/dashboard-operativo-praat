@@ -7,7 +7,7 @@
 // siguienteMeses: meses hasta la siguiente evaluación (vacío = según regla).
 const DATOS_INICIALES = {
   "version": 1,
-  "actualizado": "2026-11-30",
+  "actualizado": "2026-12-01",
   "reglas": {
     "aprobatoria": 6,
     "noAprobatoria": 3,
@@ -120,7 +120,31 @@ const DATOS_INICIALES = {
       "siguienteMeses": null,
       "evaluador": "",
       "notas": "Generada automáticamente: 6 meses después de la evaluación de nov 2026 (aprobatoria)."
+    },
+    {
+      "id": "ev-mx4wu6n2",
+      "instructor": "bernardo",
+      "simulador": "Cirrus",
+      "fecha": "2026-12-01",
+      "estado": "Realizada",
+      "resultado": "Aprobatoria",
+      "siguienteMeses": null,
+      "evaluador": "Cap. Liz Abadie",
+      "calificacion": null,
+      "notas": "En sesión con el alumno Saul Aaron Bernal González en su sesión 21 de simulador, tipo de vuelo IFR"
+    },
+    {
+      "id": "ev-mx4wu6n3",
+      "instructor": "bernardo",
+      "simulador": "Cirrus",
+      "fecha": "2027-06-01",
+      "estado": "Programada",
+      "resultado": "Pendiente",
+      "siguienteMeses": null,
+      "evaluador": "",
+      "calificacion": null,
+      "notas": "Generada automáticamente: 6 meses después de la evaluación de 1 dic 2026 (aprobatoria)."
     }
   ],
-  "guardadoEn": "2026-11-30T19:15:16.000Z"
+  "guardadoEn": "2026-12-01T16:27:27.903Z"
 };
