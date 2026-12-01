@@ -16,7 +16,10 @@ const esc = (x) =>
 /* ---------- Datos y guardado ---------- */
 let data = clone(PUBLICADOS),
   savedAt = null;
-let local = null; // copia guardada en este navegador: { data, savedAt, rev, pendiente }
+let local = null; // copia guardada en este navegador: { data, savedAt, rev, pendiente, base }
+// Versión publicada sobre la que se hicieron los cambios de este equipo. Sirve para no
+// sobrescribir (y «revivir» lo borrado) si otro equipo publicó algo más reciente.
+let base = PUBLICADOS.guardadoEn || "";
 try {
   const s = JSON.parse(localStorage.getItem(KEY));
   // Si lo publicado es más reciente que la copia de este navegador y no hay cambios sin publicar, se usa lo publicado.
@@ -26,6 +29,7 @@ try {
     data = s.data;
     savedAt = s.savedAt;
     local = s;
+    base = s.base != null ? s.base : s.pendiente ? "" : (s.data && s.data.guardadoEn) || "";
   }
 } catch {}
 
@@ -136,8 +140,8 @@ function guardar(d, mensaje = "Cambios guardados en este navegador") {
     subir(mensaje);
     return;
   }
-  localStorage.setItem(KEY, JSON.stringify({ data: d, savedAt: time, pendiente: true }));
-  local = { data: d, savedAt: time, pendiente: true };
+  localStorage.setItem(KEY, JSON.stringify({ data: d, savedAt: time, base, pendiente: true }));
+  local = { data: d, savedAt: time, base, pendiente: true };
   render();
   if (ghToken()) {
     toast(mensaje.replace(/ en este navegador/, "") + " · publicando en GitHub…");
@@ -198,6 +202,26 @@ async function publicar() {
   estadoSync("Publicando en GitHub…");
   try {
     const actual = await gh("GET");
+    // Si otro equipo publicó después de que este equipo cargó el cronograma, no se sobrescribe
+    // (evita que reaparezca lo que ya se había quitado): se carga lo publicado.
+    let remota = null;
+    try {
+      const txt = new TextDecoder().decode(Uint8Array.from(atob((actual.content || "").replace(/\n/g, "")), (c) => c.charCodeAt(0)));
+      remota = JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1));
+    } catch {}
+    const remotaEn = (remota && remota.guardadoEn) || "";
+    if (remotaEn && remotaEn !== data.guardadoEn && remotaEn > (base || data.guardadoEn || "")) {
+      validar(remota);
+      data = remota;
+      base = remotaEn;
+      savedAt = remotaEn;
+      localStorage.setItem(KEY, JSON.stringify({ data, savedAt, base, pendiente: false }));
+      local = null;
+      render();
+      estadoSync("El cronograma se modificó desde otro equipo; se cargó la versión más reciente.");
+      toast("El cronograma se había modificado desde otro equipo. Se cargó la versión más reciente: revisa y repite el cambio que hiciste en este equipo.");
+      return;
+    }
     // Marca de tiempo para que los demás equipos reconozcan esta versión como la más reciente.
     if (!data.guardadoEn) data.guardadoEn = new Date().toISOString();
     const enviado = data;
@@ -207,10 +231,11 @@ async function publicar() {
       sha: actual.sha,
       branch: GH.rama,
     });
+    base = enviado.guardadoEn;
     if (data === enviado) {
-      localStorage.setItem(KEY, JSON.stringify({ data, savedAt, pendiente: false }));
+      localStorage.setItem(KEY, JSON.stringify({ data, savedAt, base, pendiente: false }));
       local = null;
-    }
+    } else localStorage.setItem(KEY, JSON.stringify({ data, savedAt, base, pendiente: true }));
     estadoSync(`Publicado en GitHub (${new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })}). Todos lo verán en 1 o 2 minutos.`);
     toast("Cambios publicados: ya se verán en el cronograma y en el correo.");
   } catch (e) {
@@ -307,6 +332,13 @@ function estadoFecha(f) {
 const instructor = (id) => data.instructores.find((i) => i.id === id);
 const nombre = (id) => instructor(id)?.nombre || id;
 const porFecha = (a, b) => (a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0);
+// Evaluación programada que queda cubierta al registrar una realizada en «fecha»: la más
+// antigua de ese instructor y simulador (atrasada o hasta 2 meses adelante), o «Por confirmar».
+function programadaQueCierra(d, insId, sim, fecha) {
+  const limite = sumarMeses(fecha.slice(0, 7), 2);
+  const cand = (s) => d.evaluaciones.filter((x) => x.instructor === insId && x.simulador === s && x.estado === "Programada" && x.fecha.slice(0, 7) <= limite).sort(porFecha)[0];
+  return cand(sim) || cand("Por confirmar") || null;
+}
 function mesesSiguiente(e) {
   if (Number.isFinite(e.siguienteMeses) && e.siguienteMeses > 0) return e.siguienteMeses;
   if (e.resultado === "Aprobatoria") return data.reglas.aprobatoria;
@@ -618,9 +650,20 @@ fEv.onsubmit = (ev) => {
     return toast("Indica el resultado o elige «No registrado».");
   const d = clone(data);
   const i = d.evaluaciones.findIndex((x) => x.id === e.id);
+  let cerrada = null;
   if (i >= 0) d.evaluaciones[i] = e;
-  else d.evaluaciones.push(e);
+  else {
+    // Una evaluación realizada nueva ocupa el lugar de la que estaba programada para ese
+    // instructor y simulador (o «Por confirmar»), para que no queden dos y haya que borrar una.
+    cerrada = e.estado === "Realizada" ? programadaQueCierra(d, e.instructor, e.simulador, e.fecha) : null;
+    if (cerrada) {
+      e.id = cerrada.id;
+      if (!e.notas && cerrada.notas) e.notas = cerrada.notas;
+      d.evaluaciones[d.evaluaciones.indexOf(cerrada)] = e;
+    } else d.evaluaciones.push(e);
+  }
   let msg = "Evaluación guardada en este navegador";
+  if (cerrada) msg += `. Sustituyó a la programada de ${fmtFecha(cerrada.fecha)}`;
   const meses = mesesSiguiente(e);
   if (e.estado === "Realizada" && meses && !$("auto-wrap").hidden && fEv.auto.checked) {
     const yaHay = d.evaluaciones.some(
@@ -785,6 +828,7 @@ $("reset").onclick = () => {
   if (!confirm("Esto reemplaza los cambios guardados en este navegador por los datos publicados. ¿Continuar?")) return;
   localStorage.removeItem(KEY);
   data = clone(PUBLICADOS);
+  base = PUBLICADOS.guardadoEn || "";
   savedAt = null;
   render();
   toast("Datos publicados cargados");

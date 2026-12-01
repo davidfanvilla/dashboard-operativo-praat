@@ -24,13 +24,19 @@ async function traerCronoServidor() {
   const j = await Servidor.leerCronograma(PROGRAMA.toLowerCase());
   cronoServidor = j.data ? { data: j.data, rev: j.rev } : null;
 }
+let cronoBase = ""; // versión publicada sobre la que se registra (la usa el cronograma al publicar)
 function cronoData() {
   if (cronoServidor) return JSON.parse(JSON.stringify(cronoServidor.data));
+  const pub = PROGRAMA === "Volaris" ? window.DATOS_VOLARIS : typeof DATOS_INICIALES !== "undefined" ? DATOS_INICIALES : null;
   try {
     const s = JSON.parse(localStorage.getItem(KEY_CRONO));
-    if (s && s.data) return s.data;
+    // La copia de este navegador solo se usa si tiene cambios sin publicar o no es más vieja que lo publicado.
+    if (s && s.data && (s.pendiente || !pub || (s.data.guardadoEn || "") >= (pub.guardadoEn || ""))) {
+      cronoBase = s.base != null ? s.base : s.pendiente ? "" : s.data.guardadoEn || "";
+      return s.data;
+    }
   } catch {}
-  const pub = PROGRAMA === "Volaris" ? window.DATOS_VOLARIS : typeof DATOS_INICIALES !== "undefined" ? DATOS_INICIALES : null;
+  cronoBase = (pub && pub.guardadoEn) || "";
   return pub ? JSON.parse(JSON.stringify(pub)) : null;
 }
 
@@ -385,8 +391,9 @@ async function registrar() {
     .filter(Boolean)
     .join(". ");
   const nota = "Registrada desde el formato de supervisión" + (detalle ? ". " + detalle : "") + ".";
-  const mes = fecha.slice(0, 7);
-  // Si había una evaluación programada para ese simulador (o «Por confirmar»), se marca como realizada.
+  // Si había una evaluación programada para ese simulador (o «Por confirmar»), atrasada o hasta
+  // 2 meses adelante (evaluación anticipada), se marca como realizada en lugar de crear otra.
+  const mes = sumarMeses(fecha.slice(0, 7), 2);
   const prog =
     d.evaluaciones.filter((e) => mismo(e) && e.estado === "Programada" && e.fecha.slice(0, 7) <= mes).sort((a, b) => (a.fecha < b.fecha ? -1 : 1))[0] ||
     d.evaluaciones.find((e) => e.instructor === ins.id && e.simulador === "Por confirmar" && e.estado === "Programada" && e.fecha.slice(0, 7) <= mes);
@@ -428,7 +435,7 @@ async function registrar() {
     }
   }
   d.guardadoEn = t.toISOString();
-  localStorage.setItem(KEY_CRONO, JSON.stringify({ data: d, savedAt: t.toISOString(), pendiente: true }));
+  localStorage.setItem(KEY_CRONO, JSON.stringify({ data: d, savedAt: t.toISOString(), base: cronoBase, pendiente: true }));
   toast(`Registrada en el cronograma ${PROGRAMA}.${extra} Se publica al abrir el cronograma: <a href="${URL_CRONO}">Ver cronograma</a>`, true);
 }
 

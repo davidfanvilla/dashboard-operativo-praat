@@ -45,7 +45,7 @@ body.volaris header.vh:before {
     linear-gradient(115deg, transparent 0 44%, var(--v-magenta) 44% 100%);
 }
 .vh-praat {
-  height: 78%;
+  height: clamp(50px, 5vw, 66px);
   width: auto;
   position: relative;
   z-index: 1;
