@@ -941,3 +941,58 @@ header h1 {
   .dashboard-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .dashboard-panel, .projection { break-inside: auto; }
 }
+
+.flight-hours { padding-bottom: .7rem; }
+.flight-hours > :not(h2) { margin-left: 1rem; margin-right: 1rem; }
+.flight-controls, .flight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .65rem;
+  margin-top: .75rem;
+  margin-bottom: .75rem;
+}
+.flight-controls label {
+  display: grid;
+  gap: .25rem;
+  font-size: .85rem;
+  font-weight: 700;
+}
+.flight-controls :is(input, select) {
+  box-sizing: border-box;
+  min-height: 2.4rem;
+  max-width: 100%;
+  padding: .4rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+.flight-controls input[type="number"] { width: 8rem; }
+.flight-hours button { min-height: 2.4rem; }
+.flight-hours button:disabled { opacity: .55; cursor: default; }
+.flight-empty { padding: 1rem; background: #edf3f9; border-radius: .4rem; }
+#flight-chart { display: block; width: 100%; height: clamp(235px, 34vw, 400px); }
+.flight-legend { display: flex; flex-wrap: wrap; gap: .4rem .85rem; padding: 0; list-style: none; }
+.flight-legend li { font-size: .8rem; color: var(--base-color); font-weight: 700; }
+.flight-legend li::before { content: "━"; margin-right: .3rem; }
+.flight-leaders {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+}
+.flight-leaders div { border-top: 3px solid var(--base-color, var(--navy)); padding: .45rem; background: #edf3f9; }
+.flight-leaders dt { font-weight: 700; color: var(--base-color, var(--navy)); }
+.flight-leaders dd { margin: .25rem 0 0; }
+.flight-hours summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+.flight-hours details { margin-top: .8rem; }
+.flight-hours details p, #flight-month-status, #flight-status { font-size: .875rem; }
+.flight-hours .tablewrap { margin-top: .5rem; }
+.flight-hours table { min-width: 360px; }
+@media (max-width: 620px) {
+  .flight-leaders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+  .flight-actions, #flight-entry-details { display: none; }
+}

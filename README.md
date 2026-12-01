@@ -145,3 +145,7 @@ Para otra semana, crea primero una copia histórica de la edición publicada y d
 ## Vista principal
 
 El resumen muestra flota GO, asignaciones, turnos no confirmados y cancelaciones. La proyección muestra las aeronaves GO por base y permite editar el rol. En **Reportes y detalle** están la flota completa, las entradas programadas, la demanda y los alumnos próximos a completar. El selector **Historial** abre los cortes archivados.
+
+## Horas efectivamente voladas
+
+En **Horas voladas**, captura el total diario por fecha, matrícula y base. El gráfico muestra las horas acumuladas por día. Los líderes se calculan con las capturas del mes, considerando empates y sumando por matrícula entre bases para el resultado general. **Cerrar mes** conserva un corte de solo lectura que se puede reabrir para correcciones. Las capturas y cierres se guardan en el navegador. **Descargar CSV** genera una copia de las capturas del mes.

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Dashboard Operativo PRAAT</title>
-    <link rel="stylesheet" href="style.css?v=resumen-1" />
+    <link rel="stylesheet" href="style.css?v=horas-1" />
   </head>
   <body>
     <header aria-label="Dashboard Operativo PRAAT, Escuela de Vuelo">
@@ -14,6 +14,7 @@
     <div class="dashboard-links" role="navigation" aria-label="Secciones">
       <a href="#proyeccion-servicios">Proyección</a>
       <a href="#indicadores-base">Indicadores por base</a>
+      <a href="#horas-voladas">Horas voladas</a>
       <a href="#detalle-operativo">Reportes y detalle</a>
       <details class="dashboard-history">
         <summary>Historial</summary>
@@ -83,6 +84,46 @@
         <h2 id="titulo-indicadores" data-texto="indicadores">Indicadores por base</h2>
         <div class="tablewrap"><table id="table" aria-labelledby="titulo-indicadores"></table></div>
         <p class="foot">Los bloques disponibles corresponden al rol publicado. El corte del 29 de noviembre incluye 71 turnos del 30 de noviembre al 6 de diciembre y 2 del 28 de noviembre.</p>
+      </section>
+
+      <section class="panel dashboard-panel flight-hours" id="horas-voladas" aria-labelledby="flight-title">
+        <h2 id="flight-title">Horas voladas por aeronave</h2>
+        <div class="flight-controls">
+          <label>Mes <input id="flight-month" type="month" required></label>
+          <label>Base <select id="flight-base-filter"><option value="">Todas</option><option>QET</option><option>PBC</option><option>JJC</option></select></label>
+          <label>Aeronave <select id="flight-aircraft-filter"><option value="">Todas</option></select></label>
+        </div>
+        <p class="flight-empty" id="flight-empty">Captura las horas efectivas para ver la curva acumulada del mes.</p>
+        <div id="flight-plot" hidden>
+          <canvas id="flight-chart" role="img" aria-label="Curvas de horas voladas acumuladas por día. Las cifras están disponibles en la tabla del mes."></canvas>
+          <ul id="flight-legend" class="flight-legend" aria-label="Aeronaves de la gráfica"></ul>
+        </div>
+        <h3 id="flight-ranking-title">Líderes del mes</h3>
+        <dl class="flight-leaders" id="flight-leaders"></dl>
+        <div class="flight-actions">
+          <button type="button" id="flight-close" disabled>Cerrar mes</button>
+          <button type="button" id="flight-download" disabled>Descargar CSV</button>
+          <span id="flight-month-status"></span>
+        </div>
+        <details id="flight-entry-details">
+          <summary>Capturar o corregir horas efectivas</summary>
+          <p>Registra el total diario por matrícula y base. Guardar la misma fecha, matrícula y base actualiza ese total. Las capturas y cierres se guardan en este navegador.</p>
+          <form class="flight-controls" id="flight-form">
+            <label>Fecha <input id="flight-date" type="date" required></label>
+            <label>Matrícula <input id="flight-aircraft" type="text" list="flight-aircraft-list" maxlength="20" placeholder="XB-NCK" required></label>
+            <datalist id="flight-aircraft-list"></datalist>
+            <label>Base <select id="flight-entry-base" required><option value="">Selecciona</option><option>QET</option><option>PBC</option><option>JJC</option></select></label>
+            <label>Horas efectivas <input id="flight-hours-input" type="number" min="0" max="24" step="0.01" required></label>
+            <button type="submit">Guardar horas</button>
+          </form>
+          <p class="flight-entry-note">Para retirar una captura, guarda cero horas en esa misma fecha, matrícula y base.</p>
+        </details>
+        <details>
+          <summary id="flight-detail-title">Totales por aeronave y capturas</summary>
+          <div class="tablewrap"><table id="flight-totals" aria-label="Horas acumuladas del mes por base y matrícula"></table></div>
+          <div class="tablewrap"><table id="flight-log" aria-label="Detalle de capturas de horas efectivas"></table></div>
+        </details>
+        <p id="flight-status" role="status"></p>
       </section>
       <section class="panel dashboard-panel dashboard-detail" id="detalle-operativo" aria-labelledby="titulo-detalle">
         <h2 id="titulo-detalle">Reportes y detalle</h2>
@@ -171,5 +212,6 @@
     <script src="textos.js?v=resumen-1"></script>
     <script src="app.js?v=resumen-1"></script>
     <script src="proyeccion.js?v=3"></script>
+    <script src="horas-voladas.js?v=1"></script>
   </body>
 </html>
