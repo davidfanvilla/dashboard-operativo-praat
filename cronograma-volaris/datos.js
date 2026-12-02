@@ -95,8 +95,8 @@ const DATOS_INICIALES = {
       "instructor": "eduardo-carballido",
       "simulador": "A-320",
       "fecha": "2027-06",
-      "estado": "Programada",
-      "resultado": "Pendiente",
+      "estado": "Realizada",
+      "resultado": "En capacitación",
       "siguienteMeses": null,
       "evaluador": "",
       "calificacion": null,
@@ -115,5 +115,5 @@ const DATOS_INICIALES = {
       "notas": ""
     }
   ],
-  "guardadoEn": "2026-12-02T16:03:13.814Z"
+  "guardadoEn": "2026-12-02T16:03:33.026Z"
 };
