@@ -3,7 +3,8 @@
 //
 // Fechas: "AAAA-MM" cuando solo se conoce el mes; "AAAA-MM-DD" con día.
 // estado: "Programada" | "Realizada" | "Cancelada"
-// resultado: "Pendiente" | "Aprobatoria" | "No aprobatoria" | "No registrado"
+// resultado: "Pendiente" | "Aprobatoria" | "No aprobatoria" | "En capacitación" | "No registrado"
+// «En capacitación»: instructor nuevo; no genera fecha automática (se evalúa ya como instructor).
 // siguienteMeses: meses hasta la siguiente evaluación (vacío = según regla).
 const DATOS_INICIALES = {
   "version": 1,
@@ -100,7 +101,19 @@ const DATOS_INICIALES = {
       "evaluador": "",
       "calificacion": null,
       "notas": "Generada automáticamente: 6 meses después de la evaluación de dic 2026 (aprobatoria)."
+    },
+    {
+      "id": "ev-mx6bevbp",
+      "instructor": "eduardo-carballido",
+      "simulador": "A-320",
+      "fecha": "2026-12-02",
+      "estado": "Realizada",
+      "resultado": "En capacitación",
+      "siguienteMeses": null,
+      "evaluador": "",
+      "calificacion": null,
+      "notas": ""
     }
   ],
-  "guardadoEn": "2026-12-02T15:58:46.739Z"
+  "guardadoEn": "2026-12-02T16:03:13.814Z"
 };
