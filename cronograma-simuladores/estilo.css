@@ -91,6 +91,7 @@ tr.cancelada td:not(:first-child) {
 .pill[data-estado="Cancelada"] { background: #eef1f4; color: #8a94a3; }
 .res[data-resultado="Aprobatoria"] { color: #2f6b2c; background: #e9f3e8; }
 .res[data-resultado="No aprobatoria"] { color: #ae0f2e; background: #fce8ed; }
+.res[data-resultado="En capacitación"] { color: #8a5a00; background: #fff4d6; }
 .res[data-resultado="Pendiente"],
 .res[data-resultado="No registrado"] { color: #5c687a; background: #eef1f4; }
 
@@ -160,6 +161,7 @@ h2 .cal-nav button {
 .mk.ok { background: #3f7c3b; color: white; }
 .mk.bad { background: #ce0034; color: white; }
 .mk.done { background: #8a94a3; color: white; }
+.mk.cap { background: #e0a100; color: white; font-size: 11px; font-weight: bold; }
 .mk.prog { color: #123465; font-size: 20px; }
 .mk.late { color: #ce0034; font-size: 20px; }
 .mk.sug { color: #123465; font-size: 20px; }

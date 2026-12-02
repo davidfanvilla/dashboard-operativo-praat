@@ -5,7 +5,7 @@ const KEY = window.CRONOGRAMA_KEY || "praat-cronograma-simuladores-v1";
 const CARPETA = window.CRONOGRAMA_CARPETA || "cronograma-simuladores";
 const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 const ESTADOS = ["Programada", "Realizada", "Cancelada"];
-const RESULTADOS = ["Pendiente", "Aprobatoria", "No aprobatoria", "No registrado"];
+const RESULTADOS = ["Pendiente", "Aprobatoria", "No aprobatoria", "En capacitación", "No registrado"];
 const SIM_ESPECIALES = ["Por confirmar", "No indicado"];
 
 const $ = (id) => document.getElementById(id);
@@ -167,7 +167,8 @@ function textoDatosJs(d) {
 //
 // Fechas: "AAAA-MM" cuando solo se conoce el mes; "AAAA-MM-DD" con día.
 // estado: "Programada" | "Realizada" | "Cancelada"
-// resultado: "Pendiente" | "Aprobatoria" | "No aprobatoria" | "No registrado"
+// resultado: "Pendiente" | "Aprobatoria" | "No aprobatoria" | "En capacitación" | "No registrado"
+// «En capacitación»: instructor nuevo; no genera fecha automática (se evalúa ya como instructor).
 // siguienteMeses: meses hasta la siguiente evaluación (vacío = según regla).
 const DATOS_INICIALES = ` +
     JSON.stringify(d, null, 2) +
@@ -477,8 +478,8 @@ function renderCalendario(asig) {
         .map((e) => {
           const fecha = fmtFecha(e.fecha);
           if (e.estado === "Realizada") {
-            const cls = e.resultado === "Aprobatoria" ? "ok" : e.resultado === "No aprobatoria" ? "bad" : "done";
-            return `<span class="mk ${cls}" title="${esc(`${fecha} · Realizada · ${e.resultado}`)}">${cls === "bad" ? "✗" : "✓"}</span>`;
+            const cls = e.resultado === "Aprobatoria" ? "ok" : e.resultado === "No aprobatoria" ? "bad" : e.resultado === "En capacitación" ? "cap" : "done";
+            return `<span class="mk ${cls}" title="${esc(`${fecha} · Realizada · ${e.resultado}`)}">${cls === "bad" ? "✗" : cls === "cap" ? "C" : "✓"}</span>`;
           }
           const late = estadoFecha(e.fecha) === "Vencida";
           return `<span class="mk ${late ? "late" : "prog"}" title="${esc(`${fecha} · ${late ? "Vencida" : "Programada"}`)}">●</span>`;
@@ -604,7 +605,11 @@ function abrirEvaluacion(ev, preset = {}) {
 function actualizarAyuda() {
   const res = fEv.resultado.value,
     regla = res === "Aprobatoria" ? data.reglas.aprobatoria : res === "No aprobatoria" ? data.reglas.noAprobatoria : null;
-  fEv.siguienteMeses.placeholder = regla ? `Según regla: ${regla}` : "Sin regla para este resultado";
+  fEv.siguienteMeses.placeholder = regla
+    ? `Según regla: ${regla}`
+    : res === "En capacitación"
+      ? "Sin fecha automática: se evalúa ya como instructor"
+      : "Sin regla para este resultado";
   const meses = Number(fEv.siguienteMeses.value) || regla;
   const visible = fEv.estado.value === "Realizada" && meses && fEv.mes.value;
   $("auto-wrap").hidden = !visible;
