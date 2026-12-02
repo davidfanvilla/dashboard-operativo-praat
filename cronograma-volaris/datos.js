@@ -8,7 +8,7 @@
 const DATOS_INICIALES = {
   "version": 1,
   "programa": "Volaris",
-  "actualizado": "2026-11-30",
+  "actualizado": "2026-12-02",
   "reglas": {
     "aprobatoria": 6,
     "noAprobatoria": 3,
@@ -70,12 +70,12 @@ const DATOS_INICIALES = {
       "instructor": "eduardo-carballido",
       "simulador": "A-320",
       "fecha": "2026-12",
-      "estado": "Programada",
-      "resultado": "Pendiente",
-      "siguienteMeses": null,
-      "evaluador": "",
+      "estado": "Realizada",
+      "resultado": "Aprobatoria",
+      "siguienteMeses": 6,
+      "evaluador": "Cap. Liz Abadie",
       "calificacion": null,
-      "notas": ""
+      "notas": "Se encuentra en capacitación, se evaluara en 6 meses"
     },
     {
       "id": "ev-mx3t5rl5",
@@ -88,7 +88,19 @@ const DATOS_INICIALES = {
       "evaluador": "",
       "calificacion": null,
       "notas": ""
+    },
+    {
+      "id": "ev-mx6b958z",
+      "instructor": "eduardo-carballido",
+      "simulador": "A-320",
+      "fecha": "2027-06",
+      "estado": "Programada",
+      "resultado": "Pendiente",
+      "siguienteMeses": null,
+      "evaluador": "",
+      "calificacion": null,
+      "notas": "Generada automáticamente: 6 meses después de la evaluación de dic 2026 (aprobatoria)."
     }
   ],
-  "guardadoEn": "2026-12-01T00:00:50.357Z"
+  "guardadoEn": "2026-12-02T15:58:46.739Z"
 };
