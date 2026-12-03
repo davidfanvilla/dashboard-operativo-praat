@@ -1,7 +1,8 @@
 // Proyección del consumo de horas a partir del rol y del reporte de mantenimiento.
 const projectionBases = ["QET", "PBC", "JJC"];
 const projectionDayMs = 86_400_000;
-const projectionStorageKey = key + "-rol-proyeccion-" + ROL_PARA_PROYECCION.start;
+const projectionStorageKey = key + "-rol-proyeccion-" + ROL_PARA_PROYECCION.start +
+  (ROL_PARA_PROYECCION.revision ? "-" + ROL_PARA_PROYECCION.revision : "");
 const projectionDateFormat = new Intl.DateTimeFormat("es-MX", {
   day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
 });

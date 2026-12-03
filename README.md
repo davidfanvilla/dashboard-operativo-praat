@@ -112,7 +112,8 @@ Los archivos están formateados con sangría. Puedes abrirlos en un editor de te
 
 ## Ediciones semanales e historial
 
-- [Dashboard actual](https://davidfanvilla.github.io/dashboard-operativo-praat/): mantenimiento al 03/12/2026, roles del 30 de noviembre al 6 de diciembre, no confirmados al 29/11/2026 y cancelaciones al 30/11/2026.
+- [Dashboard actual](https://davidfanvilla.github.io/dashboard-operativo-praat/): mantenimiento al 03/12/2026, roles del 30 de noviembre al 6 de diciembre revisados el 2 de diciembre, no confirmados al 29/11/2026 y cancelaciones al 30/11/2026.
+- [Corte del 03/12/2026 previo a la revisión del rol](historial/2026-12-03/).
 - [Corte del 01/12/2026 con incidencias actualizadas](historial/2026-12-01-incidencias/).
 - [Corte del 01/12/2026 previo a la actualización de incidencias](historial/2026-12-01/).
 - [Corte del 30/11/2026](historial/2026-11-30/).
@@ -131,7 +132,7 @@ Cada edición tiene una clave de guardado local independiente. Los JSON de otra 
 
 El corte de mantenimiento se publica por separado de los roles de vuelo, las incidencias y el corte de alumnos y demanda. La capacidad teórica se calcula sobre las aeronaves en rol y no descuenta los bloqueos de servicio ni los descansos.
 
-En la edición semanal, `fleetRecords` es el registro fuente: 23 aeronaves en el reporte actual. Los totales GO se calculan desde ese registro. `goMono`, `goBi`, `totalMono` y `totalBi` permanecen como referencia anterior; no se usan para presentar el desglose de tipo de la flota semanal porque este PDF no lo especifica. Los campos `mono` y `bi` de las bases describen la composición del rol. Al publicar un nuevo rol, `rolesStart` permite incorporar sus cifras sin reemplazar otros datos guardados.
+En la edición semanal, `fleetRecords` es el registro fuente: 23 aeronaves en el reporte actual. Los totales GO se calculan desde ese registro. `goMono`, `goBi`, `totalMono` y `totalBi` permanecen como referencia anterior; no se usan para presentar el desglose de tipo de la flota semanal porque este PDF no lo especifica. Los campos `mono` y `bi` de las bases describen la composición del rol. Al publicar un nuevo rol, `rolesStart` y `rolesRevision` permiten incorporar sus cifras sin reemplazar otros datos guardados.
 
 Los estados se conservan como aparecen en el reporte. Una observación «EN SERVICIO» se muestra junto al remanente y también se conserva en el reporte detallado. Los remanentes no indicados se representan con `null`, nunca con cero.
 
@@ -141,7 +142,7 @@ Para otra semana, crea primero una copia histórica de la edición publicada y d
 
 - Cambia el inicio del rol, los bloques asignados por día y matrícula y las primeras fechas de servicio programado en [datos-rol.js](datos-rol.js). Sube la versión nueva y cambia la fecha del parámetro `v` en la etiqueta del archivo dentro de [index.html](index.html).
 - El cálculo parte del remanente del reporte y usa los bloques posteriores al día de lectura. Después del rol, extrapola con el promedio semanal de bloques; cuando faltan días entre la lectura y el rol, la tabla lo indica.
-- Los estados AOG, OVH y las observaciones «EN SERVICIO» suspenden la proyección. Los cambios del rol en el navegador se guardan por semana publicada. El remanente se puede ajustar en **Editar datos**.
+- Los estados AOG, OVH y las observaciones «EN SERVICIO» suspenden la proyección. Los cambios del rol en el navegador se guardan por semana y revisión publicadas. Para una revisión de la misma semana, publica la misma fecha de revisión en `rolesRevision` de `datos.js` y en `revision` de `datos-rol.js`. El remanente se puede ajustar en **Editar datos**.
 
 ## Vista principal
 

@@ -23,12 +23,12 @@ const DATOS_INICIALES = {
       "hours": 7613.4,
       "mono": 6,
       "bi": 2,
-      "assigned": 148,
+      "assigned": 143,
       "unconfirmed": 17,
       "cancel": 45,
       "near": 175,
       "nearHours": 1086.7,
-      "available": 6
+      "available": 11
     },
     {
       "name": "PBC",
@@ -37,7 +37,7 @@ const DATOS_INICIALES = {
       "hours": 1816.3,
       "mono": 2,
       "bi": 0,
-      "assigned": 46,
+      "assigned": 39,
       "unconfirmed": 24,
       "cancel": 46,
       "near": 36,
@@ -51,12 +51,12 @@ const DATOS_INICIALES = {
       "hours": 1449,
       "mono": 2,
       "bi": 0,
-      "assigned": 49,
+      "assigned": 41,
       "unconfirmed": 32,
       "cancel": 20,
       "near": 8,
       "nearHours": 50.7,
-      "available": 4
+      "available": 6
     }
   ],
   "maintenance": [
@@ -384,5 +384,6 @@ const DATOS_INICIALES = {
       "propeller": null
     }
   ],
-  "rolesStart": "2026-11-30"
+  "rolesStart": "2026-11-30",
+  "rolesRevision": "2026-12-02"
 };

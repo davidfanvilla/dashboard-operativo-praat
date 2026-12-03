@@ -59,9 +59,14 @@ function validate(d) {
     }
   }
   // Incorpora los nuevos cortes cuando la copia guardada es anterior.
-  const newRoles = Boolean(initial.rolesStart && (!d.rolesStart || d.rolesStart < initial.rolesStart));
+  const publishedRoleRevision = initial.rolesRevision || initial.rolesStart;
+  const newRoles = Boolean(initial.rolesStart && (
+    !d.rolesStart || d.rolesStart < initial.rolesStart ||
+    (d.rolesStart === initial.rolesStart && (d.rolesRevision || d.rolesStart) < publishedRoleRevision)
+  ));
   if (newRoles) {
     d.rolesStart = initial.rolesStart;
+    d.rolesRevision = publishedRoleRevision;
     d.roles = initial.roles;
   }
   const newUnconfirmed = !d.unconfirmedCut || d.unconfirmedCut < initial.unconfirmedCut;
@@ -249,7 +254,7 @@ function field(path, k, v) {
 function openEditor() {
   let html = "<fieldset><legend>General, flota y programación</legend>";
   for (const [k, v] of Object.entries(data))
-    if (!Array.isArray(v) && !["goMono","goBi","totalMono","totalBi","rolesStart"].includes(k)) html += field(k, k, v);
+    if (!Array.isArray(v) && !["goMono","goBi","totalMono","totalBi","rolesStart","rolesRevision"].includes(k)) html += field(k, k, v);
   html += "</fieldset>";
   data.bases.forEach(
     (b, i) =>

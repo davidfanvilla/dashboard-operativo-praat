@@ -19,6 +19,7 @@
       <details class="dashboard-history">
         <summary>Historial</summary>
         <ul>
+            <li><a href="historial/2026-12-03/">3 dic 2026 (previo a la revisión del rol)</a></li>
             <li><a href="historial/2026-12-01-incidencias/">1 dic 2026 (con incidencias actualizadas)</a></li>
             <li><a href="historial/2026-12-01/">1 dic 2026 (previo a incidencias)</a></li>
             <li><a href="historial/2026-11-30/">30 nov 2026</a></li>
@@ -84,7 +85,7 @@
       <section class="panel indicators dashboard-panel" id="indicadores-base" aria-labelledby="titulo-indicadores">
         <h2 id="titulo-indicadores" data-texto="indicadores">Indicadores por base</h2>
         <div class="tablewrap"><table id="table" aria-labelledby="titulo-indicadores"></table></div>
-        <p class="foot">Los bloques disponibles corresponden al rol publicado. El corte del 29 de noviembre incluye 71 turnos del 30 de noviembre al 6 de diciembre y 2 del 28 de noviembre.</p>
+        <p class="foot">Los bloques disponibles corresponden a la revisión del rol del 2 de diciembre. El corte del 29 de noviembre incluye 71 turnos del 30 de noviembre al 6 de diciembre y 2 del 28 de noviembre.</p>
       </section>
 
       <section class="panel dashboard-panel flight-hours" id="horas-voladas" aria-labelledby="flight-title">
@@ -136,13 +137,13 @@
         </details>
         <details id="servicios-programados">
           <summary id="titulo-servicios">Entradas a servicio programadas · 30 nov–6 dic 2026</summary>
-          <p>Cada bloque equivale a 2 h programadas. Los tipos de servicio de esta tabla se tomaron del reporte del 1 de diciembre para el rol publicado.</p>
+          <p>Cada bloque equivale a 2 h programadas. Los tipos de servicio de esta tabla se tomaron del reporte del 1 de diciembre para el rol. Los días y bloques reflejan la revisión del 2 de diciembre.</p>
         <div class="tablewrap">
           <table aria-labelledby="titulo-servicios" style="min-width: 620px">
             <thead><tr><th scope="col">Base</th><th scope="col">Matrícula</th><th scope="col">Servicio según reporte</th><th scope="col">Bloqueado en el rol</th><th scope="col">Bloques</th><th scope="col">Horas</th></tr></thead>
             <tbody>
               <tr data-base="QET"><td>QET</td><td>XB-PDL</td><td>E4 en servicio</td><td>Martes 1 y miércoles 2</td><td>11</td><td>22 h</td></tr>
-              <tr data-base="QET"><td>QET</td><td>XB-OGV</td><td>E2</td><td>Miércoles 2 y jueves 3</td><td>12</td><td>24 h</td></tr>
+              <tr data-base="QET"><td>QET</td><td>XB-OGV</td><td>E2</td><td>Jueves 3 y viernes 4</td><td>12</td><td>24 h</td></tr>
               <tr data-base="PBC"><td>PBC</td><td>XB-PMJ</td><td>E1</td><td>Miércoles 2</td><td>5</td><td>10 h</td></tr>
               <tr data-base="JJC"><td>JJC</td><td>XB-OWB</td><td>E3</td><td>Miércoles 2</td><td>5</td><td>10 h</td></tr>
               <tr data-base="PBC"><td>PBC</td><td>XB-PBH</td><td>E4</td><td>Jueves 3 y viernes 4</td><td>10</td><td>20 h</td></tr>
@@ -153,7 +154,7 @@
             <tfoot><tr><th scope="row" colspan="4">Total bloqueado por servicio</th><td>66</td><td>132 h</td></tr></tfoot>
           </table>
         </div>
-        <p><strong>XB-ODC · QET.</strong> El rol solo muestra un vuelo de verificación el martes 1 a las 13:30. La capacidad teórica conserva las ocho aeronaves de QET programadas para instrucción.</p>
+        <p><strong>XB-ODC · QET.</strong> El rol revisado solo muestra un vuelo de verificación el martes 1 a las 13:30. La capacidad teórica conserva las ocho aeronaves de QET programadas para instrucción.</p>
         </details>
         <details>
           <summary>Demanda, instructores y capacidad teórica</summary>
@@ -167,7 +168,7 @@
         </details>
       </section>
       <p class="source">
-        Fuente de mantenimiento: PRAAT-MNT-CR-003/26, 03/12/2026. Fuente de programación: roles de QET, PBC y JJC del 30 de noviembre al 6 de diciembre. Fuentes de incidencias: «No confirmados 2026 11 29.xlsx» y «Cancelaciones al 2026 11 30.xlsx». Datos de alumnos y demanda: imagen “Dashboard Operativo PRAAT”.
+        Fuente de mantenimiento: PRAAT-MNT-CR-003/26, 03/12/2026. Fuente de programación: roles de QET, PBC y JJC del 30 de noviembre al 6 de diciembre, revisados el 2 de diciembre. Fuentes de incidencias: «No confirmados 2026 11 29.xlsx» y «Cancelaciones al 2026 11 30.xlsx». Datos de alumnos y demanda: imagen “Dashboard Operativo PRAAT”.
         <span id="saved">Datos iniciales de la referencia.</span>
       </p>
       <p id="warning" class="warning"></p>
@@ -208,11 +209,11 @@
       </form>
     </dialog>
     <div id="toast" role="status"></div>
-    <script src="datos-rol.js?v=20261130"></script>
-    <script src="datos.js?v=mantenimiento-20261203"></script>
+    <script src="datos-rol.js?v=20261202"></script>
+    <script src="datos.js?v=roles-revision-20261202"></script>
     <script src="textos.js?v=resumen-1"></script>
-    <script src="app.js?v=resumen-1"></script>
-    <script src="proyeccion.js?v=3"></script>
+    <script src="app.js?v=roles-revision-1"></script>
+    <script src="proyeccion.js?v=4"></script>
     <script src="horas-voladas.js?v=1"></script>
   </body>
 </html>
