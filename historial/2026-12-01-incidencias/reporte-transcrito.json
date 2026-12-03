@@ -1,0 +1,259 @@
+{
+  "source": "PRAAT-MNT-CR-003/26 · 01/12/2026",
+  "cut": "2026-12-01",
+  "records": [
+    {
+      "base": "QET",
+      "status": "AOG",
+      "id": "XB-GOJ",
+      "hours": 9.9,
+      "service": "E4",
+      "date": "15/11/2026",
+      "note": "ALTERNADOR",
+      "engine": 19.7,
+      "propeller": 119.7
+    },
+    {
+      "base": "QET",
+      "status": "AOG",
+      "id": "XB-NAN",
+      "hours": null,
+      "service": "—",
+      "date": "—",
+      "note": "Documentación pendiente para AWC y trabajos de mantenimiento",
+      "engine": null,
+      "propeller": null
+    },
+    {
+      "base": "QET",
+      "status": "GO",
+      "id": "XB-NAP",
+      "hours": 32.3,
+      "service": "E2",
+      "date": "30/11/2026",
+      "note": "",
+      "engine": 922.7,
+      "propeller": 722.7
+    },
+    {
+      "base": "QET",
+      "status": "GO",
+      "id": "XB-NCK",
+      "hours": 6.3,
+      "service": "E2",
+      "date": "29/11/2026",
+      "note": "",
+      "engine": 1341.8,
+      "propeller": 1141.8
+    },
+    {
+      "base": "QET",
+      "status": "GO",
+      "id": "XB-NTP",
+      "hours": 26.8,
+      "service": "E2",
+      "date": "30/11/2026",
+      "note": "",
+      "engine": 340.1,
+      "propeller": 140.1
+    },
+    {
+      "base": "QET",
+      "status": "GO",
+      "id": "XB-ODC",
+      "hours": 48.6,
+      "service": "25 HRS",
+      "date": "29/11/2026",
+      "note": "",
+      "engine": 2199,
+      "propeller": 1952.3
+    },
+    {
+      "base": "QET",
+      "status": "GO",
+      "id": "XB-OGV",
+      "hours": 11.5,
+      "service": "E2",
+      "date": "30/11/2026",
+      "note": "",
+      "engine": 1918.6,
+      "propeller": 1718.6
+    },
+    {
+      "base": "QET",
+      "status": "GO",
+      "id": "XB-OHB",
+      "hours": 19.1,
+      "service": "E3",
+      "date": "30/11/2026",
+      "note": "",
+      "engine": 708.4,
+      "propeller": 508.4
+    },
+    {
+      "base": "QET",
+      "status": "GO",
+      "id": "XB-PDL",
+      "hours": 50,
+      "service": "E1",
+      "date": "30/11/2026",
+      "note": "EN SERVICIO E4",
+      "engine": 860.7,
+      "propeller": 660.7
+    },
+    {
+      "base": "QET",
+      "status": "GO",
+      "id": "XB-PLH",
+      "hours": 40.1,
+      "service": "E3",
+      "date": "30/11/2026",
+      "note": "",
+      "engine": 1522.7,
+      "propeller": 1245.8
+    },
+    {
+      "base": "QET",
+      "status": "AOG",
+      "id": "XB-PMV",
+      "hours": null,
+      "service": "—",
+      "date": "—",
+      "note": "Documentación pendiente para AWC y trabajos de mantenimiento",
+      "engine": null,
+      "propeller": null
+    },
+    {
+      "base": "QET",
+      "status": "GO",
+      "id": "XB-RHP",
+      "hours": 48.5,
+      "service": "E3",
+      "date": "29/11/2026",
+      "note": "",
+      "engine": 1377.5,
+      "propeller": 177.5
+    },
+    {
+      "base": "QET",
+      "status": "AOG",
+      "id": "XB-SUV",
+      "hours": null,
+      "service": "—",
+      "date": "—",
+      "note": "Documentación pendiente para AWC",
+      "engine": null,
+      "propeller": null
+    },
+    {
+      "base": "PBC",
+      "status": "GO",
+      "id": "XB-PBH",
+      "hours": 12.3,
+      "service": "E4",
+      "date": "30/11/2026",
+      "note": "",
+      "engine": 1632.2,
+      "propeller": 1432.2
+    },
+    {
+      "base": "PBC",
+      "status": "GO",
+      "id": "XB-PMJ",
+      "hours": 6.5,
+      "service": "E1",
+      "date": "30/11/2026",
+      "note": "",
+      "engine": 237,
+      "propeller": 37
+    },
+    {
+      "base": "PBC",
+      "status": "AOG",
+      "id": "XB-ITD",
+      "hours": null,
+      "service": "25 hrs",
+      "date": "11/05/2026",
+      "note": "Documentación pendiente para AWC",
+      "engine": null,
+      "propeller": null
+    },
+    {
+      "base": "JJC",
+      "status": "GO",
+      "id": "XB-OWB",
+      "hours": 8,
+      "service": "E3",
+      "date": "30/11/2026",
+      "note": "",
+      "engine": 326.5,
+      "propeller": 1276.2
+    },
+    {
+      "base": "JJC",
+      "status": "GO",
+      "id": "XB-PDM",
+      "hours": 31.7,
+      "service": "E4",
+      "date": "24/11/2026",
+      "note": "",
+      "engine": 1268.5,
+      "propeller": 1068.5
+    },
+    {
+      "base": "JJC",
+      "status": "AOG",
+      "id": "XB-AWN",
+      "hours": null,
+      "service": "—",
+      "date": "—",
+      "note": "Documentación pendiente para AWC",
+      "engine": null,
+      "propeller": null
+    },
+    {
+      "base": "JJC",
+      "status": "AOG",
+      "id": "XB-FOJ",
+      "hours": null,
+      "service": "—",
+      "date": "—",
+      "note": "Aeronave a nombre de otro propietario",
+      "engine": null,
+      "propeller": null
+    },
+    {
+      "base": "JJC",
+      "status": "AOG",
+      "id": "XB-KHN",
+      "hours": null,
+      "service": "—",
+      "date": "—",
+      "note": "Aeronave a nombre de otro propietario",
+      "engine": null,
+      "propeller": null
+    },
+    {
+      "base": "JJC",
+      "status": "AOG",
+      "id": "XB-BZB",
+      "hours": null,
+      "service": "—",
+      "date": "—",
+      "note": "Aeronave a nombre de otro propietario",
+      "engine": null,
+      "propeller": null
+    },
+    {
+      "base": "JJC",
+      "status": "AOG",
+      "id": "XB-IKT",
+      "hours": null,
+      "service": "—",
+      "date": "—",
+      "note": "Aeronave a nombre de otro propietario",
+      "engine": null,
+      "propeller": null
+    }
+  ]
+}

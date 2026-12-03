@@ -1,0 +1,2192 @@
+<!doctype html>
+<html lang="es">
+  <head><base href="../../">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard Operativo PRAAT</title>
+    <style>:root {
+  --navy: #123465;
+  --red: #ce0034;
+  --blue: #69b7e8;
+  --line: #b9cbdc;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f8fbfd;
+  color: #08132d;
+  font:
+    16px Arial,
+    sans-serif;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 18px;
+  background: #102d54;
+  color: white;
+  gap: 12px;
+}
+nav > span {
+  font-weight: bold;
+}
+nav > div {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+button,
+.button {
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 9px 12px;
+  border: 1px solid #bacbdc;
+  border-radius: 6px;
+  background: white;
+  color: #14335c;
+  display: inline-block;
+}
+button:hover,
+.button:hover {
+  background: #e4eff8;
+}
+button:focus-visible,
+.button:focus-within,
+input:focus-visible {
+  outline: 3px solid #69b7e8;
+  outline-offset: 2px;
+}
+header {
+  background: white url(referencia.png) top center/100% auto no-repeat;
+  aspect-ratio: 14.2/1;
+  min-height: 70px;
+}
+h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.dates {
+  padding: 7px 20px;
+  background: white;
+  color: #46536a;
+  font-size: 13px;
+  border-bottom: 1px solid #dce5ec;
+}
+main {
+  padding: 12px 14px 18px;
+  max-width: 2200px;
+  margin: auto;
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.kpi {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: linear-gradient(135deg, white, #f4f7fa);
+  padding: 12px 10px;
+  text-align: center;
+  box-shadow: 0 3px 5px #12346508;
+}
+.ktitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+  gap: 10px;
+  min-height: 38px;
+  font-weight: bold;
+  font-size: 15px;
+}
+.icon {
+  font-size: 30px;
+  color: var(--navy);
+}
+.kvalue {
+  font-size: clamp(24px, 2.7vw, 47px);
+  font-weight: 800;
+  margin: 12px 0 6px;
+  white-space: nowrap;
+}
+.kvalue:after {
+  content: "";
+  display: block;
+  margin: 9px auto 0;
+  width: 52px;
+  height: 3px;
+  background: var(--red);
+}
+.kpi small {
+  font-size: 11px;
+}
+.mainrow {
+  display: grid;
+  grid-template-columns: 25% 49.5% 1fr;
+  gap: 10px;
+}
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  box-shadow: 0 3px 5px #1234650a;
+  overflow: hidden;
+}
+h2 {
+  margin: 0;
+  padding: 7px 13px;
+  background: linear-gradient(#234b7c, #15325b);
+  color: white;
+  font-size: 21px;
+}
+h2 small {
+  font-size: 17px;
+  font-weight: normal;
+}
+#chart {
+  height: 210px;
+  padding: 17px 16px 0;
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  border-bottom: 1px solid #aaa;
+  margin: 0 16px 28px;
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0,
+    transparent 39px,
+    #e6ebf0 40px
+  );
+}
+.bar {
+  flex: 1;
+  position: relative;
+  background: linear-gradient(120deg, #194479, #082552);
+  border-radius: 3px 3px 0 0;
+  min-height: 2px;
+}
+.bar strong {
+  position: absolute;
+  top: -22px;
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  font-size: 15px;
+}
+.bar span {
+  position: absolute;
+  bottom: -23px;
+  width: 100%;
+  text-align: center;
+}
+.share {
+  margin: 10px;
+  padding: 8px;
+  border: 1px solid #c9d9e6;
+  border-radius: 8px;
+  background: #f2f7fc;
+}
+h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+#shares {
+  display: flex;
+  border-radius: 6px;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+  font-weight: bold;
+  font-size: 13px;
+}
+#shares > div {
+  padding: 5px 1px;
+  min-width: 45px;
+  background: var(--navy);
+  border-right: 1px solid white;
+}
+.tablewrap {
+  overflow: auto;
+  padding: 12px 6px 0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  text-align: center;
+}
+th,
+td {
+  padding: 11px 5px;
+  border: 1px solid #b9bec6;
+}
+th {
+  background: linear-gradient(#cae5f7, #9cd0f1);
+  font-size: 12px;
+}
+tbody tr td:first-child {
+  background: var(--navy);
+  color: white;
+  font-weight: bold;
+}
+tfoot {
+  font-weight: bold;
+  background: #e8ebef;
+}
+.foot {
+  font-size: 12px;
+  font-style: italic;
+  margin: 14px 16px;
+  line-height: 1.5;
+}
+.fleetcard {
+  margin: 14px 10px;
+  padding: 12px;
+  background: linear-gradient(120deg, #cce5f8, #f7fafc);
+  border: 1px solid #c8dcea;
+  border-radius: 10px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.fleetcard > div:first-child {
+  flex: 1;
+  border-right: 1px solid #9babc0;
+  font-size: 19px;
+}
+.fleetcard strong {
+  font-size: 29px;
+}
+.fleetcard p {
+  font-size: 14px;
+  margin: 10px 0;
+}
+.secondrow {
+  display: grid;
+  grid-template-columns: 1fr 1.04fr;
+  gap: 14px;
+  margin-top: 15px;
+}
+.students h2 {
+  background: linear-gradient(#639d5d, #3f7c3b);
+}
+.maintenance h2 {
+  background: linear-gradient(#cc3752, #af1934);
+}
+#students,
+#maintenance {
+  display: flex;
+  gap: 18px;
+  padding: 14px;
+  align-items: center;
+  min-height: 140px;
+}
+.bigicon {
+  font-size: 60px;
+  padding: 18px;
+  color: #37763b;
+  background: #e9f3e8;
+  border-radius: 7px;
+}
+#students ul {
+  list-style-type: square;
+  padding-left: 19px;
+  margin: 0;
+  line-height: 1.45;
+}
+#students li::marker {
+  color: #4d8c43;
+}
+#maintenance .bigicon {
+  color: var(--red);
+  background: #fce8ed;
+}
+#maintenance ul {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.5;
+  list-style-type: square;
+}
+#maintenance li::marker {
+  color: var(--red);
+}
+#maintenance aside {
+  border-left: 1px solid #9ba8ba;
+  padding-left: 18px;
+  max-width: 235px;
+  font-style: italic;
+  font-size: 14px;
+}
+.messages {
+  display: flex;
+  margin-top: 15px;
+}
+.messages h2 {
+  display: flex;
+  align-items: center;
+  min-width: 225px;
+  font-size: 24px;
+}
+.messages > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 12px 0;
+}
+.message {
+  padding: 0 16px;
+  border-right: 1px solid #a6b5c6;
+  display: flex;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.badge {
+  background: var(--red);
+  border-radius: 50%;
+  color: white;
+  font-size: 23px;
+  min-width: 29px;
+  height: 29px;
+  text-align: center;
+}
+.source {
+  color: #657287;
+  font-size: 12px;
+  margin-bottom: 0;
+}
+.warning {
+  font-size: 12px;
+  color: #99420b;
+}
+.warning:empty {
+  display: none;
+}
+dialog {
+  width: 900px;
+  max-width: 95vw;
+  border: 1px solid #bacbdc;
+  border-radius: 14px;
+  padding: 22px;
+  max-height: 92vh;
+}
+dialog::backdrop {
+  background: #081b39aa;
+}
+.dialoghead {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+.dialoghead h2 {
+  background: none;
+  color: #123465;
+  padding: 0;
+}
+.dialoghead p,
+.note {
+  font-size: 13px;
+  color: #5c687a;
+}
+fieldset {
+  border: 1px solid #d1dce8;
+  border-radius: 8px;
+  margin: 16px 0;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+legend {
+  font-weight: bold;
+  color: #123465;
+}
+label.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+}
+input {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #b7c7d8;
+  border-radius: 5px;
+  font: inherit;
+}
+.actions {
+  display: flex;
+  justify-content: end;
+  gap: 8px;
+  position: sticky;
+  bottom: -22px;
+  background: white;
+  padding: 12px 0;
+}
+.primary {
+  background: #123465;
+  color: white;
+}
+#toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #123465;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 7px;
+  display: none;
+}
+@media (min-width: 1700px) {
+  #chart {
+    height: 250px;
+  }
+  table {
+    font-size: 16px;
+  }
+  th {
+    font-size: 14px;
+  }
+  .kpi {
+    min-height: 140px;
+  }
+}
+@media (max-width: 1150px) {
+  .kpis {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .mainrow {
+    grid-template-columns: 1fr 2fr;
+  }
+  .fleet {
+    grid-column: 1/-1;
+  }
+  #fleet {
+    display: flex;
+  }
+  .fleetcard {
+    flex: 1;
+  }
+  .secondrow {
+    grid-template-columns: 1fr;
+  }
+  .messages {
+    display: block;
+  }
+  .messages > div {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .kvalue {
+    font-size: 32px;
+  }
+}
+@media (max-width: 650px) {
+  nav {
+    align-items: start;
+    flex-direction: column;
+  }
+  header {
+    min-height: 0;
+  }
+  .kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mainrow {
+    display: block;
+  }
+  .panel {
+    margin-bottom: 12px;
+  }
+  .secondrow {
+    display: block;
+  }
+  .messages > div {
+    grid-template-columns: 1fr;
+  }
+  .message {
+    border: 0;
+  }
+  #fleet {
+    display: block;
+  }
+  #maintenance {
+    flex-wrap: wrap;
+  }
+  fieldset {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bigicon {
+    display: none;
+  }
+  .ktitle {
+    font-size: 14px;
+  }
+  main {
+    padding: 10px;
+  }
+  h2 {
+    font-size: 19px;
+  }
+}
+@media print {
+  nav,
+  .source,
+  #warning,
+  dialog,
+  #toast {
+    display: none !important;
+  }
+  body {
+    background: white;
+    font-size: 12px;
+  }
+  main {
+    padding: 3px;
+  }
+  .kpis {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+  }
+  .ktitle {
+    font-size: 10px;
+  }
+  .icon {
+    font-size: 19px;
+  }
+  .kvalue {
+    font-size: 25px;
+  }
+  .kpi {
+    padding: 6px;
+  }
+  .mainrow {
+    display: grid;
+    grid-template-columns: 25% 49% 1fr;
+  }
+  .fleet {
+    grid-column: auto;
+  }
+  #fleet {
+    display: block;
+  }
+  h2 {
+    font-size: 15px;
+  }
+  .secondrow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .messages {
+    display: flex;
+  }
+  .messages h2 {
+    min-width: 150px;
+  }
+  .messages > div {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .message {
+    font-size: 11px;
+  }
+  table {
+    font-size: 10px;
+  }
+  th {
+    font-size: 9px;
+  }
+  th,
+  td {
+    padding: 8px 3px;
+  }
+  #chart {
+    height: 150px;
+  }
+  .bar strong {
+    font-size: 11px;
+  }
+  .bigicon {
+    font-size: 30px;
+    padding: 8px;
+  }
+  #students,
+  #maintenance {
+    font-size: 11px;
+    padding: 8px;
+    gap: 8px;
+  }
+  #maintenance aside {
+    font-size: 10px;
+  }
+  .panel {
+    break-inside: avoid;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  @page {
+    size: A3 landscape;
+    margin: 8mm;
+  }
+}
+:root {
+}
+.kpis {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.kpi,
+.mainrow > * {
+  min-width: 0;
+}
+.kvalue {
+  font-size: clamp(22px, 2.5vw, 47px);
+}
+.ktitle {
+  font-size: clamp(11px, 1vw, 16px);
+  gap: 6px;
+}
+.icon {
+  font-size: clamp(20px, 2vw, 30px);
+}
+table {
+  table-layout: fixed;
+  font-size: clamp(10px, 0.92vw, 16px);
+}
+th {
+  font-size: clamp(9px, 0.78vw, 14px);
+  overflow-wrap: anywhere;
+}
+td {
+  padding: 10px 3px;
+  overflow-wrap: anywhere;
+}
+header {
+  position: relative;
+}
+header:after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  top: 65%;
+  width: 55%;
+  height: 31%;
+  background: white;
+}
+.fleetcard {
+  gap: 9px;
+}
+.fleetcard > div:first-child {
+  font-size: 17px;
+}
+.fleetcard p {
+  font-size: 12px;
+}
+@media (max-width: 1150px) {
+  .kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ktitle {
+    font-size: 14px;
+  }
+}
+@media (max-width: 650px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  table {
+    min-width: 680px;
+  }
+}
+@media print {
+  .kpis {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+.kpi:nth-child(2) {
+  container-type: inline-size;
+}
+.kpi:nth-child(2) .kvalue {
+  font-size: clamp(14px, 15cqw, 36px);
+}
+
+nav {
+  background: transparent;
+  border-top: 1px solid #dce5ec;
+  color: #64748b;
+  justify-content: center;
+  padding: 12px 14px;
+  margin-top: 12px;
+}
+nav > div {
+  justify-content: center;
+  gap: 6px;
+}
+nav button,
+nav .button {
+  font-size: 11px;
+  padding: 6px 9px;
+  background: transparent;
+  border-color: #dce5ec;
+  color: #64748b;
+}
+nav button:hover,
+nav .button:hover {
+  background: #edf2f7;
+  color: #123465;
+}
+@media (max-width: 650px) {
+  nav {
+    align-items: center;
+  }
+}
+
+.messages > div {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+}
+.training {
+  margin-top: 15px;
+}
+.training p {
+  padding: 0 16px;
+  line-height: 1.5;
+  font-size: 14px;
+}
+.indicators table {
+  min-width: 850px;
+}
+.indicators .tablewrap {
+  overflow-x: auto;
+}
+.message {
+  line-height: 1.55;
+}
+@media (max-width: 650px) {
+  .messages > div {
+    grid-template-columns: 1fr;
+  }
+  .message {
+    padding: 12px 16px;
+  }
+}
+@media print {
+  .indicators table {
+    min-width: 0;
+  }
+  .messages > div {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Título editable sobre el encabezado de referencia. */
+header h1 {
+  position: absolute;
+  clip-path: none;
+  overflow: visible;
+  left: 18%;
+  right: 26%;
+  top: 8%;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0 0 12px;
+  background: white;
+  font-size: clamp(12px, 3vw, 54px);
+  font-weight: 800;
+  line-height: 1.15;
+  z-index: 1;
+}
+
+
+/* Ediciones e historial */
+.history-nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:12px 18px;background:#edf3f9;font-size:13px}
+.history-nav a{color:#123465}.week-note{margin:12px 14px;padding:14px 18px;border-left:4px solid #69b7e8;background:#eaf4fb;font-size:14px;line-height:1.5}
+.week-note p{margin:7px 0 0}.weekly-report{margin-top:15px}.weekly-report summary{cursor:pointer;padding:16px;font-weight:bold;color:#123465}.weekly-report table{min-width:1100px}.weekly-report td{font-size:12px}.maintenance #maintenance{align-items:flex-start;flex-wrap:wrap}.maintenance #maintenance aside{max-width:none;border-left:0;border-top:1px solid #c9d9e6;padding:12px 0 0;width:100%}
+@media print{.history-nav{display:none}.weekly-report{break-inside:auto}.weekly-report details:not([open]){display:none}}
+
+/* Un color por base, compartido por todas las secciones. */
+[data-base] {
+  --base-color: var(--navy);
+}
+[data-base="PBC"] {
+  --base-color: #00665f;
+}
+[data-base="JJC"] {
+  --base-color: #861b47;
+}
+#chart .bar[data-base],
+#shares > div[data-base],
+#table tbody tr[data-base] > td:first-child,
+#report-table tbody tr[data-base] > td:first-child,
+#servicios-programados tbody tr[data-base] > td:first-child,
+.message[data-base] .badge {
+  background: var(--base-color);
+  color: white;
+}
+#chart .bar[data-base] :is(strong, span),
+.base-label[data-base],
+.message[data-base] > span:last-child > b:first-child {
+  color: var(--base-color);
+}
+
+.projection-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+  margin: .75rem 0;
+}
+.projection select {
+  font: inherit;
+  color: inherit;
+  padding: .4rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: #fff;
+}
+.projection-table {
+  min-width: 690px;
+}
+.projection-table input[type="number"] {
+  width: 4rem;
+  margin: 0 auto;
+}
+.projection details {
+  margin-top: .8rem;
+}
+.projection summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+#projection-form .tablewrap {
+  margin-top: .6rem;
+}
+
+.projection-table .projection-base > th {
+  background: var(--base-color);
+  color: white;
+  text-align: left;
+  padding-left: .8rem;
+}
+
+.dashboard-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  align-items: baseline;
+  padding: .6rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: #edf3f9;
+  font-size: .875rem;
+}
+.dashboard-links a, .dashboard-links summary {
+  color: var(--navy);
+  font-weight: 700;
+}
+.dashboard-history { position: relative; }
+.dashboard-history summary { cursor: pointer; }
+.dashboard-history ul {
+  position: absolute;
+  right: 0;
+  z-index: 2;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  margin: .4rem 0 0;
+  padding: .6rem 1rem .6rem 1.8rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: white;
+  box-shadow: 0 3px 12px #12346520;
+}
+.dashboard-history li + li { margin-top: .3rem; }
+.dashboard-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dashboard-kpis .kpi { min-height: 0; padding: .7rem .8rem; }
+.dashboard-kpis .ktitle { min-height: 0; }
+.dashboard-kpis .kvalue { margin: .2rem 0; font-size: clamp(1.5rem, 3vw, 2.3rem); }
+.dashboard-kpis .kvalue::after { display: none; }
+.dashboard-panel, .projection { margin: .85rem 0; }
+.dashboard-panel .tablewrap, .projection .tablewrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.dashboard-panel table { min-width: 590px; }
+.dashboard-panel tbody tr[data-base] > th:first-child {
+  background: var(--base-color);
+  color: white;
+}
+.dashboard-detail > details { margin: 0; border-top: 1px solid var(--line); }
+.dashboard-detail summary { padding: .8rem 1rem; cursor: pointer; font-weight: 700; color: var(--navy); }
+.dashboard-detail details p { margin: .65rem 1rem; }
+.dashboard-detail details.students ul { list-style: none; padding: 0 1rem; }
+.dashboard-detail details.students li { margin: .3rem 0; }
+.projection .projection-note { margin-bottom: .35rem; }
+.projection .projection-observation {
+  border-left: 3px solid var(--line);
+  padding: .25rem .65rem;
+  font-size: .875rem;
+}
+.projection-observation:empty { display: none; }
+.projection-method p { line-height: 1.5; }
+@media (max-width: 700px) {
+  .dashboard-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-history { position: static; }
+  .dashboard-history ul { right: 1rem; }
+}
+@media print {
+  .dashboard-links { display: none; }
+  .dashboard-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dashboard-panel, .projection { break-inside: auto; }
+}
+
+.flight-hours { padding-bottom: .7rem; }
+.flight-hours > :not(h2) { margin-left: 1rem; margin-right: 1rem; }
+.flight-controls, .flight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .65rem;
+  margin-top: .75rem;
+  margin-bottom: .75rem;
+}
+.flight-controls label {
+  display: grid;
+  gap: .25rem;
+  font-size: .85rem;
+  font-weight: 700;
+}
+.flight-controls :is(input, select) {
+  box-sizing: border-box;
+  min-height: 2.4rem;
+  max-width: 100%;
+  padding: .4rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+.flight-controls input[type="number"] { width: 8rem; }
+.flight-hours button { min-height: 2.4rem; }
+.flight-hours button:disabled { opacity: .55; cursor: default; }
+.flight-empty { padding: 1rem; background: #edf3f9; border-radius: .4rem; }
+#flight-chart { display: block; width: 100%; height: clamp(235px, 34vw, 400px); }
+.flight-legend { display: flex; flex-wrap: wrap; gap: .4rem .85rem; padding: 0; list-style: none; }
+.flight-legend li { font-size: .8rem; color: var(--base-color); font-weight: 700; }
+.flight-legend li::before { content: "━"; margin-right: .3rem; }
+.flight-leaders {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+}
+.flight-leaders div { border-top: 3px solid var(--base-color, var(--navy)); padding: .45rem; background: #edf3f9; }
+.flight-leaders dt { font-weight: 700; color: var(--base-color, var(--navy)); }
+.flight-leaders dd { margin: .25rem 0 0; }
+.flight-hours summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+.flight-hours details { margin-top: .8rem; }
+.flight-hours details p, #flight-month-status, #flight-status { font-size: .875rem; }
+.flight-hours .tablewrap { margin-top: .5rem; }
+.flight-hours table { min-width: 360px; }
+@media (max-width: 620px) {
+  .flight-leaders { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media print {
+  .flight-actions, #flight-entry-details { display: none; }
+}
+</style>
+  </head>
+  <body><div class="history-nav"><strong>Archivo histórico · Mantenimiento del 1 dic 2026 (con incidencias actualizadas)</strong><a href="./">Volver al dashboard actual</a></div>
+    <header aria-label="Dashboard Operativo PRAAT, Escuela de Vuelo">
+      <h1 data-texto="pagina">Dashboard Operativo PRAAT</h1>
+    </header>
+    <div class="dates" id="dates"></div>
+    <div class="dashboard-links" role="navigation" aria-label="Secciones">
+      <a href="#proyeccion-servicios">Proyección</a>
+      <a href="#indicadores-base">Indicadores por base</a>
+      <a href="./#horas-voladas">Horas voladas</a>
+      <a href="#detalle-operativo">Reportes y detalle</a>
+      <details class="dashboard-history">
+        <summary>Historial</summary>
+        <ul>
+            <li><a href="historial/2026-12-01/">1 dic 2026 (previo a incidencias)</a></li>
+            <li><a href="historial/2026-11-30/">30 nov 2026</a></li>
+            <li><a href="historial/2026-11-26/">26 nov 2026</a></li>
+            <li><a href="historial/2026-11-24-incidencias/">24 nov 2026 (incidencias al 22)</a></li>
+            <li><a href="historial/2026-11-24/">24 nov 2026 (previo a incidencias)</a></li>
+            <li><a href="historial/2026-11-23/">23 nov 2026</a></li>
+            <li><a href="historial/2026-11-20/">20 nov 2026</a></li>
+            <li><a href="historial/2026-11-19/">19 nov 2026</a></li>
+            <li><a href="historial/2026-11-05/">5 nov 2026</a></li>
+        </ul>
+      </details>
+    </div>
+    <main>
+      <section id="kpis" class="kpis dashboard-kpis" aria-label="Resumen operativo"></section>
+      <section class="panel training projection" id="proyeccion-servicios" aria-labelledby="titulo-proyeccion">
+        <h2 id="titulo-proyeccion">Próximos servicios por aeronave</h2>
+        <div class="projection-controls">
+          <label for="projection-rate">Horas del rol que se espera volar</label>
+          <select id="projection-rate">
+            <option value="100">100 % · sin pérdidas</option>
+            <option value="75" selected>75 % · escenario base</option>
+            <option value="50">50 % · más cancelaciones</option>
+            <option value="25">25 % · operación muy reducida</option>
+          </select>
+          <span id="projection-period"></span>
+        </div>
+        <p class="projection-note">La fecha estimada usa las horas remanentes y los bloques asignados de 2 h del rol.</p>
+        <div class="tablewrap">
+          <table class="projection-table" aria-labelledby="titulo-proyeccion">
+            <thead><tr><th scope="col">Matrícula</th><th scope="col">Servicio</th><th scope="col">Remanente</th><th scope="col">Bloques por semana</th><th scope="col">Fecha estimada o en rol</th><th scope="col">Referencia</th></tr></thead>
+            <tbody id="projection-results-QET" data-base="QET"></tbody>
+            <tbody id="projection-results-PBC" data-base="PBC"></tbody>
+            <tbody id="projection-results-JJC" data-base="JJC"></tbody>
+          </table>
+        </div>
+        <details class="projection-method">
+          <summary>Cómo se calcula</summary>
+          <p>Los bloques y días previstos de servicio vienen del rol de vuelos. Los remanentes y estados vienen del reporte de mantenimiento. Se acumulan 2 h por bloque asignado, ajustadas al porcentaje elegido. El cálculo empieza al día siguiente de la lectura de cada avión. Si el rol marca un servicio antes de agotar el remanente, se muestra esa fecha y las horas que quedarían. Las fechas fuera del rol suponen que continúa el mismo ritmo semanal.</p>
+        </details>
+        <details hidden>
+          <summary>Editar bloques y fechas del rol</summary>
+          <form id="projection-form">
+            <p>Ingresa solo bloques asignados que consumirían horas. Si hay servicio programado, indica su primer día. El rol editado se guarda en este navegador.</p>
+            <label for="projection-start">Inicio del rol</label>
+            <input id="projection-start" type="date" min="2000-01-01" max="2099-12-25" required />
+            <div class="tablewrap">
+              <table class="projection-table" id="projection-editor-table" aria-label="Bloques asignados por aeronave y día">
+                <thead id="projection-days"></thead>
+                <tbody id="projection-blocks-QET" data-base="QET"></tbody>
+                <tbody id="projection-blocks-PBC" data-base="PBC"></tbody>
+                <tbody id="projection-blocks-JJC" data-base="JJC"></tbody>
+              </table>
+            </div>
+            <div class="projection-controls">
+              <button class="button" type="submit">Aplicar rol</button>
+              <button class="button" id="projection-reset" type="button">Volver al rol publicado</button>
+              <span id="projection-status" role="status"></span>
+            </div>
+          </form>
+        </details>
+      </section>
+      <section class="panel indicators dashboard-panel" id="indicadores-base" aria-labelledby="titulo-indicadores">
+        <h2 id="titulo-indicadores" data-texto="indicadores">Indicadores por base</h2>
+        <div class="tablewrap"><table id="table" aria-labelledby="titulo-indicadores"></table></div>
+        <p class="foot">Los bloques disponibles corresponden al rol publicado. El corte del 29 de noviembre incluye 71 turnos del 30 de noviembre al 6 de diciembre y 2 del 28 de noviembre.</p>
+      </section>
+
+      <section class="panel dashboard-panel dashboard-detail" id="detalle-operativo" aria-labelledby="titulo-detalle">
+        <h2 id="titulo-detalle">Reportes y detalle</h2>
+        <details class="weekly-report">
+          <summary>Reporte de flota y mantenimiento</summary>
+          <p class="projection-observation" id="maintenance-note"></p>
+          <div class="tablewrap"><table id="report-table" aria-label="Reporte de flota y mantenimiento"></table></div>
+          <p class="foot">GO = Good to go · AOG = Aircraft On Ground · OVH = Overhaul. QET corresponde a QRO en el reporte. Las fechas de cada fila son las del registro de la aeronave.</p>
+        </details>
+        <details id="servicios-programados">
+          <summary id="titulo-servicios">Entradas a servicio programadas · 30 nov–6 dic 2026</summary>
+          <p>Cada bloque equivale a 2 h programadas.</p>
+        <div class="tablewrap">
+          <table aria-labelledby="titulo-servicios" style="min-width: 620px">
+            <thead><tr><th scope="col">Base</th><th scope="col">Matrícula</th><th scope="col">Servicio según reporte</th><th scope="col">Bloqueado en el rol</th><th scope="col">Bloques</th><th scope="col">Horas</th></tr></thead>
+            <tbody>
+              <tr data-base="QET"><td>QET</td><td>XB-PDL</td><td>E4 en servicio</td><td>Martes 1 y miércoles 2</td><td>11</td><td>22 h</td></tr>
+              <tr data-base="QET"><td>QET</td><td>XB-OGV</td><td>E2</td><td>Miércoles 2 y jueves 3</td><td>12</td><td>24 h</td></tr>
+              <tr data-base="PBC"><td>PBC</td><td>XB-PMJ</td><td>E1</td><td>Miércoles 2</td><td>5</td><td>10 h</td></tr>
+              <tr data-base="JJC"><td>JJC</td><td>XB-OWB</td><td>E3</td><td>Miércoles 2</td><td>5</td><td>10 h</td></tr>
+              <tr data-base="PBC"><td>PBC</td><td>XB-PBH</td><td>E4</td><td>Jueves 3 y viernes 4</td><td>10</td><td>20 h</td></tr>
+              <tr data-base="QET"><td>QET</td><td>XB-OHB</td><td>E3</td><td>Viernes 4</td><td>6</td><td>12 h</td></tr>
+              <tr data-base="QET"><td>QET</td><td>XB-NCK</td><td>E2</td><td>Sábado 5 y domingo 6</td><td>12</td><td>24 h</td></tr>
+              <tr data-base="JJC"><td>JJC</td><td>XB-PDM</td><td>E4</td><td>Domingo 6</td><td>5</td><td>10 h</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row" colspan="4">Total bloqueado por servicio</th><td>66</td><td>132 h</td></tr></tfoot>
+          </table>
+        </div>
+        <p><strong>XB-ODC · QET.</strong> El rol solo muestra un vuelo de verificación el martes 1 a las 13:30. La capacidad teórica conserva las ocho aeronaves de QET programadas para instrucción.</p>
+        </details>
+        <details>
+          <summary>Demanda, instructores y capacidad teórica</summary>
+          <p id="training"></p>
+          <div class="tablewrap"><table id="training-table" aria-label="Demanda y capacidad por base"></table></div>
+          <p class="foot">La capacidad teórica usa las aeronaves del rol y no descuenta servicio ni descansos. Para estimar el plazo de atención se necesitan horas por etapa y disponibilidad de instructores y nocturnos.</p>
+        </details>
+        <details class="students">
+          <summary>Alumnos próximos a completar</summary>
+          <div id="students"></div>
+        </details>
+      </section>
+      <p class="source">
+        Fuente de mantenimiento: PRAAT-MNT-CR-003/26, 01/12/2026. Fuente de programación: roles de QET, PBC y JJC del 30 de noviembre al 6 de diciembre. Fuentes de incidencias: «No confirmados 2026 11 29.xlsx» y «Cancelaciones al 2026 11 30.xlsx». Datos de alumnos y demanda: imagen “Dashboard Operativo PRAAT”.
+        <span id="saved">Datos iniciales de la referencia.</span>
+      </p>
+      <p id="warning" class="warning"></p>
+    </main>
+    <nav>
+      <div>
+        <button id="edit" hidden disabled>✎ Editar datos</button
+        ><button id="export">Exportar JSON</button
+        ><label class="button" hidden style="display:none"
+          >Importar JSON<input
+            id="import" disabled
+            type="file"
+            accept="application/json"
+            hidden /></label
+        ><button onclick="window.print()">Imprimir / PDF</button
+        ><button id="full">Pantalla completa</button>
+      </div>
+    </nav>
+    <dialog id="editor">
+      <form id="form">
+        <div class="dialoghead">
+          <div>
+            <h2>Editar datos operativos</h2>
+            <p>Las tablas y proyecciones se actualizan al guardar.</p>
+          </div>
+          <button type="button" id="close" aria-label="Cerrar">✕</button>
+        </div>
+        <div id="fields"></div>
+        <p class="note">
+          Los cambios se guardan en este navegador. Exporta un JSON para
+          respaldarlos o trasladarlos a otro equipo.
+        </p>
+        <div class="actions">
+          <button type="button" id="reset">Cargar datos publicados</button
+          ><button type="button" id="cancel">Cancelar</button
+          ><button class="primary" type="submit">Guardar cambios</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script>
+// Bloques asignados de 2 h por matrícula. El primer valor corresponde a start.
+// Excluye cancelaciones, descansos, servicio, cupos libres y el vuelo de verificación de XB-ODC.
+const ROL_PARA_PROYECCION = {
+  start: "2026-11-30",
+  serviceStarts: {
+    "XB-PDL": "2026-12-01",
+    "XB-OGV": "2026-12-02",
+    "XB-PMJ": "2026-12-02",
+    "XB-OWB": "2026-12-02",
+    "XB-PBH": "2026-12-03",
+    "XB-OHB": "2026-12-04",
+    "XB-NCK": "2026-12-05",
+    "XB-PDM": "2026-12-06",
+  },
+  blocks: {
+    "XB-NCK": [0, 0, 4, 4, 0, 0, 0],
+    "XB-OGV": [5, 4, 0, 0, 4, 4, 5],
+    "XB-OHB": [4, 3, 5, 4, 0, 1, 4],
+    "XB-PDL": [5, 0, 1, 4, 4, 0, 2],
+    "XB-PLH": [4, 0, 4, 4, 4, 4, 4],
+    "XB-NTP": [0, 4, 4, 0, 4, 0, 0],
+    "XB-NAP": [4, 4, 4, 4, 4, 4, 0],
+    "XB-RHP": [0, 4, 4, 4, 4, 4, 0],
+    "XB-ODC": [0, 0, 0, 0, 0, 0, 0],
+    "XB-PBH": [3, 3, 5, 0, 0, 5, 5],
+    "XB-PMJ": [1, 4, 0, 5, 5, 5, 5],
+    "XB-OWB": [2, 4, 0, 5, 5, 5, 5],
+    "XB-PDM": [0, 3, 5, 5, 5, 5, 0],
+  },
+};
+</script>
+    <script>
+// EDICIÓN SEMANAL. El corte de mantenimiento se actualiza por separado.
+const DATOS_INICIALES = {
+  "cut": "2026-11-05",
+  "roles": "30 nov–06 dic 2026",
+  "incidents": "2026-11-30",
+  "unconfirmedCut": "2026-11-29",
+  "period": "1–30 nov 2026",
+  "blocks": 5,
+  "duration": 2,
+  "days": 7,
+  "totalMono": 19,
+  "totalBi": 4,
+  "goMono": 10,
+  "goBi": 2,
+  "cancellations": 111,
+  "trainingNote": "IFR/NOC y bimotor se vuelan únicamente en Querétaro. Cap. Carreto y Cap. Castillo, incluidos en los 7 instructores de esa base, también vuelan VFR: su disponibilidad se comparte entre las tres modalidades. No realizan nocturnos toda la semana. Para iniciar bimotor, el alumno debe completar 155 h visuales y 15 h IFR/NOC.",
+  "maintenanceNote": "XB-PDL figura GO con observación «EN SERVICIO E4». El reporte registra 50 h para su próximo evento E1. La liberación queda por confirmar. Los menores remanentes entre las aeronaves GO sin observación de servicio son XB-NCK (6.3 h al E2), XB-PMJ (6.5 h al E1) y XB-OWB (8.0 h al E3). La nota técnica mantiene el registro de 50.4 h de XB-NTP para su próximo servicio.",
+  "bases": [
+    {
+      "name": "QET",
+      "instructors": 7,
+      "students": 329,
+      "hours": 7613.4,
+      "mono": 6,
+      "bi": 2,
+      "assigned": 148,
+      "unconfirmed": 17,
+      "cancel": 45,
+      "near": 175,
+      "nearHours": 1086.7,
+      "available": 6
+    },
+    {
+      "name": "PBC",
+      "instructors": 3,
+      "students": 67,
+      "hours": 1816.3,
+      "mono": 2,
+      "bi": 0,
+      "assigned": 46,
+      "unconfirmed": 24,
+      "cancel": 46,
+      "near": 36,
+      "nearHours": 227.1,
+      "available": 6
+    },
+    {
+      "name": "JJC",
+      "instructors": 2,
+      "students": 32,
+      "hours": 1449,
+      "mono": 2,
+      "bi": 0,
+      "assigned": 49,
+      "unconfirmed": 32,
+      "cancel": 20,
+      "near": 8,
+      "nearHours": 50.7,
+      "available": 4
+    }
+  ],
+  "maintenance": [
+    {
+      "id": "XB-NCK",
+      "hours": 6.3,
+      "service": "E2"
+    },
+    {
+      "id": "XB-PMJ",
+      "hours": 6.5,
+      "service": "E1"
+    },
+    {
+      "id": "XB-OWB",
+      "hours": 8,
+      "service": "E3"
+    },
+    {
+      "id": "XB-OGV",
+      "hours": 11.5,
+      "service": "E2"
+    },
+    {
+      "id": "XB-PBH",
+      "hours": 12.3,
+      "service": "E4"
+    },
+    {
+      "id": "XB-OHB",
+      "hours": 19.1,
+      "service": "E3"
+    },
+    {
+      "id": "XB-NTP",
+      "hours": 26.8,
+      "service": "E2"
+    },
+    {
+      "id": "XB-PDM",
+      "hours": 31.7,
+      "service": "E4"
+    },
+    {
+      "id": "XB-NAP",
+      "hours": 32.3,
+      "service": "E2"
+    },
+    {
+      "id": "XB-PLH",
+      "hours": 40.1,
+      "service": "E3"
+    },
+    {
+      "id": "XB-RHP",
+      "hours": 48.5,
+      "service": "E3"
+    },
+    {
+      "id": "XB-ODC",
+      "hours": 48.6,
+      "service": "25 HRS"
+    },
+    {
+      "id": "XB-PDL",
+      "hours": 50,
+      "service": "E1"
+    }
+  ],
+  "edition": "2026-11-19",
+  "maintenanceCut": "2026-12-01",
+  "sourceReport": "PRAAT-MNT-CR-003/26 · 01/12/2026",
+  "fleetRecords": [
+    {
+      "base": "QET",
+      "status": "AOG",
+      "id": "XB-GOJ",
+      "hours": 9.9,
+      "service": "E4",
+      "date": "15/11/2026",
+      "note": "ALTERNADOR",
+      "engine": 19.7,
+      "propeller": 119.7
+    },
+    {
+      "base": "QET",
+      "status": "AOG",
+      "id": "XB-NAN",
+      "hours": null,
+      "service": "—",
+      "date": "—",
+      "note": "Documentación pendiente para AWC y trabajos de mantenimiento",
+      "engine": null,
+      "propeller": null
+    },
+    {
+      "base": "QET",
+      "status": "GO",
+      "id": "XB-NAP",
+      "hours": 32.3,
+      "service": "E2",
+      "date": "30/11/2026",
+      "note": "",
+      "engine": 922.7,
+      "propeller": 722.7
+    },
+    {
+      "base": "QET",
+      "status": "GO",
+      "id": "XB-NCK",
+      "hours": 6.3,
+      "service": "E2",
+      "date": "29/11/2026",
+      "note": "",
+      "engine": 1341.8,
+      "propeller": 1141.8
+    },
+    {
+      "base": "QET",
+      "status": "GO",
+      "id": "XB-NTP",
+      "hours": 26.8,
+      "service": "E2",
+      "date": "30/11/2026",
+      "note": "",
+      "engine": 340.1,
+      "propeller": 140.1
+    },
+    {
+      "base": "QET",
+      "status": "GO",
+      "id": "XB-ODC",
+      "hours": 48.6,
+      "service": "25 HRS",
+      "date": "29/11/2026",
+      "note": "",
+      "engine": 2199,
+      "propeller": 1952.3
+    },
+    {
+      "base": "QET",
+      "status": "GO",
+      "id": "XB-OGV",
+      "hours": 11.5,
+      "service": "E2",
+      "date": "30/11/2026",
+      "note": "",
+      "engine": 1918.6,
+      "propeller": 1718.6
+    },
+    {
+      "base": "QET",
+      "status": "GO",
+      "id": "XB-OHB",
+      "hours": 19.1,
+      "service": "E3",
+      "date": "30/11/2026",
+      "note": "",
+      "engine": 708.4,
+      "propeller": 508.4
+    },
+    {
+      "base": "QET",
+      "status": "GO",
+      "id": "XB-PDL",
+      "hours": 50,
+      "service": "E1",
+      "date": "30/11/2026",
+      "note": "EN SERVICIO E4",
+      "engine": 860.7,
+      "propeller": 660.7
+    },
+    {
+      "base": "QET",
+      "status": "GO",
+      "id": "XB-PLH",
+      "hours": 40.1,
+      "service": "E3",
+      "date": "30/11/2026",
+      "note": "",
+      "engine": 1522.7,
+      "propeller": 1245.8
+    },
+    {
+      "base": "QET",
+      "status": "AOG",
+      "id": "XB-PMV",
+      "hours": null,
+      "service": "—",
+      "date": "—",
+      "note": "Documentación pendiente para AWC y trabajos de mantenimiento",
+      "engine": null,
+      "propeller": null
+    },
+    {
+      "base": "QET",
+      "status": "GO",
+      "id": "XB-RHP",
+      "hours": 48.5,
+      "service": "E3",
+      "date": "29/11/2026",
+      "note": "",
+      "engine": 1377.5,
+      "propeller": 177.5
+    },
+    {
+      "base": "QET",
+      "status": "AOG",
+      "id": "XB-SUV",
+      "hours": null,
+      "service": "—",
+      "date": "—",
+      "note": "Documentación pendiente para AWC",
+      "engine": null,
+      "propeller": null
+    },
+    {
+      "base": "PBC",
+      "status": "GO",
+      "id": "XB-PBH",
+      "hours": 12.3,
+      "service": "E4",
+      "date": "30/11/2026",
+      "note": "",
+      "engine": 1632.2,
+      "propeller": 1432.2
+    },
+    {
+      "base": "PBC",
+      "status": "GO",
+      "id": "XB-PMJ",
+      "hours": 6.5,
+      "service": "E1",
+      "date": "30/11/2026",
+      "note": "",
+      "engine": 237,
+      "propeller": 37
+    },
+    {
+      "base": "PBC",
+      "status": "AOG",
+      "id": "XB-ITD",
+      "hours": null,
+      "service": "25 hrs",
+      "date": "11/05/2026",
+      "note": "Documentación pendiente para AWC",
+      "engine": null,
+      "propeller": null
+    },
+    {
+      "base": "JJC",
+      "status": "GO",
+      "id": "XB-OWB",
+      "hours": 8,
+      "service": "E3",
+      "date": "30/11/2026",
+      "note": "",
+      "engine": 326.5,
+      "propeller": 1276.2
+    },
+    {
+      "base": "JJC",
+      "status": "GO",
+      "id": "XB-PDM",
+      "hours": 31.7,
+      "service": "E4",
+      "date": "24/11/2026",
+      "note": "",
+      "engine": 1268.5,
+      "propeller": 1068.5
+    },
+    {
+      "base": "JJC",
+      "status": "AOG",
+      "id": "XB-AWN",
+      "hours": null,
+      "service": "—",
+      "date": "—",
+      "note": "Documentación pendiente para AWC",
+      "engine": null,
+      "propeller": null
+    },
+    {
+      "base": "JJC",
+      "status": "AOG",
+      "id": "XB-FOJ",
+      "hours": null,
+      "service": "—",
+      "date": "—",
+      "note": "Aeronave a nombre de otro propietario",
+      "engine": null,
+      "propeller": null
+    },
+    {
+      "base": "JJC",
+      "status": "AOG",
+      "id": "XB-KHN",
+      "hours": null,
+      "service": "—",
+      "date": "—",
+      "note": "Aeronave a nombre de otro propietario",
+      "engine": null,
+      "propeller": null
+    },
+    {
+      "base": "JJC",
+      "status": "AOG",
+      "id": "XB-BZB",
+      "hours": null,
+      "service": "—",
+      "date": "—",
+      "note": "Aeronave a nombre de otro propietario",
+      "engine": null,
+      "propeller": null
+    },
+    {
+      "base": "JJC",
+      "status": "AOG",
+      "id": "XB-IKT",
+      "hours": null,
+      "service": "—",
+      "date": "—",
+      "note": "Aeronave a nombre de otro propietario",
+      "engine": null,
+      "propeller": null
+    }
+  ],
+  "rolesStart": "2026-11-30"
+};
+</script>
+    <script>
+// TÍTULOS. Cambia textos entre comillas; conserva las claves y el orden.
+const TEXTOS = {
+  pagina: "Dashboard Operativo PRAAT",
+  demanda: "▥ Demanda por base",
+  subtituloDemanda: "(horas pendientes)",
+  participacion: "◕ Participación de la demanda",
+  indicadores: "Indicadores por base",
+  flota: "✈ Flota",
+  alumnos: "✓ Alumnos próximos a completar",
+  mantenimiento: "⚒ Mantenimiento y continuidad operativa",
+  formacion: "Formación y disponibilidad de instructores",
+  mensajes: "⚑ Mensajes clave",
+  plazoPendiente: "Pendiente de calcular",
+  kpis: [
+    "Alumnos registrados",
+    "Horas pendientes",
+    "Aeronaves GO",
+    "Capacidad teórica semanal",
+    "Asignaciones en rol semanal",
+    "No confirmados",
+    "Cancelaciones",
+    "Alumnos con ≤10 h pendientes",
+  ],
+  columnas: [
+    "Base",
+    "Alumnos",
+    "Horas pendientes",
+    "Aeronaves en rol",
+    "Configuración",
+    "Capacidad teórica/sem",
+    "Asignados",
+    "No confirmados",
+    "Cancelaciones",
+    "Instructores",
+    "Plazo estimado de atención*",
+  ],
+};
+
+// ETIQUETAS DEL EDITOR
+const ETIQUETAS_EDITOR = {
+ edition:"Edición del dashboard", maintenanceCut:"Corte de mantenimiento", sourceReport:"Reporte fuente de mantenimiento",
+  instructors: "Instructores de la base",
+  trainingNote: "Modalidades, instructores especializados y requisitos",
+  cut: "Fecha de corte",
+  roles: "Periodo de roles",
+  incidents: "Corte de incidencias",
+  period: "Periodo de cancelaciones",
+  blocks: "Bloques diarios",
+  duration: "Horas por bloque",
+  days: "Días por semana",
+  totalMono: "Flota total: monomotores",
+  totalBi: "Flota total: bimotores",
+  goMono: "GO: monomotores",
+  goBi: "GO: bimotores",
+  cancellations: "Cancelaciones totales reportadas",
+  maintenanceNote: "Observación de mantenimiento",
+  name: "Base",
+  students: "Alumnos",
+  hours: "Horas pendientes",
+  mono: "Monomotores en rol",
+  bi: "Bimotores en rol",
+  assigned: "Asignaciones",
+  unconfirmed: "No confirmados",
+  cancel: "Cancelaciones de la base",
+  near: "Alumnos con ≤10 h pendientes",
+  nearHours: "Horas del grupo ≤10 h",
+  id: "Matrícula",
+  service: "Servicio",
+};
+</script>
+    <script>
+// FUNCIONAMIENTO. Edita datos.js y textos.js para cambiar contenido.
+const initial = DATOS_INICIALES;
+const $ = (id) => document.getElementById(id),
+  key = "praat-dashboard-" + (initial.edition || "v1"),
+  clone = (x) => JSON.parse(JSON.stringify(x)),
+  fmt = (n, d = 0) =>
+    Number(n).toLocaleString("en-US", {
+      minimumFractionDigits: d,
+      maximumFractionDigits: d,
+    }),
+  esc = (x) =>
+    String(x).replace(
+      /[&<>"']/g,
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
+    );
+function aplicarTextos() {
+  document.title = TEXTOS.pagina;
+  document.querySelectorAll("[data-texto]").forEach((el) => {
+    el.textContent = TEXTOS[el.dataset.texto];
+  });
+}
+aplicarTextos();
+let data = clone(initial),
+  savedAt = null;
+try {
+  const s = null;
+  if (s) {
+    validate(s.data);
+    data = s.data;
+    savedAt = s.savedAt;
+  }
+} catch {}
+function validate(d) {
+  if (initial.edition && d?.edition !== initial.edition) throw Error("Este JSON corresponde a otra edición. Consúltalo en el historial; no reemplaza el reporte actual.");
+  if (d && Array.isArray(d.bases)) {
+    d.bases.forEach((b, i) => {
+      if (b.instructors === undefined)
+        b.instructors = initial.bases[i]?.instructors ?? 0;
+    });
+    if (d.trainingNote === undefined) d.trainingNote = initial.trainingNote;
+  }
+  if (
+    !d ||
+    !Array.isArray(d.bases) ||
+    d.bases.length !== 3 ||
+    !Array.isArray(d.maintenance)
+  )
+    throw Error("El archivo no tiene la estructura del dashboard.");
+  if (!d.maintenanceCut || d.maintenanceCut < initial.maintenanceCut) {
+    for (const field of ["maintenanceCut", "sourceReport", "fleetRecords", "maintenance", "maintenanceNote"]) {
+      d[field] = clone(initial[field]);
+    }
+  }
+  // Incorpora los nuevos cortes cuando la copia guardada es anterior.
+  const newRoles = Boolean(initial.rolesStart && (!d.rolesStart || d.rolesStart < initial.rolesStart));
+  if (newRoles) {
+    d.rolesStart = initial.rolesStart;
+    d.roles = initial.roles;
+  }
+  const newUnconfirmed = !d.unconfirmedCut || d.unconfirmedCut < initial.unconfirmedCut;
+  const newCancellations = d.incidents < initial.incidents;
+  if (newUnconfirmed) d.unconfirmedCut = initial.unconfirmedCut;
+  if (newCancellations) {
+    d.incidents = initial.incidents;
+    d.period = initial.period;
+    d.cancellations = initial.cancellations;
+  }
+  d.bases.forEach((base, index) => {
+    const published = initial.bases.find((item) => item.name === base.name) || initial.bases[index];
+    if (newRoles) {
+      base.assigned = published.assigned;
+      base.available = published.available;
+    }
+    if (newUnconfirmed) base.unconfirmed = published.unconfirmed;
+    if (newCancellations) base.cancel = published.cancel;
+  });
+  for (const k of [
+    "cut",
+    "roles",
+    "incidents",
+    "period",
+    "maintenanceNote",
+    "trainingNote",
+  ])
+    if (typeof d[k] !== "string") throw Error("Falta el campo " + k);
+  for (const k of [
+    "blocks",
+    "duration",
+    "days",
+    "totalMono",
+    "totalBi",
+    "goMono",
+    "goBi",
+    "cancellations",
+  ])
+    if (!Number.isFinite(d[k]) || d[k] < 0) throw Error("Valor inválido: " + k);
+  d.bases.forEach((b) => {
+    if (typeof b.name !== "string") throw Error("Base inválida");
+    for (const k of [
+      "students",
+      "instructors",
+      "hours",
+      "mono",
+      "bi",
+      "assigned",
+      "unconfirmed",
+      "cancel",
+      "near",
+      "nearHours",
+    ])
+      if (!Number.isFinite(b[k]) || b[k] < 0)
+        throw Error("Valor inválido: " + k);
+    if (b.available !== undefined && (!Number.isInteger(b.available) || b.available < 0))
+      throw Error("Bloques disponibles inválidos.");
+    if (b.near > b.students)
+      throw Error(
+        "Los alumnos próximos a completar no pueden superar el total de alumnos.",
+      );
+  });
+  d.maintenance.forEach((m) => {
+    if (
+      typeof m.id !== "string" ||
+      typeof m.service !== "string" ||
+      !Number.isFinite(m.hours) ||
+      m.hours < 0
+    )
+      throw Error("Mantenimiento inválido.");
+  });
+}
+const sum = (key) => data.bases.reduce((total, base) => total + base[key], 0);
+const roleAircraft = (base) => base.mono + base.bi;
+const capacity = (base) => roleAircraft(base) * data.blocks * data.duration * data.days;
+
+function renderBaseTable(id, headings, columnValues, totals = []) {
+  const headingRow = headings.map((title) => '<th scope="col">' + esc(title) + '</th>').join("");
+  const cells = (values) => values.map((value) => '<td>' + esc(value) + '</td>').join("");
+  const body = data.bases.map((base) =>
+    '<tr data-base="' + esc(base.name) + '"><th scope="row">' + esc(base.name) + '</th>' +
+    cells(columnValues(base)) + '</tr>'
+  ).join("");
+  const footer = totals.length ? '<tfoot><tr><th scope="row">Total</th>' + cells(totals) + '</tr></tfoot>' : "";
+  $(id).innerHTML = '<thead><tr>' + headingRow + '</tr></thead><tbody>' + body + '</tbody>' + footer;
+}
+
+function render() {
+  const goByBase = new Map();
+  let g = 0, aog = 0, ovh = 0, inService = 0;
+  for (const record of data.fleetRecords || []) {
+    if (record.status === "GO") {
+      goByBase.set(record.base, (goByBase.get(record.base) || 0) + 1);
+      g++;
+      if (/^EN SERVICIO\b/i.test(record.note || "")) inService++;
+    }
+    if (record.status === "AOG") aog++;
+    if (record.status === "OVH") ovh++;
+  }
+  if (!data.fleetRecords) g = data.goMono + data.goBi;
+
+  const statuses = [];
+  if (inService) statuses.push(fmt(inService) + " GO en servicio");
+  if (aog) statuses.push(fmt(aog) + " AOG");
+  if (ovh) statuses.push(fmt(ovh) + " OVH");
+  const kpis = [
+    [TEXTOS.kpis[2], g, statuses.join(" · ")],
+    [TEXTOS.kpis[4], sum("assigned"), data.roles],
+    [TEXTOS.kpis[5], sum("unconfirmed"), "Corte " + data.unconfirmedCut],
+    [TEXTOS.kpis[6], data.cancellations, data.period],
+  ];
+
+  $("dates").textContent = "Mantenimiento: " + (data.maintenanceCut || data.cut) +
+    " · Roles: " + data.roles + " · Alumnos y demanda: " + data.cut;
+  $("kpis").innerHTML = kpis.map(([title, value, context]) =>
+    '<article class="kpi"><div class="ktitle">' + esc(title) + '</div><div class="kvalue">' +
+    fmt(value) + '</div>' + (context ? '<small>' + esc(context) + '</small>' : '') + '</article>'
+  ).join("");
+
+  const showBlocks = (base) => base.available === undefined ? "—" : fmt(base.available);
+  renderBaseTable("table",
+    ["Base", "Aeronaves GO", TEXTOS.columnas[6], "Bloques disponibles", TEXTOS.columnas[7], TEXTOS.columnas[8], TEXTOS.columnas[9]],
+    (base) => [
+      data.fleetRecords ? fmt(goByBase.get(base.name) || 0) : "—",
+      fmt(base.assigned), showBlocks(base), fmt(base.unconfirmed), fmt(base.cancel), fmt(base.instructors)
+    ],
+    [fmt(g), fmt(sum("assigned")), data.bases.every((base) => base.available !== undefined) ? fmt(sum("available")) : "—",
+      fmt(sum("unconfirmed")), fmt(data.cancellations), fmt(sum("instructors"))]
+  );
+
+  renderBaseTable("training-table",
+    ["Base", TEXTOS.columnas[1], TEXTOS.columnas[2], "Alumnos por instructor", TEXTOS.columnas[3], TEXTOS.columnas[5]],
+    (base) => [
+      fmt(base.students), fmt(base.hours, 1) + " h", base.instructors ? fmt(base.students / base.instructors, 1) : "—",
+      roleAircraft(base) + " (" + base.mono + " mono" + (base.bi ? " / " + base.bi + " bi" : "") + ")", fmt(capacity(base)) + " h"
+    ],
+    [fmt(sum("students")), fmt(sum("hours"), 1) + " h", sum("instructors") ? fmt(sum("students") / sum("instructors"), 1) : "—",
+      sum("mono") + sum("bi"), fmt(data.bases.reduce((total, base) => total + capacity(base), 0)) + " h"]
+  );
+
+  $("students").innerHTML = '<p><strong>' + fmt(sum("near")) + '</strong> alumnos tienen 10 h o menos pendientes (' +
+    fmt(sum("nearHours"), 1) + ' h en total).</p><ul>' + data.bases.map((base) =>
+      '<li><b class="base-label" data-base="' + esc(base.name) + '">' + esc(base.name) + '</b> · ' +
+      fmt(base.near) + ' alumnos / ' + fmt(base.nearHours, 1) + ' h</li>').join("") + '</ul>';
+  $("maintenance-note").textContent = data.maintenanceNote;
+  $("training").textContent = data.trainingNote;
+  renderWeeklyReport();
+  if (typeof renderServiceProjection === "function") renderServiceProjection();
+
+  const warnings = [];
+  if (sum("cancel") !== data.cancellations)
+    warnings.push(
+      `La referencia indica ${data.cancellations} cancelaciones totales; el desglose por base suma ${sum("cancel")}. Diferencia pendiente de conciliar: ${fmt(data.cancellations - sum("cancel"))}.`,
+    );
+  if (!data.fleetRecords && g !== sum("mono") + sum("bi"))
+    warnings.push(
+      "Las aeronaves GO y las aeronaves en rol son distintas; la capacidad usa las aeronaves en rol.",
+    );
+  $("warning").textContent = warnings.join(" ");
+  $("saved").textContent = savedAt
+    ? "Último guardado local: " +
+      new Date(savedAt).toLocaleString("es-MX") +
+      "."
+    : "Datos publicados de esta edición; los indicadores anteriores conservan sus fechas.";
+}
+function toast(t) {
+  $("toast").textContent = t;
+  $("toast").style.display = "block";
+  setTimeout(() => ($("toast").style.display = "none"), 3500);
+}
+function save(d) {
+  validate(d);
+  const time = new Date().toISOString();
+  localStorage.setItem(key, JSON.stringify({ data: d, savedAt: time }));
+  data = d;
+  savedAt = time;
+  render();
+  toast("Cambios guardados en este navegador");
+}
+const labels = { ...ETIQUETAS_EDITOR, incidents: "Corte de cancelaciones", unconfirmedCut: "Corte de no confirmados", available: "Bloques disponibles en el rol" };
+function field(path, k, v) {
+  const numeric = typeof v === "number";
+  return `<label class="field">${esc(labels[k] || k)}<input name="${path}" type="${numeric ? "number" : ["cut", "incidents", "unconfirmedCut"].includes(k) ? "date" : "text"}" ${numeric ? 'min="0" step="' + (["hours", "nearHours", "duration"].includes(k) ? "0.1" : "1") + '"' : ""} value="${esc(v)}" required></label>`;
+}
+function openEditor() {
+  let html = "<fieldset><legend>General, flota y programación</legend>";
+  for (const [k, v] of Object.entries(data))
+    if (!Array.isArray(v) && !["goMono","goBi","totalMono","totalBi","rolesStart"].includes(k)) html += field(k, k, v);
+  html += "</fieldset>";
+  data.bases.forEach(
+    (b, i) =>
+      (html += `<fieldset><legend>${esc(b.name)}</legend>${Object.entries(b)
+        .map(([k, v]) => field(`bases.${i}.${k}`, k, v))
+        .join("")}</fieldset>`),
+  );
+  html +=
+    "<fieldset><legend>Próximos servicios de mantenimiento</legend>" +
+    data.maintenance
+      .map((m, i) =>
+        Object.entries(m)
+          .map(([k, v]) => field(`maintenance.${i}.${k}`, k, v))
+          .join(""),
+      )
+      .join("") +
+    "</fieldset>";
+  $("fields").innerHTML = html;
+  $("editor").showModal();
+}
+$("edit").onclick = openEditor;
+$("close").onclick = $("cancel").onclick = () => $("editor").close();
+$("form").onsubmit = (e) => {
+  e.preventDefault();
+  const draft = clone(data);
+  for (const input of $("fields").querySelectorAll("input")) {
+    const keys = input.name.split(".");
+    let obj = draft;
+    for (const k of keys.slice(0, -1)) obj = obj[k];
+    obj[keys.at(-1)] =
+      input.type === "number" ? Number(input.value) : input.value.trim();
+  }
+  try {
+    save(draft);
+    $("editor").close();
+  } catch (e) {
+    toast(e.message);
+  }
+};
+$("reset").onclick = () => {
+  if (
+    confirm(
+      "¿Cargar los datos publicados en datos.js? Se reemplazarán los cambios locales de este navegador.",
+    )
+  ) {
+    try {
+      save(clone(initial));
+      $("editor").close();
+    } catch (e) {
+      toast(e.message);
+    }
+  }
+};
+$("export").onclick = () => {
+  const blob = new Blob(
+    [JSON.stringify({ schema: "praat-v1", data, savedAt }, null, 2)],
+    { type: "application/json" },
+  );
+  const url = URL.createObjectURL(blob),
+    a = document.createElement("a");
+  a.href = url;
+  a.download = "PRAAT-datos-" + data.cut + ".json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+$("import").onchange = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 1000000) throw Error("El archivo es demasiado grande.");
+    const parsed = JSON.parse(await file.text());
+    const d = parsed.data || parsed;
+    validate(d);
+    save(d);
+  } catch (e) {
+    toast("No se importó: " + e.message);
+  }
+  e.target.value = "";
+};
+$("full").onclick = async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    toast("Utiliza F11 para pantalla completa.");
+  }
+};
+
+/** Reporte semanal: el estado GO se toma del PDF, no del rol histórico. */
+function renderWeeklyReport() {
+  if (!data.fleetRecords) return;
+  const records = data.fleetRecords;
+  $("report-table").innerHTML = '<thead><tr>' + ['Base','Estado','Matrícula','Remanente (h)','OVH motor (h)','OVH hélice (h)','Fecha de registro','Próximo evento','Observación'].map(t=>'<th>'+t+'</th>').join('') + '</tr></thead><tbody>' + records.map(r=>'<tr data-base="' + esc(r.base) + '">' + [r.base,r.status,r.id,r.hours===null?'No indicado':fmt(r.hours,1),r.engine===null?'—':fmt(r.engine,1),r.propeller===null?'—':fmt(r.propeller,1),r.date,r.service,r.note||'—'].map(v=>'<td>'+esc(v)+'</td>').join('') + '</tr>').join('') + '</tbody>';
+}
+
+render();
+</script>
+    <script>
+// Proyección del consumo de horas a partir del rol y del reporte de mantenimiento.
+const projectionBases = ["QET", "PBC", "JJC"];
+const projectionDayMs = 86_400_000;
+const projectionStorageKey = key + "-rol-proyeccion-" + ROL_PARA_PROYECCION.start;
+const projectionDateFormat = new Intl.DateTimeFormat("es-MX", {
+  day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+});
+const projectionWeekdayFormat = new Intl.DateTimeFormat("es-MX", {
+  weekday: "short", day: "numeric", month: "short", timeZone: "UTC",
+});
+const projectionDate = (day) => projectionDateFormat.format(day * projectionDayMs);
+
+function parseProjectionDay(iso) {
+  if (typeof iso !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+  const time = Date.parse(iso + "T00:00:00Z");
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === iso
+    ? time / projectionDayMs
+    : null;
+}
+
+function readProjectionRole() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(projectionStorageKey));
+    if (parseProjectionDay(saved?.start) !== null && saved.blocks &&
+      Object.values(saved.blocks).every((days) => Array.isArray(days) && days.length === 7 &&
+        days.every((blocks) => Number.isInteger(blocks) && blocks >= 0 && blocks <= 12))) {
+      return saved;
+    }
+  } catch {}
+  return clone(ROL_PARA_PROYECCION);
+}
+
+let projectionRole = clone(ROL_PARA_PROYECCION);
+
+function estimateService(record, maintenance, blocks, startDay, hoursPerBlock, plannedDay) {
+  const hours = maintenance?.hours ?? record.hours;
+  const weeklyBlocks = blocks.reduce((total, day) => total + day, 0);
+  const pending = (reference, priority = 3) => ({ hours, weeklyBlocks, reference, priority, day: null });
+  if (record.status !== "GO") return pending(record.status, 4);
+  if (/^EN SERVICIO\b/i.test(record.note || "")) return pending(record.note + " · regreso por confirmar");
+  if (!Number.isFinite(hours)) return pending("Remanente pendiente");
+  const reading = String(record.date).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  const readingDay = reading ? parseProjectionDay([reading[3], reading[2], reading[1]].join("-")) : null;
+  if (readingDay === null) return pending("Fecha de lectura pendiente");
+  if (hours === 0) return { hours, weeklyBlocks, day: readingDay, reference: "Agotado al corte", priority: 0 };
+  const serviceInRole = plannedDay !== null && plannedDay > readingDay &&
+    plannedDay >= startDay && plannedDay <= startDay + 6;
+  if (weeklyBlocks === 0 && !serviceInRole) return pending("Sin bloques asignados para proyectar");
+
+  // La lectura se trata como cierre de su día, para no contar dos veces esas horas.
+  const missingDays = Math.max(0, startDay - readingDay - 1);
+  const firstOffset = Math.max(0, readingDay - startDay + 1);
+  let remaining = hours;
+  const stopOffset = serviceInRole ? plannedDay - startDay : 7;
+  for (let offset = firstOffset; offset < stopOffset; offset++) {
+    remaining -= blocks[offset] * hoursPerBlock;
+    if (remaining <= 1e-9) {
+      let reference = missingDays ? "En rol · lectura anterior al rol" : "En el rol cargado";
+      if (serviceInRole) reference += " · servicio previsto " + projectionDate(plannedDay);
+      return { hours, weeklyBlocks, day: startDay + offset, reference, priority: 1 };
+    }
+  }
+
+  if (serviceInRole) {
+    const reference = "Servicio programado · " + fmt(remaining, 1) + " h remanentes estimadas" +
+      (missingDays ? " · lectura anterior al rol" : "");
+    return { hours, weeklyBlocks, day: plannedDay, reference, priority: 1 };
+  }
+
+  // Fuera del rol, se usa el promedio diario de la semana cargada.
+  const days = Math.ceil(remaining / (weeklyBlocks * hoursPerBlock / 7));
+  const endDay = Math.max(startDay + 6, readingDay);
+  const ref = missingDays ? "Ritmo semanal · lectura anterior al rol" : "Extrapolación del ritmo semanal";
+  return { hours, weeklyBlocks, day: endDay + days, reference: ref, priority: 2 };
+}
+
+function renderServiceProjection() {
+  const startDay = parseProjectionDay(projectionRole.start);
+  const hoursPerBlock = 2 * Number($("projection-rate").value) / 100;
+  const maintenance = new Map(data.maintenance.map((item) => [item.id, item]));
+  const serviceStarts = projectionRole.serviceStarts || {};
+  const projected = (data.fleetRecords || []).filter((record) => record.status === "GO").map((record) => ({
+    record, service: maintenance.get(record.id)?.service ?? record.service,
+    ...estimateService(record, maintenance.get(record.id), projectionRole.blocks[record.id] || Array(7).fill(0),
+      startDay, hoursPerBlock, parseProjectionDay(serviceStarts[record.id])),
+  }));
+  projected.sort((a, b) => a.priority - b.priority || a.day - b.day || a.record.id.localeCompare(b.record.id));
+  $("projection-period").textContent = "Rol: " + projectionDate(startDay) + " al " + projectionDate(startDay + 6);
+  renderProjectionGroups("projection-results", projected, (item) => item.record.base, 6,
+    ({record, service, hours, weeklyBlocks, day, reference}) =>
+    '<tr><th scope="row">' + esc(record.id) + '</th><td>' + esc(service) + '</td>' +
+    '<td>' + (hours == null ? "—" : fmt(hours, 1) + " h") +
+    (hours != null && /^\d{2}\/\d{2}\/\d{4}$/.test(record.date) ? '<br><small>' + esc(record.date) + '</small>' : "") + '</td>' +
+    '<td>' + fmt(weeklyBlocks) + '</td><td>' + (day === null ? "—" : esc(projectionDate(day))) + '</td>' +
+    '<td>' + esc(reference) + '</td></tr>'
+  );
+}
+
+function renderProjectionGroups(prefix, items, baseOf, columns, rowHtml) {
+  for (const base of projectionBases) {
+    const rows = items.filter((item) => baseOf(item) === base);
+    $(prefix + "-" + base).innerHTML = rows.length
+      ? '<tr class="projection-base"><th scope="rowgroup" colspan="' + columns + '">' + base + '</th></tr>' +
+        rows.map(rowHtml).join("")
+      : "";
+  }
+}
+
+function renderProjectionDays(iso) {
+  const startDay = parseProjectionDay(iso);
+  if (startDay === null) return;
+  $("projection-days").innerHTML = '<tr><th scope="col">Matrícula</th>' +
+    Array.from({ length: 7 }, (_, index) => '<th scope="col">' +
+      esc(projectionWeekdayFormat.format((startDay + index) * projectionDayMs)) + '</th>').join("") + '<th scope="col">Servicio en rol</th></tr>';
+}
+
+function renderProjectionEditor() {
+  $("projection-start").value = projectionRole.start;
+  renderProjectionDays(projectionRole.start);
+  const aircraft = (data.fleetRecords || []).filter((record) => record.status === "GO");
+  renderProjectionGroups("projection-blocks", aircraft, (record) => record.base, 9, (record) => {
+    const id = esc(record.id);
+    const days = projectionRole.blocks[record.id] || Array(7).fill(0);
+    const inputs = days.map((count, index) =>
+      '<td><input type="number" min="0" max="12" step="1" required aria-label="' + id +
+      ' · día ' + (index + 1) + '" value="' + count + '"></td>').join("");
+    const planned = projectionRole.serviceStarts?.[record.id] || "";
+    return '<tr data-aircraft="' + id + '"><th scope="row">' + id + '</th>' + inputs +
+      '<td><input type="date" aria-label="' + id + ' · servicio en rol" value="' + esc(planned) + '"></td></tr>';
+  });
+}
+
+function saveProjectionRole(status) {
+  try {
+    localStorage.setItem(projectionStorageKey, JSON.stringify(projectionRole));
+    $("projection-status").textContent = status;
+  } catch {
+    $("projection-status").textContent = "Rol aplicado en esta sesión.";
+  }
+  renderServiceProjection();
+}
+
+$("projection-start").onchange = (event) => {
+  renderProjectionDays(event.target.value);
+  for (const input of $("projection-editor-table").querySelectorAll('tbody input[type="date"]')) input.value = "";
+};
+$("projection-rate").onchange = renderServiceProjection;
+$("projection-form").onsubmit = (event) => {
+  event.preventDefault();
+  const start = $("projection-start").value;
+  if (parseProjectionDay(start) === null) return;
+  const rows = Array.from($("projection-editor-table").querySelectorAll("tr[data-aircraft]"));
+  const blocks = Object.fromEntries(rows.map((row) => [
+    row.dataset.aircraft, Array.from(row.querySelectorAll('input[type="number"]'), (cell) => cell.valueAsNumber),
+  ]));
+  const serviceStarts = Object.fromEntries(rows.map((row) => [
+    row.dataset.aircraft, row.querySelector('input[type="date"]').value,
+  ]));
+  const firstDay = parseProjectionDay(start);
+  for (const [aircraft, date] of Object.entries(serviceStarts)) {
+    if (!date) continue;
+    const day = parseProjectionDay(date);
+    if (day === null || day < firstDay || day > firstDay + 6) {
+      $("projection-status").textContent = "La fecha de servicio de " + aircraft + " debe estar en la semana del rol.";
+      return;
+    }
+  }
+  projectionRole = { start, blocks, serviceStarts };
+  saveProjectionRole("Rol aplicado.");
+};
+$("projection-reset").onclick = () => {
+  projectionRole = clone(ROL_PARA_PROYECCION);
+  renderProjectionEditor();
+  saveProjectionRole("Rol publicado restaurado.");
+};
+renderProjectionEditor();
+renderServiceProjection();
+</script>
+  </body>
+</html>
